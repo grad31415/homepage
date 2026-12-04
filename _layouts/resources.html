@@ -3,7 +3,13 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% if page.lang == 'en' %}
+    <meta name="description" content="Slides and study notes (PDF) by Kento Takahara.">
     <title>{{ page.title | escape }} | Kento Takahara</title>
+    {% else %}
+    <meta name="description" content="高原 賢都の発表スライドと勉強ノート（PDF）です。">
+    <title>{{ page.title | escape }} | 高原 賢都 / Kento Takahara</title>
+    {% endif %}
     <link rel="alternate" hreflang="ja" href="resources.html">
     <link rel="alternate" hreflang="en" href="resources-en.html">
     <link rel="stylesheet" href="style.css">
@@ -51,28 +57,28 @@
         <div class="container">
           <h1 id="page-title">{{ page.title | escape }}</h1>
           {% if page.lang == 'en' %}
-          <p class="lead">PDF slides, notes, and handouts. Select a file name or URL to open the PDF.</p>
-          <a href="#materials">Materials</a> / <a href="#handouts">Handouts</a>
+          <p class="lead">Slides from my talks, and notes I wrote while studying. Most of them are in Japanese.</p>
+          <p><a href="#materials">Slides</a> / <a href="#handouts">Notes</a></p>
           {% else %}
-          <p class="lead">発表スライドやノート、配布資料を掲載しています。ファイル名または URL から PDF を開けます。</p>
-          <a href="#materials">資料</a> / <a href="#handouts">配布資料</a>
+          <p class="lead">学会や研究会で使ったスライドと、勉強しながら書いたノートを置いています。</p>
+          <p><a href="#materials">発表スライド</a> / <a href="#handouts">ノート</a></p>
           {% endif %}
         </div>
       </section>
       <section class="section" id="materials" aria-labelledby="materials-title">
         <div class="container section-layout">
           <div class="section-heading">
-            <h2 id="materials-title">{% if page.lang == 'en' %}Materials{% else %}資料{% endif %}</h2>
+            <h2 id="materials-title">{% if page.lang == 'en' %}Slides{% else %}発表スライド{% endif %}</h2>
           </div>
           <div class="section-body">
-            {% include pdf-list.html folder="materials" %}
+            {% include pdf-list.html folder="materials" entries=site.data.pdfs.slides %}
           </div>
         </div>
       </section>
       <section class="section" id="handouts" aria-labelledby="handouts-title">
         <div class="container section-layout">
           <div class="section-heading">
-            <h2 id="handouts-title">{% if page.lang == 'en' %}Handouts{% else %}配布資料{% endif %}</h2>
+            <h2 id="handouts-title">{% if page.lang == 'en' %}Notes{% else %}ノート{% endif %}</h2>
           </div>
           <div class="section-body">
             {% include handout-tabs.html %}

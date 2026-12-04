@@ -1,3 +1,8 @@
+{%- comment -%}
+  handouts/ の直下のフォルダごとにタブを作ります。
+  タブの名前と並び順は _data/pdfs.yml の categories で決めます。
+  categories に無いフォルダはフォルダ名のまま後ろに並び、handouts/ 直下の PDF は「その他」になります。
+{%- endcomment -%}
 {%- assign handout_files = site.static_files | sort: 'path' -%}
 {%- assign handout_root = '/handouts/' -%}
 {%- assign handout_root_length = handout_root | size -%}
@@ -16,34 +21,53 @@
     {%- endif -%}
   {%- endfor -%}
 {%- endcapture -%}
-{%- assign handout_categories = handout_category_keys | split: '|' | uniq | sort -%}
+{%- assign handout_found_keys = handout_category_keys | split: '|' | uniq | sort -%}
+{%- capture handout_ordered_keys -%}
+  {%- for handout_known in site.data.pdfs.categories -%}
+    {%- assign handout_known_key = handout_known.folder | url_encode -%}
+    {%- if handout_found_keys contains handout_known_key -%}{{ handout_known_key }}|{%- endif -%}
+  {%- endfor -%}
+  {%- for handout_found_key in handout_found_keys -%}
+    {%- assign handout_is_known = false -%}
+    {%- for handout_known in site.data.pdfs.categories -%}
+      {%- assign handout_known_key = handout_known.folder | url_encode -%}
+      {%- if handout_known_key == handout_found_key -%}{%- assign handout_is_known = true -%}{%- endif -%}
+    {%- endfor -%}
+    {%- unless handout_is_known -%}{{ handout_found_key }}|{%- endunless -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign handout_categories = handout_ordered_keys | split: '|' -%}
 {% if handout_categories.size > 0 %}
-<div class="handout-categories" data-handout-tabs data-category-label="{% if page.lang == 'en' %}Handout categories{% else %}配布資料のカテゴリ{% endif %}">
-  <p class="handout-hint">{% if page.lang == 'en' %}Select a category to show its PDFs. Select it again to close the list.{% else %}カテゴリをクリックすると PDF 一覧が開きます。もう一度クリックすると閉じます。{% endif %}</p>
+<div class="handout-categories" data-handout-tabs data-category-label="{% if page.lang == 'en' %}Note categories{% else %}ノートの分野{% endif %}">
   {% for handout_category_key in handout_categories %}
     {%- assign handout_category = handout_category_key | url_decode -%}
-    {%- capture handout_category_title -%}
-      {%- if handout_category_key == '/' -%}
-        {%- if page.lang == 'en' -%}Other handouts{%- else -%}その他{%- endif -%}
-      {%- elsif handout_category == 'Lie Algebra' and page.lang != 'en' -%}
-        Lie代数
-      {%- else -%}
-        {{- handout_category -}}
-      {%- endif -%}
-    {%- endcapture -%}
+    {%- assign handout_category_title = handout_category -%}
+    {%- if handout_category_key == '/' -%}
+      {%- if page.lang == 'en' -%}{%- assign handout_category_title = 'Other' -%}{%- else -%}{%- assign handout_category_title = 'その他' -%}{%- endif -%}
+    {%- else -%}
+      {%- for handout_known in site.data.pdfs.categories -%}
+        {%- if handout_known.folder == handout_category -%}
+          {%- if page.lang == 'en' -%}
+            {%- assign handout_category_title = handout_known.name_en | default: handout_known.name -%}
+          {%- else -%}
+            {%- assign handout_category_title = handout_known.name -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif %}
   <details class="handout-category" name="handout-category">
     <summary id="handout-category-{{ forloop.index }}">{{ handout_category_title | escape }}</summary>
     <div class="handout-panel" id="handout-panel-{{ forloop.index }}" role="region" aria-labelledby="handout-category-{{ forloop.index }}">
       {% if handout_category_key == '/' %}
-        {% include pdf-list.html folder="handouts" direct_only=true %}
+        {% include pdf-list.html folder="handouts" entries=site.data.pdfs.notes match_folder=true direct_only=true %}
       {% else %}
         {% assign handout_folder = handout_category | prepend: 'handouts/' %}
-        {% include pdf-list.html folder=handout_folder %}
+        {% include pdf-list.html folder=handout_folder entries=site.data.pdfs.notes match_folder=true %}
       {% endif %}
     </div>
   </details>
   {% endfor %}
 </div>
 {% else %}
-<p>{% if page.lang == 'en' %}No PDF files are available yet.{% else %}PDF はまだありません。{% endif %}</p>
+<p>{% if page.lang == 'en' %}No PDF files yet.{% else %}PDF はまだありません。{% endif %}</p>
 {% endif %}
