@@ -1,0 +1,101 @@
+# 資料ページ（resources.html / resources-en.html）に出すタイトルと説明です。
+#
+# - PDF は materials/ や handouts/ に置くだけで一覧に出ます。
+#   ここに書いていない PDF は、ファイル名のまま一覧の最後に並びます。
+# - file はリポジトリのトップからのパスです（先頭に / は付けません）。
+# - slides と notes は、それぞれ書いた順に並びます。
+#   slides には materials/ の外にある PDF も書けます。
+# - title_en / note_en を省くと、英語版にも日本語のタイトル・説明が出ます。
+
+slides:
+  - file: materials/workshop/RN_onshell_amplitudes_JPS2026.pdf
+    title: 日本物理学会 第81回年次大会（2026年9月）
+    title_en: JPS 81st Annual Meeting (September 2026)
+    note: 15分の一般講演「On-shell 散乱振幅による荷電ブラックホールの graviton-photon 混合」のスライドです。8月の基研研究会（PPP2026）での発表を18枚にまとめたもので、省いた2枚は最後に付けています。
+    note_en: Slides for my 15-minute contributed talk on graviton–photon mixing in charged black holes from on-shell scattering amplitudes. An 18-slide version of my PPP2026 talk in August, with the two slides I left out added at the end. In Japanese.
+
+  - file: 数物セミナー特別講演.pdf
+    title: 数物セミナー 特別講演「理論物理学と数学の交差点」（2026年9月）
+    title_en: "Suubutsu Seminar special lecture: where theoretical physics meets mathematics (September 2026)"
+    note: 4次元 Yang–Mills 理論を主束と接続の言葉で書き直し、インスタントンのモジュライ空間から Donaldson–Witten 理論で位相不変量を作るまでの流れを追った講演です。最後にコメント付きの文献案内を付けています。
+    note_en: Four-dimensional Yang–Mills theory in the language of principal bundles, instanton moduli spaces, and topological invariants from Donaldson–Witten theory. Ends with an annotated reading list. In Japanese.
+
+  - file: materials/workshop/RN_onshell_amplitudes_PPP.pdf
+    title: 基研研究会「素粒子物理学の進展2026」（2026年8月）
+    title_en: YITP workshop Progress in Particle Physics 2026 (August 2026)
+    note: 日本物理学会と同じテーマで、30分の口頭発表をしたときのスライドです。散乱振幅から古典重力を調べる流れや、3点振幅から Hawking 輻射を再現する先行研究の紹介も入っています。
+    note_en: A 30-minute talk on the same topic as the JPS talk, with more background on classical gravity from amplitudes and on reproducing Hawking radiation from three-point amplitudes. In Japanese.
+
+  - file: materials/workshop/RN_onshell_amplitudes_夏学スライド.pdf
+    title: 第72回 原子核三者若手夏の学校（2026年8月）
+    title_en: 72nd Summer School for Young Researchers in Nuclear and Particle Physics (August 2026)
+    note: 素粒子パートでの15分の口頭発表です。tree レベルの散乱振幅だけで、荷電ブラックホールの電磁・重力摂動を分離する回転角が決まることを話しました。
+    note_en: A 15-minute talk in the particle physics session. Tree-level amplitudes alone fix the rotation that decouples the electromagnetic and gravitational perturbations of a charged black hole. In Japanese.
+
+# 配布資料のタブ。folder は handouts/ の直下のフォルダ名です。
+# ここに無いフォルダもタブになり、フォルダ名がそのまま表示されます。
+categories:
+  - folder: amplitude
+    name: 散乱振幅
+    name_en: Scattering amplitudes
+  - folder: 場の量子論
+    name: 場の量子論
+    name_en: Quantum field theory
+  - folder: Lie Algebra
+    name: Lie代数
+    name_en: Lie algebras
+
+notes:
+  - file: handouts/amplitude/CPPJornal_Amplituhedron.pdf
+    title: Amplituhedron のノート（CPP Journal）
+    title_en: Notes on the amplituhedron (CPP Journal)
+    note: spinor-helicity 変数から始めて momentum twistor と超振幅を準備し、6点 NMHV 振幅を amplituhedron の標準形式（canonical form）から再現するところまでをまとめました。
+    note_en: From spinor-helicity variables through momentum twistors and superamplitudes to the six-point NMHV amplitude as the canonical form of the amplituhedron. In Japanese.
+
+  - file: handouts/場の量子論/Pesking-2memo.pdf
+    title: Peskin & Schroeder 6.3節 行間埋めノート：電子の頂点関数
+    title_en: "Peskin & Schroeder §6.3: evaluating the electron vertex function"
+    note: 1ループの頂点補正を Feynman パラメータで計算し、紫外・赤外発散を処理して電子の異常磁気モーメント α/2π を出すまでを追いました。最後に QED の精密検証の現状も少し調べています。
+    note_en: The one-loop vertex correction with Feynman parameters, the treatment of UV and IR divergences, and the anomalous magnetic moment α/2π, plus a short look at today's precision tests of QED. In Japanese.
+
+  - file: handouts/場の量子論/Peskin12memo.pdf
+    title: Peskin & Schroeder 12章メモ：Wilson の繰り込み群
+    title_en: "Peskin & Schroeder, Chapter 12: Wilson's approach to renormalization"
+    note: 12.1節を読みながら、φ⁴ 理論で運動量殻を少しずつ積分していく Wilson の考え方と、relevant・irrelevant・marginal な演算子の見方をまとめたメモです。ところどころに自分のコメントを挟んでいます。
+    note_en: Section 12.1 with my own comments along the way. Integrating out momentum shells in φ⁴ theory, and relevant, irrelevant and marginal operators. In Japanese.
+
+  - file: handouts/場の量子論/peskin15memo.pdf
+    title: ホロノミー準同型と Wilson loop
+    title_en: Holonomy and Wilson loops
+    note: Peskin 15.3節の Wilson loop を、主束の接続とホロノミー準同型の言葉で見直した自分用のメモです。重力をスピン接続のゲージ理論とみて、曲率がホロノミーの生成子になることも書いています。
+    note_en: Peskin §15.3 revisited with connections on principal bundles and the holonomy homomorphism, including gravity as a gauge theory of the spin connection. In Japanese.
+
+  - file: handouts/場の量子論/fermionbosonmemo.pdf
+    title: フェルミオンの双線形量と因果律（1ページ）
+    title_en: Fermion bilinears and causality (one page)
+    note: フェルミオン場の双線形量どうしの交換関係が、空間的に離れた2点では消えることを確かめた短いメモです。
+    note_en: A short check that commutators of fermion bilinears vanish at spacelike separation. In Japanese.
+
+  - file: handouts/Lie Algebra/Hump.pdf
+    title: Humphreys『Introduction to Lie Algebras and Representation Theory』行間埋めノート
+    title_en: Reading notes on Humphreys, Introduction to Lie Algebras and Representation Theory
+    note: 第I章の基本事項から、半単純リー代数のルート空間分解（第II章）、ルート系の分類と A〜G 型の構成（第III章）までを、行間を埋めながら読んだノートです。
+    note_en: "Chapters I–III: basic concepts, the root space decomposition of semisimple Lie algebras, and the classification and construction of root systems. In Japanese."
+
+  - file: handouts/Lie Algebra/Humphreys9.pdf
+    title: Humphreys §9 ルート系の公理（手書き）
+    title_en: "Humphreys §9: axioms of root systems (handwritten)"
+    note: ルート系の定義と Weyl 群、A₂・B₂・G₂ などの低階数の例、2本のルートがなす角の分類と α-string までの手書きノートです。
+    note_en: The definition of a root system and its Weyl group, low-rank examples such as A₂, B₂ and G₂, angles between pairs of roots, and root strings. In Japanese.
+
+  - file: handouts/Lie Algebra/Humphreys 14.pdf
+    title: Humphreys §14 同型定理（手書き）
+    title_en: "Humphreys §14: the isomorphism theorem (handwritten)"
+    note: 半単純リー代数を単純イデアルに分けて既約ルート系の場合に帰着させる 14.1節と、ルート系の同型からリー代数の同型を導く 14.2節の設定と sl(2) の例までです。
+    note_en: Reduction to the simple case (§14.1) and the set-up of the isomorphism theorem (§14.2), with sl(2) as an example. In Japanese.
+
+  - file: handouts/Lie Algebra/Humphreys 14.2.pdf
+    title: Humphreys §14 同型定理（書き込みあり）
+    title_en: "Humphreys §14: the isomorphism theorem (annotated)"
+    note: 上の §14 のノートに、赤と青で書き込みを加えた版です。
+    note_en: The same §14 notes with added red and blue annotations.
