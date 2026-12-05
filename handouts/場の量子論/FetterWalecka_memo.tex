@@ -1,0 +1,702 @@
+\documentclass[uplatex,dvipdfmx]{jsarticle}
+\usepackage{amsmath,amssymb}
+\usepackage{bm}
+\usepackage{float}
+\usepackage{mathtools}
+\usepackage{ascmac}
+\usepackage{mathrsfs}
+\usepackage{physics}
+\usepackage{here}
+\usepackage{url}
+\usepackage{slashed}
+\usepackage{tikz-cd}
+\usepackage[top=25truemm,bottom=30truemm,left=20truemm,right=20truemm]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+% 文字サイズを大きくする設定
+\titleformat{\section}{\huge\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\Large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\Large\bfseries}{\thesubsubsection}{1em}{}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable, skins, theorems}
+\usepackage[dvipdfmx]{hyperref}
+\usepackage{pxjahyper}
+\usepackage{bookmark}
+\begin{document}
+\title{Fetter Walecka memo}
+\author{高原 賢都}
+\date{\today}
+\maketitle
+\hypertarget{toc}{}\tableofcontents
+\newpage
+\section{Canonical Transformations}
+前章までは,~場の量子論とグリーン関数の枠組みに重点を置いて相互作用する量子多体系を議論してきた.~しかし,~多くの系においては第二量子化されたHamiltonianを簡略化し,~厳密に解くことが可能な近似問題へつなげることで,~より直接的で物理的な見通しが良くなることがある.\\
+この章では.~Fock空間にいける生成消滅演算子の正準変換によって解くことができる一連の問題について学ぶ.~最初の例として,~Bogoliudovの手法に沿って相互作用するBose気体を考え,~次に相互作用するFermi気体について学ぶ.
+\subsection{Interaction Bose gas}
+絶対零度における相互作用するBose気体については,~以前に場の量子論の枠組みの中で考察した.~ここでは,~厳密に対角化可能なHamiltonianの例として,~本質的に同じ問題を扱う.\\
+希薄な気体では粒子の大半は運動量ゼロの状態を占めるので,~運動量移行が小さい2体衝突が支配的であると考えられる.~このような衝突では,~$s$波散乱長$a$というパラメータによって特徴づけることができる.\\
+このような衝突を記述するために,~次のHamiltonianを考える.
+\begin{equation*}
+    \hat{H} = \sum_{\mathbf{k}} \epsilon_{\mathbf{k}}^0 a_{\mathbf{k}}^{\dagger} a_{\mathbf{k}} + \frac{g}{2V} \sum_{\mathbf{k}_1 \mathbf{k}_2 \mathbf{k}_3 \mathbf{k}_4} a_{\mathbf{k}_1}^{\dagger} a_{\mathbf{k}_2}^{\dagger} a_{\mathbf{k}_3} a_{\mathbf{k}_4} \delta_{\mathbf{k}_1 + \mathbf{k}_2, \mathbf{k}_3 + \mathbf{k}_4} \qquad (35.1)
+\end{equation*}
+ここで,~実際のポテンシャル $V(\mathbf{k})$ は実空間でいうデルタ関数$V(\mathbf{r}-\mathbf{r}') = g \delta(\mathbf{r}-\mathbf{r}')$ に相当する擬ポテンシャル $g$ に置き換えられている.~希薄な気体では,~詳細なポテンシャルの形状は重要ではなく,~$s$波散乱長 $a$ だけが物理に寄与するため,~後の式(35.4)にあるように $g \approx 4\pi \hbar^2 a / m$ と置き換えて議論を単純化している.\\
+また,~接触型の相互作用項は運動量 $\mathbf{k}_3, \mathbf{k}_4$ を持つ2つの粒子が衝突し,~運動量 $\mathbf{k}_1, \mathbf{k}_2$ に散乱されるプロセスを表している.~このHamiltonianに対して大部分の粒子が運動量ゼロの状態を占めると仮定して近似することをひとまずの目標にする.\\
+散乱振幅に対するLippmann-Schwinger方程式を逐次的に解くことによって,~
+\begin{equation*}
+    \tilde{f}(\mathbf{k}', \mathbf{k}) = -4\pi f(\mathbf{k}', \mathbf{k}) = \frac{mg}{\hbar^2} + \int \frac{d^3 q}{(2\pi)^3} \frac{(mg/\hbar^2)^2}{k^2 - q^2 + i\eta} + \cdots \qquad (35.2)
+\end{equation*}
+を得る.~低エネルギー極限では,~散乱振幅は $s$波散乱長 $a$ によって特徴づけられるので,~$\tilde{f}(\mathbf{k}', \mathbf{k}) \approx -4\pi a$ と置くことができる.~この関係を式(35.2)に代入すると,~$g$ と $a$ の関係
+\begin{equation*}
+    \frac{4\pi a \hbar^2}{m} = g - \frac{mg^2}{\hbar^2} \int \frac{d^3 q}{(2\pi)^3} \frac{1}{q^2} + \cdots \qquad (35.3)
+\end{equation*}
+となり,~1次の近似で
+\begin{equation*}
+    g \approx \frac{4\pi a \hbar^2}{m} \qquad (35.4)
+\end{equation*}
+となる.~対照的に,~2次の積分は$\log \Lambda$で発散する.~この発散をくりこむために,~積分範囲を有限のカットオフ $Q$ で制限して基底状態の発散と合わせることで有限の値を得ることができる.\\
+ボース粒子は同種粒子であり,~その波動関数は粒子の交換に対して対称である必要がある.~2粒子散乱において,~重心系での散乱角を $\theta$ とすると,~粒子1が角度$\theta$に散乱されるイベントと粒子2が角度$\theta$に散乱されるイベントは区別できないため,~個々の粒子の散乱振幅 $f(\theta)$ を用いて,~全振幅 $f_{B}$は
+\begin{equation*}
+    f_{B}(\theta) = f(\theta) + f(\pi - \theta)
+\end{equation*}
+となる.~よって,~微分断面積は
+\begin{equation*}
+    \frac{d\sigma}{d\Omega} = |f(\theta) + f(\pi - \theta)|^2 \qquad (35.5)
+\end{equation*}
+となる.~$f(\theta) \to -a \quad (k \to 0)$~となるので,~低エネルギー極限では
+\begin{equation*}
+    \frac{d\sigma}{d\Omega} \to |2a|^2 \qquad k \to 0 \qquad (35.6)
+\end{equation*}
+となり,~これは区別可能な粒子のためのものの4倍である.~パラメータ $g$ はこれで観測可能な量と結び付けられたので,~元の多粒子ハミルトニアンである式 (35.1) に戻る.\\
+大部分の粒子が運動量ゼロの状態にあると仮定し,~演算子 $a_0, a_0^{\dagger}$ を単なる数（$c$数）$\sqrt{N_0}$ として扱う.~(コヒーレント状態)相互作用Hamiltonianの各項は $a_0$ と $a_0^{\dagger}$ が現れる回数に従って分類することができ,~ここでは $N_0^2$ と $N_0$ のオーダーの項のみを残すことにする.
+\begin{equation*}
+    \hat{H}_{\text{int}} \approx g(2V)^{-1} \{a_0^{\dagger} a_0^{\dagger} a_0 a_0 + {\sum_{\mathbf{k}}}' [2(a_{\mathbf{k}}^{\dagger} a_{\mathbf{k}} a_0^{\dagger} a_0 + a_{-\mathbf{k}}^{\dagger} a_{-\mathbf{k}} a_0^{\dagger} a_0) + a_{\mathbf{k}}^{\dagger} a_{-\mathbf{k}}^{\dagger} a_0 a_0 + a_0^{\dagger} a_0^{\dagger} a_{\mathbf{k}} a_{-\mathbf{k}}]\} \qquad (35.8)
+\end{equation*}
+ここで,~ダッシュは $\mathbf{k} = 0$ の項を省略することを意味する.~この切り捨てられたHamiltonianは、凝縮体外の粒子間の相互作用を明らかに無視している.~しかしながら,~省略された項は摂動論の3次以上のオーダーでのみエネルギーに寄与し得るので,~良い近似を提供するはずである.\\
+式 (35.7) と (35.8) を組み合わせると,~次の近似されたHamiltonianが得られる.
+\begin{equation*}
+    \hat{H}_{\text{int}} = g(2V)^{-1} [N_0^2 + 2N_0 {\sum_{\mathbf{k}}}' (a_{\mathbf{k}}^{\dagger} a_{\mathbf{k}} + a_{-\mathbf{k}}^{\dagger} a_{-\mathbf{k}}) + N_0 {\sum_{\mathbf{k}}}' (a_{\mathbf{k}}^{\dagger} a_{-\mathbf{k}}^{\dagger} + a_{\mathbf{k}} a_{-\mathbf{k}})] \qquad (35.9)
+\end{equation*}
+一方で,~数演算子は次のようになる.
+\begin{equation*}
+    \hat{N} = N_0 + \frac{1}{2} {\sum_{\mathbf{k}}}' (a_{\mathbf{k}}^{\dagger} a_{\mathbf{k}} + a_{-\mathbf{k}}^{\dagger} a_{-\mathbf{k}}) \qquad (35.10)
+\end{equation*}
+ここでは $N = \langle \hat{N} \rangle$ を与えられたものと考え,~$N_0$ をexplictに消去することを考える.~$N^2$ と $N$ のオーダーの項のみを残す場合、式 (35.10) を式 (35.9) に代入すると、最終的なHamiltonianが得られる.
+\begin{equation*}
+    \hat{H} = \frac{1}{2} V g n^2 + \frac{1}{2} {\sum_{\mathbf{k}}}' [(\epsilon_{\mathbf{k}}^0 + ng)(a_{\mathbf{k}}^{\dagger} a_{\mathbf{k}} + a_{-\mathbf{k}}^{\dagger} a_{-\mathbf{k}}) + ng(a_{\mathbf{k}}^{\dagger} a_{-\mathbf{k}}^{\dagger} + a_{\mathbf{k}} a_{-\mathbf{k}})] \qquad (35.11)
+\end{equation*}
+$\mathbf{k} \neq 0$ の粒子の2次項 $( \sum' a^{\dagger}a )^2$ は微小として無視した.~ここで,~$n = N/V$ は粒子密度である.~\\
+この式は,~相互作用する多体系が、$\mathbf{k}$ と $-\mathbf{k}$ のペアを作り,~互いに干渉しない独立な振動子の集合体としてのHamiltonianに帰着したことを意味している.\\
+(35.11)~は演算子の2次形式であるため厳密に解くことができ,~正準変換によって対角化できる.~$\hat{H}$ の対角化は,~新しい生成・消滅演算子の組を定義することによって行われる.
+\begin{equation*}
+    a_k = u_k \alpha_k - v_k \alpha_{-k}^\dagger \quad a_k^\dagger = u_k \alpha_k^\dagger - v_k \alpha_{-k} \quad (35.12)
+\end{equation*}
+この変換をBogoliubov変換と呼ぶ.~新しい演算子もまた正準交換関係
+\begin{equation*}
+    [\alpha_k, \alpha_{k'}^\dagger] = \delta_{kk'} \quad [\alpha_k, \alpha_{k'}] = [\alpha_k^\dagger, \alpha_{k'}^\dagger] = 0 \quad (35.13)
+\end{equation*}
+に従うならば,~この変換は正準変換であるといえる.~各$\mathbf{k}$に対して,~$u_k$ と $v_k$ は
+\begin{equation*}
+    u_k^2 - v_k^2 = 1 \qquad (35.14)
+\end{equation*}
+という制限を課すことによって,~この条件が満たされる.~実際に
+\begin{align*}
+    [a_k, a_{k'}^\dagger] &= [u_k \alpha_k - v_k \alpha_{-k}^\dagger, u_{k'} \alpha_{k'}^\dagger - v_{k'} \alpha_{-k'}] \\
+    &= u_k u_{k'} [\alpha_k, \alpha_{k'}^\dagger] + v_k v_{k'} [\alpha_{-k}^\dagger, \alpha_{-k'}] \\
+    &= (u_k^2 - v_k^2) \delta_{kk'}
+\end{align*}
+のように直接代入を行えばよい.~(35.12) を直接 $\hat{H}$ に代入すると,~次のような式が得られる.
+\begin{equation*}
+    \begin{split}
+        \hat{H} &= \frac{1}{2}Vgn^2 + {\sum_k}' [(\epsilon_k^0 + ng)v_k^2 - ngu_kv_k]\\
+        &+ \frac{1}{2}{\sum_k}' \{[(\epsilon_k^0 + ng)(u_k^2 + v_k^2) - 2u_kv_kng](\alpha_k^\dagger \alpha_k + \alpha_{-k}^\dagger \alpha_{-k})\}\\
+        &+ \frac{1}{2}{\sum_k}' \{[ng(u_k^2 + v_k^2) - 2u_kv_k(\epsilon_k^0 + ng)](\alpha_k^\dagger \alpha_{-k}^\dagger + \alpha_k \alpha_{-k})\} \quad (35.15)
+    \end{split}
+\end{equation*}
+パラメータ $u_k$ と $v_k$ は式 (35.14) の制限を満たすが,~その比は任意であり,~式 (35.15) を簡略化するために使用できる.~ここでは$\hat{H}$ の最後の行を消去するために選ぶ.~結果として得られるHamiltonianは,~準粒子の数演算子 $\alpha_k^\dagger \alpha_k$ において明示的に対角化され,~すべての固有ベクトルと固有値を決定することができる.\\
+パラメータ $u_k$ と $v_k$ に対する条件は次のようになる.
+\begin{equation*}
+    ng(u_k^2 + v_k^2) = 2u_kv_k(\epsilon_k^0 + ng) \quad (35.16)
+\end{equation*}
+制約 (35.14) はパラメータによる表現
+\begin{equation*}
+    u_k = \cosh \varphi_k \quad v_k = \sinh \varphi_k
+\end{equation*}
+によって組み込むことができ,~式(35.16) は次のように帰着できる.
+\begin{equation*}
+    \tanh 2\varphi_k = \frac{ng}{\epsilon_k^0 + ng}
+\end{equation*}
+左辺は開区間 $(-1, 1)$ にあるため,~この方程式はポテンシャルが斥力 ($g > 0$) の場合にのみ,~すべての $k$ について解くことができる.~
+標準的な双曲線関数の恒等式を用いると,~次のような式が得られる.
+\begin{equation*}
+    v_k^2 = u_k^2 - 1 = \frac{1}{2}[E_k^{-1}(\epsilon_k^0 + ng) - 1] \quad (35.17)
+\end{equation*}
+\textbf{proof of (35.17)}\\
+計算を簡略化するために $A_k = \epsilon_k^0 + ng$ と置く.~式 (35.16)の両辺を2乗して各項を$v_k^2$の関数として整理すると,~次のような式が得られる.
+\begin{equation*}
+    \begin{split}
+        n^2 g^2 (u_k^2 + v_k^2)^2 = 4 u_k^2 v_k^2 A_k^2\\
+        \Leftrightarrow n^2 g^2 (1 + 2v_k^2)^2 = 4 v_k^2 (1 + v_k^2) A_k^2\\
+        \Leftrightarrow (ng)^2 = (4v_k^4 + 4v_k^2) (A_k^2 - (ng)^2)\\
+        \Leftrightarrow \frac{(ng)^2}{E_k^2} + 1 = 4v_k^4 + 4v_k^2 + 1\\
+        \Leftrightarrow v_k^2 = \frac{1}{2}[E_k^{-1} A_k - 1] \quad \text{(証明終)}
+    \end{split}
+\end{equation*}
+ここで,~
+\begin{equation*}
+    E_k \equiv [(\epsilon_k^0 + ng)^2 - (ng)^2]^{\frac{1}{2}} \quad (35.18)
+\end{equation*}
+で定義した.~式 (35.14) から (35.18) を組み合わせると
+\begin{equation*}
+    \hat{H} = \frac{1}{2}Vgn^2 - \frac{1}{2}{\sum_k}' (\epsilon_k^0 + ng - E_k) + \frac{1}{2}{\sum_k}' E_k(\alpha_k^\dagger \alpha_k + \alpha_{-k}^\dagger \alpha_{-k}) \quad (35.19)
+\end{equation*}
+を得る.~演算子 $\alpha_k^\dagger \alpha_k$ は $0, 1, 2, \dots$ の固有値を持つ.~したがって,~$\hat{H}$ の基底状態 $|\mathbf{O}\rangle$ は次の条件によって決定され,
+\begin{equation*}
+    \alpha_k |\mathbf{O}\rangle = 0 \quad \text{for all } k \neq 0 ~\quad (35.20)
+\end{equation*}
+準粒子の真空として解釈される.~$a_k$ も $a_k^\dagger$ も$|\mathbf{O}\rangle$ を消滅させないため,~$|\mathbf{O}\rangle$ は摂動を受けていない固有状態の組み合わせで表せる.~その場合,~基底状態のエネルギーは次で与えられる.
+\begin{equation*}
+    E = \langle \mathbf{O} | \hat{H} | \mathbf{O} \rangle = \frac{1}{2}Vn^2g + \frac{1}{2}{\sum_k}' (E_k - \epsilon_k^0 - ng) \quad (35.21)
+\end{equation*}
+さらに,~すべての励起状態は様々な数の相互作用しないBose粒子に対応し,~それぞれが励起エネルギー $E_k$ を持つ.~このスペクトルは,~希薄な剛体球ボース気体に対して第22節で得られたものと同じ形をしている.
+\begin{equation*}
+    E_k = \sqrt{(\epsilon_k^0 + ng)^2 - (ng)^2} = \sqrt{(\epsilon_k^0)^2 + 2\epsilon_k^0 ng}
+\end{equation*}
+であり,~自由粒子のエネルギーは $\epsilon_k^0 = \frac{\hbar^2 k^2}{2m}$ である.~低エネルギー極限を考えると
+\begin{equation*}
+    E_k \approx \sqrt{2ng \epsilon_k^0} = \hbar k \sqrt{\frac{4\pi a n \hbar^2}{m^2}} \quad (35.22)
+\end{equation*}
+となる.~このスペクトルは線形であり,~分散関係は $(4\pi a n \hbar^2/m^2)^{\frac{1}{2}}$ で与えられる速度を持つフォノンと同じ形式である.\\
+高エネルギー極限を考えると
+\begin{equation*}
+    \begin{split}
+        E_k &= \sqrt{(\epsilon_k^0 + ng)^2 - (ng)^2} \\
+        &= (\epsilon_k^0 + ng) \sqrt{1 - \left( \frac{ng}{\epsilon_k^0 + ng} \right)^2}\\
+        &\approx \epsilon_k^0 + ng - \frac{(ng)^2}{2\epsilon_k^0}\\
+        &\approx \epsilon_k^0 + ng = \epsilon_k^0 + \frac{4\pi a n \hbar^2}{m} \quad (35.23)
+    \end{split}
+\end{equation*}
+となる.~基底状態 $|\mathbf{O}\rangle$ における分布関数は
+\begin{equation*}
+    n_k = \langle \mathbf{O} | a_k^\dagger a_k | \mathbf{O} \rangle = v_k^2 \langle \mathbf{O} | \alpha_k \alpha_k^\dagger | \mathbf{O} \rangle = v_k^2 \quad (35.23)
+\end{equation*}
+となる.~$k \rightarrow 0$ に対して $k^{-1}$ として変化して,~$k \rightarrow \infty$ では,~$v_k^2 \propto k^{-4}$ となるので,~凝縮体から外れた粒子の総数が有限にとどまることが保証される.\\
+相互作用によって,~運動量ゼロの凝縮体から粒子が取り除かれることがわかる.~実際,~任意に高い運動量を持つ粒子が見つかる確率は0でない.~次のように定義されるdepletionを考える.
+\begin{equation*}
+    \frac{N - N_0}{N} = \frac{1}{N} {\sum_k}' v_k^2  = \frac{1}{n} \int \frac{d^3 k}{(2\pi)^3} v_k^2
+\end{equation*}
+無次元変数$x = \hbar k / \sqrt{2mng}$ を導入して,~この積分を評価すると
+\begin{equation*}
+    \frac{N - N_0}{N} = \frac{1}{n} \frac{4\pi}{(2\pi)^3} \left( \frac{2mng}{\hbar^2} \right)^{3/2} \frac{1}{2} \int_0^\infty x^2 \left[ \frac{x^2 + 1}{x\sqrt{x^2 + 2}} - 1 \right] dx
+\end{equation*}
+となる.~$x = \sqrt{2} \sinh \theta$ と置換すると,~積分部分の値は$\frac{\sqrt{2}}{3}$ となるので,~最終的な結果は
+\begin{equation*}
+    \frac{N - N_0}{N} = \frac{8}{3\sqrt{\pi}} (na^3)^{1/2} \qquad (35.24)
+\end{equation*}
+を得ることができる.~\\
+単純な摂動論を用いて基底状態のエネルギーを計算しようとすると,~高運動量側で和が無限大に発散してしまう.~これは「相互作用ポテンシャルが運動量によらず一定である」という,~計算を簡略化するための物理的仮定に起因する問題である.~より現実的なポテンシャルを用いれば計算は収束すると思われるが,~その必要はなく,~結合定数を散乱長で書き直す際の展開式の中にエネルギー計算時と全く同じ発散が含まれているため,~この見かけの発散をくりこむことができる.~\\
+結果として,~理論上の結合定数を消去して観測可能な散乱長 $a$ を用いて基底状態のエネルギーを表すことができる.~これらの主張を検証するために,~2次のエネルギーシフトを足し引きすることで式(35.21)を次のように書き換えることができる.
+\begin{equation*}
+    E = \frac{1}{2}Vn^2g - \frac{1}{2}(ng)^2 \sum_k' \frac{1}{\hbar^2k^2/m} + \frac{1}{2} \sum_k' \left( E_k - \epsilon_k^0 - ng + \frac{mn^2g^2}{\hbar^2k^2} \right)
+\end{equation*}
+最後の和が収束することは$\epsilon_k^0 \gg ng$での展開でオーダーを評価することでわかる.~さらに最初の2つの項は,~散乱長 $a$ に対する式(35.3)の展開における項そのものである.~よって,
+\begin{equation*}
+    \begin{split}
+        \frac{E}{N} &= \frac{1}{2}n \left( g - \frac{mg^2}{\hbar^2} \int \frac{d^3k}{(2\pi)^3} \frac{1}{k^2} \right) + \frac{1}{2}g \int \frac{d^3k}{(2\pi)^3} \left( \frac{E_k}{ng} - \frac{\epsilon_k^0}{ng} - 1 + \frac{ng}{2\epsilon_k^0} \right)\\
+        &= \frac{2\pi a \hbar^2 n}{m} \left\{ 1 + 8 \left( \frac{2na^3}{\pi} \right)^{\frac{1}{2}} \int_0^\infty y^2 dy \left[ (y^4 + 2y^2)^{\frac{1}{2}} - y^2 - 1 + \frac{1}{2y^2} \right] \right\}\\
+        &= \frac{2\pi a \hbar^2 n}{m} \left[ 1 + \frac{128}{15} \left( \frac{na^3}{\pi} \right)^{\frac{1}{2}} \right] \qquad (35.25)
+    \end{split}
+\end{equation*}
+これはまさに式(22.19)である.~しかしこれら2つの計算は全く異なることに注意されたい.~なぜなら,~第22節では $E - \frac{1}{2}\mu N$ を評価したのに対し,~ここでは $E$ を直接評価しているからである.\\
+式(35.25)から省略された代表的な項の大きさを調べることは興味深い.~まず,~凝縮体外の粒子間の相互作用を考える.~この寄与の見積もりとして,~相互作用の強さにベアの数をかける.
+\begin{equation*}
+    \frac{g}{2V} \frac{1}{2}(N - N_0)^2 = \frac{1}{4} ng N \left[ \frac{8}{3} \left( \frac{na^3}{\pi} \right)^{\frac{1}{2}} \right]^2 = N \frac{2\pi \hbar^2 a n}{m} \frac{1}{2} \left[ \frac{8}{3} \left( \frac{na^3}{\pi} \right)^{\frac{1}{2}} \right]^2
+\end{equation*}
+式(35.11)では,~凝縮体から外れた粒子の数の2乗を無視するという以下の置き換えによって近似が行われている.
+\begin{equation*}
+    \frac{gN_0^2}{2V} \rightarrow \frac{gN^2}{2V} - \frac{gN(N - N_0)}{V}
+\end{equation*}
+この表式は,~次のオーダーの項を省略している.
+\begin{equation*}
+    \frac{g}{2V}(N - N_0)^2 = N \frac{2\pi \hbar^2 a n}{m} \left[ \frac{8}{3} \left( \frac{na^3}{\pi} \right)^{\frac{1}{2}} \right]^2
+\end{equation*}
+この項は,~粒子の平均間隔$d \sim n^{-1/3}$が散乱長 $a$ よりも十分に長いという希薄な系において非常に小さくなるため,~近似は正当化される.\\
+最後に,~$g$ を消去して $a$ に置き換えるための式(35.3)の使用について考える.~エネルギーの主要項は
+\begin{equation*}
+    \frac{E}{N} = \frac{gN}{2V} + \cdots  = \frac{2\pi a \hbar^2 n}{m} + \cdots  \qquad (35.26)
+\end{equation*}
+という形をしている.~この項は,~希薄フェルミ気体に対する1次の補正
+\begin{equation*}
+    \frac{E}{N} - \frac{3}{5}\epsilon_F^0 = \frac{2}{3\pi} k_F a \frac{\hbar^2 k_F^2}{2m} = \frac{\pi \hbar^2 a n}{m} (2 - 1) \qquad (35.28)
+\end{equation*}
+と比較することができる.~異なるスピンの対する縮退因子を除けばこれは同じである.~式(35.26)への補正には,~式(35.21)の追加項に加えて,~式(35.3)の2次の項が必要となる.~しかし,~一旦発散を消去してしまえば,~残りの補正項において $g = 4\pi a \hbar^2 / m$ と置くことが許される.~この最後の近似によって導入される誤差は高次であり,~本アプローチでは無視できる.\\
+基底状態エネルギーと凝縮体の枯渇に関する上記の結果は,~第22節でQFTの手法を用いて得られた結果を再現している.~正準変換は、基底状態と励起状態のより物理的な描像を提供するものの,~高次の計算にはあまり適していない.~もちろん,~原理的には相互作用ハミルトニアン(35.8)における全ての高次項を保持することは可能である.~その場合,~これら2つのアプローチは同じ物理的近似に基づいているため,~同一の結果に導かれるはずであるが,~実際の計算には一般にグリーン関数を用いた方法に依存している.
+\newpage
+\subsection{Cooper Pairs}
+超伝導体で最も注目するべき性質は電磁場に関連するものであるが,~超伝導体は微視的理論の発展において中心的な役割を果たした顕著な熱力学的効果も示す.~\\
+電子比熱$C_{el}$ は低温($k_B T \ll \Delta$)において以下のように指数関数的に変化する.~これは,~基底状態と励起状態を隔てるエネルギーギャップ $\Delta$ を持つ集団に典型的なものである.
+\begin{equation}
+    C_{el} \propto \exp\left(-\frac{\Delta}{k_B T}\right) \qquad T \to 0 ~~
+\end{equation}
+\textbf{導出}\\
+2状態系の分配関数 $z = 1 + e^{-\beta \Delta}$ から,~系全体の分配関数$Z =z^N$を考えると,~
+\begin{equation}
+    U =-\frac{\partial \ln Z}{\partial \beta} = N \frac{\Delta e^{-\beta \Delta}}{1 + e^{-\beta \Delta}} \approx N \Delta e^{-\beta \Delta}
+\end{equation}
+となることから,~比熱$C_{el} = \frac{\partial U}{\partial T}$は
+\begin{equation}
+    C_{el} = \frac{N \Delta^2}{k_B T^2} \exp\left(-\frac{\Delta}{k_B T}\right)  \propto \exp\left(-\frac{\Delta}{k_B T}\right)  \qquad T \to 0
+\end{equation}
+と計算できる.~\\\\
+もう一つの重要な実験的観測は同位体効果であり,~同じ元素の異なる同位体の相転移温度$T_c$は,~イオン質量$M$の関数として次のように変化する.
+\begin{equation}
+    T_c \propto M^{-\alpha} \qquad \alpha \approx 0.5
+\end{equation}
+本節では,~Cooperによる単純なモデルを調べることによって,~2つのフェルミ粒子の間の引力相互作用が束縛対の出現につながることを示す.~\\
+ポテンシャル $\lambda V(x_1, x_2)$ を介して相互作用するフェルミ海における2つのフェルミ粒子のシュレディンガー方程式を考える.~運動エネルギー項を$T$とすると,
+\begin{equation}
+    [T_1 + T_2 + \lambda V(1, 2)]\psi(1, 2) = E\psi(1, 2)
+\end{equation}
+となる.~摂動論を考えると,~$H_0=T_1 + T_2$ の固有状態 $\varphi_n$と固有値$E_n$を用いて,~
+\begin{equation}
+    E - E_0 = \langle\varphi_0|\lambda V|\psi(1, 2)\rangle 
+\end{equation}
+\begin{equation}
+    \psi(1, 2) = \varphi_0(1, 2) + \sum_{n \neq 0} \varphi_n(1, 2) \frac{1}{E - E_n} \langle\varphi_n|\lambda V|\psi(1, 2)\rangle
+\end{equation}
+と書くことができる.~系が体積 $V$ の大きな箱に閉じ込められている場合,~摂動のない波動関数は周期境界条件を満たす平面波となる.
+\begin{equation}
+    \varphi_{k_1, k_2}(1, 2) = \frac{1}{V} e^{i(k_1 \cdot x_1 + k_2 \cdot x_2)}
+\end{equation}
+真空中に2つの電子しか存在しないのであれば,~散乱後の運動量$\mathbf{k}_1, \mathbf{k}_2$ には何の制限もない.~しかし,~絶対零度付近においてはフェルミ海が形成されているので,~$k \le k_F$ の領域には別の電子が状態を占有している.~よって,~式(36.4)に出てくる中間状態の和 $\sum_n$~は$k > k_F$ の領域のみに制限されるため,~
+\begin{equation}
+    \sum_n \to \sum_{\mathbf{k}_1\mathbf{k}_2 > k_F}
+\end{equation}
+のように置き換えることができる.~2つの電子を取り出して議論しているものの,~その運動は背景にある多体系(フェルミ海)の存在によって影響を受けており,~この制限がクーパー対の形成に重要な役割を果たす.~\\
+均質な媒質中では対$1,2$の全運動量は保存されるため,~以下の定義を導入する.
+\begin{equation}
+    \mathbf{P} = \mathbf{k}_1 + \mathbf{k}_2 \qquad \mathbf{k} = \frac{1}{2}(\mathbf{k}_1 - \mathbf{k}_2)
+\end{equation}
+\begin{equation}
+    \mathbf{R} = \frac{1}{2}(\mathbf{x}_1 + \mathbf{x}_2) \qquad \mathbf{x} = \mathbf{x}_1 - \mathbf{x}_2
+\end{equation}
+\begin{equation}
+    v = m V \hbar^{-2} \qquad E = \frac{\hbar^2 \kappa^2}{m} + \frac{\hbar^2 P^2}{4m}
+\end{equation}
+これによって,~
+\begin{equation}
+    \mathbf{k}_1 = \frac{\mathbf{P}}{2} + \mathbf{k}, \qquad \mathbf{k}_2 = \frac{\mathbf{P}}{2} - \mathbf{k}
+\end{equation}
+\begin{equation}
+    \mathbf{x}_1 = \mathbf{R} + \frac{\mathbf{x}}{2}, \qquad \mathbf{x}_2 = \mathbf{R} - \frac{\mathbf{x}}{2}
+\end{equation}
+となるので,~
+\begin{equation}
+    \mathbf{k}_1 \cdot \mathbf{x}_1 + \mathbf{k}_2 \cdot \mathbf{x}_2 = \left( \frac{\mathbf{P}}{2} + \mathbf{k} \right) \cdot \left( \mathbf{R} + \frac{\mathbf{x}}{2} \right) + \left( \frac{\mathbf{P}}{2} - \mathbf{k} \right) \cdot \left( \mathbf{R} - \frac{\mathbf{x}}{2} \right)  = \mathbf{P} \cdot \mathbf{R} + \mathbf{k} \cdot \mathbf{x}
+\end{equation}
+より,~式(36.8)の自由粒子の波動関数は重心運動と相対運動の平面波の積として完全に分離できる.
+\begin{equation}
+    \varphi_{\mathbf{k}_1\mathbf{k}_2}(1, 2) = V^{-\frac{1}{2}} e^{i\mathbf{P}\cdot\mathbf{R}} V^{-\frac{1}{2}} e^{i\mathbf{k}\cdot\mathbf{x}}
+\end{equation}
+均質な媒質であるとは,~系が空間的に一様であり並進対称性を持つことを意味するので,~2粒子間の相互作用ポテンシャル $\lambda V(1, 2)$ は相対距離のみの関数 $\lambda V(\mathbf{x})$と書ける.~このとき,~系の全ハミルトニアン $H = T_1 + T_2 + \lambda V(\mathbf{x})$ は全運動量演算子 $\hat{\mathbf{P}} = -i\hbar\nabla_{\mathbf{R}}$ と交換するので,~$[H, \hat{\mathbf{P}}] = 0$となり,~波動関数 $\psi(1, 2)$も全運動量 $\mathbf{P}$ の固有状態にならなければならない.~全運動量は保存するため,~散乱で変化するのは相対運動量 $\mathbf{k}$ だけである.~したがって,~波動関数 $\psi(1, 2)$ は重心の平面波因子 $V^{-1/2} e^{i\mathbf{P}\cdot\mathbf{R}}$ を括り出すことができ,~残った相対座標 $\mathbf{x}$ にのみ依存する部分を内部波動関数 $V^{-1/2}\psi_{\mathbf{P}, \mathbf{k}}(\mathbf{x})$ と定義することによって,
+\begin{equation}
+    \psi(1, 2) = V^{-\frac{1}{2}} e^{i\mathbf{P}\cdot\mathbf{R}} V^{-\frac{1}{2}} \psi_{\mathbf{P}, \mathbf{k}}(\mathbf{x}) ,\qquad \kappa^2 - k^2 = \lambda V^{-1} \langle\mathbf{k}|v|\psi_{\mathbf{P}, \mathbf{k}}\rangle
+\end{equation}
+のように書くことができる.\\
+式(36.14)を式(36.4)および(36.5)に代入すると,~次のようになる.
+\begin{equation}
+    \psi_{\mathbf{P}, \mathbf{k}}(\mathbf{x}) = e^{i\mathbf{k}\cdot\mathbf{x}} + \lambda \int_{\Gamma} \frac{d^3t}{(2\pi)^3} e^{i\mathbf{t}\cdot\mathbf{x}} \frac{1}{\kappa^2 - t^2} \langle\mathbf{t}|v|\psi_{\mathbf{P}, \mathbf{k}}\rangle
+\end{equation}
+ここで,~$\left|\frac{1}{2}\mathbf{P} \pm \mathbf{k}\right| < k_F,\quad \Gamma \equiv \left|\frac{1}{2}\mathbf{P} \pm \mathbf{t}\right| > k_F$~となる.~
+これはBethe-Goldstone方程式として知られており,~単にフェルミ気体中の2つのフェルミ粒子の対するSchrödinger方程式であり,~Pauliの排他律によって他のフェルミ粒子で占有されている中間粒子の出現が禁じられている.~相互作用する対は初期状態においてフェルミ海の内側にいるため,~実遷移を起こすことはできない.~しかし,~式(36.15)の最後の項に見られるようにFermi海の外側のすべての状態への仮想遷移を起こすことは可能である.~結果として,~この方程式の解は元の成分 $\frac{1}{2}\mathbf{P} + \mathbf{k}$ と $\frac{1}{2}\mathbf{P} - \mathbf{k}$ に加えて満たされていないすべての状態に対応する運動量成分を持つ.\\
+一般にBethe-Goldstone方程式は数値計算の手法を用いないと解くことができないので,~ここでは厳密解を得ることができるモデル的な2粒子ポテンシャルを導入する.~ポテンシャルの概念はまず非局所ポテンシャルを含むように一般化される.
+\begin{equation}
+    v(\mathbf{x}) \to v(\mathbf{x}, \mathbf{x}') ,\qquad \int d^3x \, e^{-i\mathbf{k}\cdot\mathbf{x}} v(\mathbf{x})\psi(\mathbf{x}) \to \int d^3x \, d^3x' \, e^{-i\mathbf{k}\cdot\mathbf{x}} v(\mathbf{x}, \mathbf{x}')\psi(\mathbf{x}')
+\end{equation}
+局所ポテンシャルは次の極限として得られる.
+\begin{equation}
+    v(\mathbf{x}, \mathbf{x}') \to v(|\mathbf{x}|)\delta(\mathbf{x} - \mathbf{x}')
+\end{equation}
+ここで,~非局所可分ポテンシャルを考える.~これは次の形を取る.
+\begin{equation}
+    v(\mathbf{x}, \mathbf{x}') = u(|\mathbf{x}|)u(|\mathbf{x}'|)^*
+\end{equation}
+Fourier変換は次のようになる.
+\begin{equation}
+    \int d^3x \, e^{-i\mathbf{k}\cdot\mathbf{x}} u(\mathbf{x}) = u(\mathbf{k}) \qquad (36.19)
+\end{equation}
+可分ポテンシャルを用いると式(36.16)は次のようになる.
+\begin{equation}
+    \kappa^2 - k^2 = \lambda V^{-1} u(\mathbf{k}) \int d^3x \, u(\mathbf{x})^* \psi_{\mathbf{P}, \mathbf{k}}(\mathbf{x})
+\end{equation}
+\textbf{導出}\\
+非局所ポテンシャルにおける行列要素 $\langle\mathbf{k}|v|\psi_{\mathbf{P}, \mathbf{k}}\rangle$ を具体的に計算すると,
+\begin{equation}
+    \begin{split}
+        \langle\mathbf{k}|v|\psi_{\mathbf{P}, \mathbf{k}}\rangle &= \int d^3x \int d^3x' \, e^{-i\mathbf{k}\cdot\mathbf{x}} v(\mathbf{x}, \mathbf{x}') \psi_{\mathbf{P}, \mathbf{k}}(\mathbf{x}')\\
+            &= \int d^3x \int d^3x' \, e^{-i\mathbf{k}\cdot\mathbf{x}} u(\mathbf{x})u(\mathbf{x}')^* \psi_{\mathbf{P}, \mathbf{k}}(\mathbf{x}')\\
+            &= u(\mathbf{k}) \int d^3x \, u(\mathbf{x})^* \psi_{\mathbf{P}, \mathbf{k}}(\mathbf{x})
+    \end{split}
+\end{equation}
+より,~式(36.20)が得られる.~\\
+右辺に式(36.15)を代入すると,~次のようになる.
+\begin{equation}
+    \kappa^2 - k^2 = \frac{\lambda|u(\mathbf{k})|^2}{V} + \lambda \int_{\Gamma} \frac{d^3t}{(2\pi)^3} u(\mathbf{t})^* \frac{1}{\kappa^2 - t^2} u(\mathbf{t}) (\kappa^2 - k^2)
+\end{equation}
+\textbf{導出}\\
+任意の中間状態の運動量 $\mathbf{t}$ に対する行列要素 $\langle\mathbf{t}|v|\psi_{\mathbf{P}, \mathbf{k}}\rangle$ も同様に計算できる.
+\begin{equation}
+    \langle\mathbf{t}|v|\psi_{\mathbf{P}, \mathbf{k}}\rangle = u(\mathbf{t}) \int d^3x' \, u(\mathbf{x}')^* \psi_{\mathbf{P}, \mathbf{k}}(\mathbf{x}')
+\end{equation}
+これを式(36.15)の右辺の行列要素に代入すると,~波動関数 $\psi_{\mathbf{P}, \mathbf{k}}(\mathbf{x})$ は次のように書ける.
+\begin{equation}
+    \psi_{\mathbf{P}, \mathbf{k}}(\mathbf{x}) = e^{i\mathbf{k}\cdot\mathbf{x}} + \lambda \int_{\Gamma} \frac{d^3t}{(2\pi)^3} e^{i\mathbf{t}\cdot\mathbf{x}} \frac{1}{\kappa^2 - t^2} u(\mathbf{t}) \left( \int d^3x' \, u(\mathbf{x}')^* \psi_{\mathbf{P}, \mathbf{k}}(\mathbf{x}') \right)
+\end{equation}
+式(36.20)の右辺にある積分の形を作るため,~この式の両辺に $u(\mathbf{x})^*$ を掛けて全空間 $\mathbf{x}$ で積分を実行すると,~次のようになる.\\
+左辺
+\begin{equation}
+    \int d^3x \, u(\mathbf{x})^* \psi_{\mathbf{P}, \mathbf{k}}(\mathbf{x}) = \frac{V(\kappa^2 - k^2)}{\lambda u(\mathbf{k})}
+\end{equation}
+右辺第1項
+\begin{equation}
+    \int d^3x \, u(\mathbf{x})^* e^{i\mathbf{k}\cdot\mathbf{x}} = \left( \int d^3x \, u(\mathbf{x}) e^{-i\mathbf{k}\cdot\mathbf{x}} \right)^* = u(\mathbf{k})^*
+\end{equation}
+右辺第2項
+\begin{equation}
+    \begin{split}
+        \text{右辺第2項} &= \lambda \int_{\Gamma} \frac{d^3t}{(2\pi)^3} \left( \int d^3x \, u(\mathbf{x})^* e^{i\mathbf{t}\cdot\mathbf{x}} \right) \frac{1}{\kappa^2 - t^2} u(\mathbf{t}) \left( \int d^3x' \, u(\mathbf{x}')^* \psi_{\mathbf{P}, \mathbf{k}}(\mathbf{x}') \right) \\
+        &= \lambda \int_{\Gamma} \frac{d^3t}{(2\pi)^3} u(\mathbf{t})^* \frac{1}{\kappa^2 - t^2} u(\mathbf{t}) \left( \int d^3x' \, u(\mathbf{x}')^* \psi_{\mathbf{P}, \mathbf{k}}(\mathbf{x}') \right)
+    \end{split}
+\end{equation}
+これをまとめると,~次のようになる.
+\begin{equation}
+    \frac{V(\kappa^2 - k^2)}{\lambda u(\mathbf{k})} = u(\mathbf{k})^* + \lambda \int_{\Gamma} \frac{d^3t}{(2\pi)^3} \frac{|u(\mathbf{t})|^2}{\kappa^2 - t^2} \left( \frac{V(\kappa^2 - k^2)}{\lambda u(\mathbf{k})} \right)
+\end{equation}
+この方程式の両辺に $\frac{\lambda u(\mathbf{k})}{V}$ を掛けると,~式(36.22)が得られる.\\
+これは次のように整理できる.
+\begin{equation}
+    \frac{1}{\lambda} = \frac{1}{V}\frac{|u(\mathbf{k})|^2}{\kappa^2 - k^2} + \int_{\Gamma} \frac{d^3t}{(2\pi)^3} \frac{|u(\mathbf{t})|^2}{\kappa^2 - t^2} \equiv f(\kappa^2) \
+\end{equation}
+この方程式から,~$\kappa^2$を決定することができ,~関係式
+\begin{equation}
+    \Delta E =E - E_{\text{free}} =\left( \frac{\hbar^2 P^2}{4m} + \frac{\hbar^2 \kappa^2}{m} \right) - \left( \frac{\hbar^2 P^2}{4m} + \frac{\hbar^2 k^2}{m} \right) = \frac{\hbar^2}{m}(\kappa^2 - k^2)
+\end{equation}
+からエネルギーシフトを得ることができる.~\\
+$f(\kappa^2)$を図示すると,~Fig36.2のようになる.~これは$\kappa^2 = k^2$で特異性を持ち,~ $\kappa^2 = k_F^2 - \frac{1}{4}P^2$ で発散を起こす.~引力ポテンシャル$\lambda <0$の場合には$\kappa^2$は解$k_1^2$と$k_2^2$として,~$k_1^2 = k_c^2 < k^2$と,~$k_2^2 \gtrsim k^2$~の2つを持ち,~斥力ポテンシャル$\lambda > 0$の場合には$k^2 \gtrsim k_1^2$~の1つを持つ.~
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{fkappapic.png}
+    \caption{$f(\kappa^2)$のグラフ}
+    \label{fig:36-2}
+\end{figure}
+斥力ポテンシャルの場合には,~$\kappa^2 - k^2 \approx \lambda V^{-1} |u(\mathbf{k})|^2 + O(\lambda^2)$~から,~$|u(\mathbf{k})|^2 V^{-1}$ に比例する小さな量だけエネルギーがシフトするが,~引力相互作用の場合には,~$k_c$という$k$より明らかに低い解が存在してエネルギーは大きくシフトする.~式(36.22)の第1項は$k$ がちょうど $k_c$ に等しくない限り無視できるため,~$k_c$ の近似値は次の方程式の解から得られる.
+\begin{equation}
+    \frac{1}{\lambda} = \int_{\Gamma} \frac{d^3t}{(2\pi)^3} \frac{|u(\mathbf{t})|^2}{k_c^2 - t^2}
+\end{equation}
+よって,~$k > k_c$ である限り,~対の基底状態エネルギーはその初期の相対波長ベクトル $\mathbf{k}$ に依存せず,~$\kappa^2 \approx k^2$となる通常の解の振る舞いとは大きく異なる.~この解について積分を評価することで解析をする.~
+\begin{equation}
+    \frac{1}{|\lambda|}= \frac{1}{(2\pi)^3} \int_{\Gamma} d^3t \, \frac{|u(\mathbf{t})|^2}{(t^2 - \kappa^2)}
+\end{equation}
+$P=0$ の場合を考える.~$\Gamma$を半径$k_F$の球の外側の領域となるので,~この積分は次のように書き換えることができる.
+\begin{equation}
+    \frac{1}{|\lambda|} = \int_{k_F}^{\infty} \frac{t^2 dt}{2\pi^2} \frac{|u(\mathbf{t})|^2}{t^2 - \kappa^2} = \frac{k_F}{2\pi^2} \int_{1}^{\infty} x^2 dx \, \frac{|u(k_F x)|^2}{x^2 - (\kappa/k_F)^2}
+\end{equation}
+$c = \kappa/k_F$ と置き,~$f(x) = x^2 |u(k_F x)|^2$,~$g'(x) = \frac{1}{x^2 - c^2}$ と置くと,
+\begin{equation}
+    g(x) = \int \frac{1}{x^2 - c^2} dx = \frac{1}{2c} \ln \left| \frac{x-c}{x+c} \right|
+\end{equation}
+より,~部分積分をすると,
+\begin{equation}
+    \begin{split}
+        \int_{1}^{\infty} f(x)g'(x) dx &= \left[ x^2 |u(k_F x)|^2 \frac{1}{2c} \ln \left| \frac{x-c}{x+c} \right| \right]_1^\infty - \int_{1}^{\infty} \frac{d}{dx} \left( x^2 |u(k_F x)|^2 \right) \frac{1}{2c} \ln \left| \frac{x-c}{x+c} \right| dx\\
+        &\approx  \frac{|u(k_F)|^2}{2c} \ln \left( \frac{1+c}{1-c} \right) \approx \frac{|u(k_F)|^2}{2} \left( \ln \frac{k_F^2}{k_F^2 - \kappa^2} + \ln 4 \right)
+    \end{split}
+\end{equation}
+となる.~ここで$c = \kappa/k_F \approx 1$ と近似し,~ポテンシャルは運動量の滑らかな関数であると仮定されているため,~残りの有限な積分は無視した.~式(36.27)の全体にかかる係数 $\frac{k_F}{2\pi^2}$ をかけると,
+\begin{equation}
+    \frac{1}{|\lambda|} \approx \frac{k_F}{4\pi^2} |u(k_F)|^2 \ln \frac{k_F^2}{k_F^2 - \kappa^2} 
+\end{equation}
+が得られる.~$P=0$ の場合なので,~相互作用に関与する電子対はフェルミ面上に存在する.~したがって,~初期の相対運動量は $k = k_F$となるので,~エネルギーシフトは次のようになる.
+\begin{equation}
+    \Delta E = \frac{\hbar^2}{m} (\kappa^2 - k_F^2)
+\end{equation}
+束縛対が形成されることによるエネルギーの低下分(結合エネルギー)を$\Delta$と定義すると,~エネルギーシフトは$\Delta E = -\Delta$となるので,~
+\begin{equation}
+    \kappa^2 = k_F^2 - m \Delta \hbar^{-2}
+\end{equation}
+となる.~$k_F^2 - \kappa^2 = \frac{m \Delta}{\hbar^2}$~を式(36.28)に代入すると,~次のようになる.
+\begin{equation}
+    \frac{1}{|\lambda|} = \frac{k_F}{4\pi^2} |u(k_F)|^2 \ln \left( \frac{\hbar^2 k_F^2}{m \Delta} \right)
+\end{equation}
+この方程式から,~束縛対の結合エネルギー$\Delta$は次のように得られる.
+\begin{equation}
+    \Delta = \frac{\hbar^2 k_F^2}{m} \exp\left[ -\frac{4\pi^2}{k_F |\lambda| |u(k_F)|^2} \right]
+\end{equation}
+実際に図からも,~$\lambda$が小さい場合には$\Delta$は非常に小さくなることがわかり,~この式の結果と一致する.\\
+式(36.29)は,~$k > k_c$ であるときにはいつでも対の基底状態エネルギーを決定することができる.~対応する $\Delta$ の表現にはいくつかの非常に注目すべき特徴がある.~\\
+1.~対のエネルギーシフト $\Delta E$~は体積に依存しない.\\
+2.~$\Delta$ は摂動論では決して得ることができない.\\
+3.~$\Delta(P)$ は $P = 0$ の対に対して最大になる.~(今回の計算では$P=0$としたが,~これは一般に選べるのでギャップに引数を付けた.)\\
+4.~任意の弱い有限範囲の引力ポテンシャルに対して束縛対が出現することは媒質の存在に決定的に依存している.~自由空間にある2つの粒子はポテンシャルの強さがある臨界値を超えない限り束縛状態を形成しない.\\
+フェルミ面付近で反対向きの運動量とスピンを持つ2つの粒子が,~引力相互作用が存在する限り束縛対を形成することを意味している.~このようにして,~系はそのエネルギーを $\Delta$ だけ低下させ基底状態は明らかに不安定になる.~このCooperのモデルは2つの粒子に制限されているので,~多くのクーパー対を巻き込んでいるであろう新しい基底状態を記述することはまだできない.~それにも関わらず,~この計算は不安定性の定性的な記述を提供し,~新しい基底状態が摂動展開によって得られないことを示している.~次節では,~Bogoliubovの正準変換によって,~このような系の多体基底状態をどのように調べられるかを示す.
+
+\subsection{Interaction Fermi Gas}
+この章ではクーパー対の形成を多体問題にどのように組み込むことができるか議論する.~35 Interaction Bose Gas のときと同様に,~以下の正準変換を行う.
+\begin{equation}
+    \alpha_{\mathbf{k}} = u_{\mathbf{k}} a_{\mathbf{k}\uparrow} - v_{\mathbf{k}} a_{-\mathbf{k}\downarrow}^\dagger, \quad \beta_{-\mathbf{k}} = u_{\mathbf{k}} a_{-\mathbf{k}\downarrow} + v_{\mathbf{k}} a_{\mathbf{k}\uparrow}^\dagger
+\end{equation}
+係数 $u_{\mathbf{k}}$ および $v_{\mathbf{k}}$ は実数であり,~$|\mathbf{k}|$ にのみ依存する.~この線形変換が正準変換であるための必要十分条件は,~新しい演算子が以下の関係式に従うことだ.
+\begin{equation}
+    \{\alpha_{\mathbf{k}}, \alpha_{\mathbf{k}'}^\dagger\} = \{\beta_{\mathbf{k}}, \beta_{\mathbf{k}'}^\dagger\} = \delta_{\mathbf{k}\mathbf{k}'}, \quad \{\alpha_{\mathbf{k}}, \alpha_{\mathbf{k}'}\} = \{\beta_{\mathbf{k}}, \beta_{\mathbf{k}'}\} = 0
+\end{equation}
+元の反交換関係は
+\begin{equation}
+    \{a_{\mathbf{k}\sigma}, a_{\mathbf{k}'\sigma'}^\dagger\} = \delta_{\mathbf{k}\mathbf{k}'} \delta_{\sigma\sigma'}, \quad \{a_{\mathbf{k}\sigma}, a_{\mathbf{k}'\sigma'}\} = 0
+\end{equation}
+なので,~これを用いると先ほどの条件は次のように書ける.
+\begin{equation}
+    u_{\mathbf{k}}^2 + v_{\mathbf{k}}^2 = 1
+\end{equation}
+これらの式を逆に解くと,~古い演算子は新しい演算子の線形結合として次のように書ける.
+\begin{equation}
+    a_{\mathbf{k}\uparrow} = u_{\mathbf{k}} \alpha_{\mathbf{k}} + v_{\mathbf{k}} \beta_{-\mathbf{k}}^\dagger, \quad a_{-\mathbf{k}\downarrow} = u_{\mathbf{k}} \beta_{-\mathbf{k}} - v_{\mathbf{k}} \alpha_{\mathbf{k}}^\dagger
+\end{equation}
+Chapter 6 と同様に,~ゼロ温度における熱力学ポテンシャル$\Omega(T=0, V, \mu)$ を考える.~\\
+式(18.29)のは,
+\begin{equation}
+    \langle \Psi_0(\mu) | \hat{K} | \Psi_0(\mu) \rangle = \Omega(T=0, V, \mu) = (E - \mu N)|_{T=0}
+\end{equation}
+である.~ここで$|\Psi_0(\mu)\rangle$ は固定された $T=0$、$V$、および $\mu$ における系の平衡状態を表す.~$K$は以下のようになる.
+\begin{equation}
+    \hat{K} = \hat{H} - \mu \hat{N} = \sum_{\mathbf{k}\lambda} a_{\mathbf{k}\lambda}^\dagger a_{\mathbf{k}\lambda} (\epsilon_{\mathbf{k}}^0 - \mu) - \frac{1}{2} \sum_{\substack{\mathbf{k}_1+\mathbf{k}_2=\mathbf{k}_3+\mathbf{k}_4 \\ \lambda_1\lambda_2\lambda_3\lambda_4}} \langle \mathbf{k}_1 \lambda_1 \mathbf{k}_2 \lambda_2 | V | \mathbf{k}_3 \lambda_3 \mathbf{k}_4 \lambda_4 \rangle \times a_{\mathbf{k}_1\lambda_1}^\dagger a_{\mathbf{k}_2\lambda_2}^\dagger a_{\mathbf{k}_4\lambda_4} a_{\mathbf{k}_3\lambda_3}
+\end{equation}
+熱力学ポテンシャルを使用することで,~粒子数が確定していない集団を扱うことが可能になる.~最終的には$\langle \hat{N} \rangle = N$ が保証されるように化学ポテンシャルは選択される。以下、この$V$は引力的な相互作用ポテンシャル $V > 0$ であると仮定する。\\
+次に、熱力学ポテンシャルを演算子 $\alpha_{\mathbf{k}}$ 和 $\beta_{\mathbf{k}}$ で書き直す。このとき、すべての新しい消滅演算子がすべての新しい生成演算子の右側に配置されるように正規順序$N$に並び替える.
+\begin{equation}
+    a_{\mathbf{k}\uparrow}^\dagger a_{\mathbf{k}'\uparrow} = N(a_{\mathbf{k}\uparrow}^\dagger a_{\mathbf{k}'\uparrow}) + \mathord{\overbrace{a_{\mathbf{k}\uparrow}^\dagger a_{\mathbf{k}'\uparrow}}}
+\end{equation}
+例えばこの場合,~ $a_{\mathbf{k}\uparrow}^\dagger a_{\mathbf{k}'\uparrow} $を、演算子 $\alpha$ および $\beta$ に関する正規順序に並び替えたものと、その差によって表している。$|O\rangle$ は新しい真空状態であり、$\alpha_{\mathbf{k}} |O\rangle = \beta_{\mathbf{k}} |O\rangle = 0$ を新しい真空の定義とするとき,
+\begin{equation}
+    |\mathord{\overbrace{a_{\mathbf{k}\uparrow}^\dagger a_{\mathbf{k}'\uparrow}}} = \langle O | a_{\mathbf{k}\uparrow}^\dagger a_{\mathbf{k}'\uparrow} | O \rangle = v_{\mathbf{k}}^2 \delta_{\mathbf{k}\mathbf{k}'}
+\end{equation}
+同様に,
+\begin{equation}
+    \mathord{\overbrace{a_{\mathbf{-k}\downarrow}^\dagger a_{\mathbf{-k}'\downarrow}}}= \langle O | a_{\mathbf{k}\downarrow}^\dagger a_{\mathbf{k}'\downarrow} | O \rangle = v_{\mathbf{k}}^2 \delta_{\mathbf{k}\mathbf{k}'}
+\end{equation}
+となる。したがって,~$a_{\mathbf{k}\uparrow}^\dagger a_{\mathbf{k}\uparrow} = N(a_{\mathbf{k}\uparrow}^\dagger a_{\mathbf{k}\uparrow}) + v_{\mathbf{k}}^2$~を代入すると、
+\begin{equation}
+    \sum_{\mathbf{k}} (\epsilon_{\mathbf{k}}^0 - \mu) (a_{\mathbf{k}\uparrow}^\dagger a_{\mathbf{k}\uparrow} + a_{-\mathbf{k}\downarrow}^\dagger a_{-\mathbf{k}\downarrow})= \sum_{\mathbf{k}} (\epsilon_{\mathbf{k}}^0 - \mu) [2v_{\mathbf{k}}^2 + N(a_{\mathbf{k}\uparrow}^\dagger a_{\mathbf{k}\uparrow}) + N(a_{-\mathbf{k}\downarrow}^\dagger a_{-\mathbf{k}\downarrow})]
+\end{equation}
+となり、古い演算子を新しい演算子に置き換え、正規順序にならびかえると、
+\begin{equation}
+    N(a_{\mathbf{k}\uparrow}^\dagger a_{\mathbf{k}\uparrow}) = u_{\mathbf{k}}^2 \alpha_{\mathbf{k}}^\dagger \alpha_{\mathbf{k}} - v_{\mathbf{k}}^2 \beta_{-\mathbf{k}}^\dagger \beta_{-\mathbf{k}} + u_{\mathbf{k}}v_{\mathbf{k}} \alpha_{\mathbf{k}}^\dagger \beta_{-\mathbf{k}}^\dagger + u_{\mathbf{k}}v_{\mathbf{k}} \beta_{-\mathbf{k}} \alpha_{\mathbf{k}}
+\end{equation}
+などとなるので,~式(37.6)の第1項は次のように書き換えられる.
+\begin{equation}
+    \sum_{\mathbf{k}} (\epsilon_{\mathbf{k}}^0 - \mu) \left[ 2v_{\mathbf{k}}^2 + (u_{\mathbf{k}}^2 - v_{\mathbf{k}}^2)(\alpha_{\mathbf{k}}^\dagger \alpha_{\mathbf{k}} + \beta_{-\mathbf{k}}^\dagger \beta_{-\mathbf{k}}) + 2u_{\mathbf{k}}v_{\mathbf{k}}(\beta_{-\mathbf{k}}\alpha_{\mathbf{k}} + \alpha_{\mathbf{k}}^\dagger \beta_{-\mathbf{k}}^\dagger) \right]
+\end{equation}
+その次のポテンシャルエネルギーの項はより複雑となる。簡単のため、ポテンシャルはスピンに依存しないとする。したがって、
+\begin{equation}
+    \langle \mathbf{k}_1 \lambda_1 \mathbf{k}_2 \lambda_2 | V | \mathbf{k}_3 \lambda_3 \mathbf{k}_4 \lambda_4 \rangle = \delta_{\lambda_1 \lambda_3} \delta_{\lambda_2 \lambda_4} \langle \mathbf{k}_1 \mathbf{k}_2 | V | \mathbf{k}_3 \mathbf{k}_4 \rangle 
+\end{equation}
+さらに,~明示的な内積の表現
+\begin{equation}
+    \langle \mathbf{k}_1 \mathbf{k}_2 | V | \mathbf{k}_3 \mathbf{k}_4 \rangle = V^{-2} \iint d^3x \, d^3y \, e^{-i(\mathbf{k}_1 \cdot \mathbf{x} + \mathbf{k}_2 \cdot \mathbf{y})} V(\mathbf{x}, \mathbf{y}) e^{i(\mathbf{k}_3 \cdot \mathbf{x} + \mathbf{k}_4 \cdot \mathbf{y})}
+\end{equation}
+から,~行列要素が以下のような対称性を持つことが分かる.
+\begin{equation}
+    \langle \mathbf{k}_1 \mathbf{k}_2 | V | \mathbf{k}_3 \mathbf{k}_4 \rangle = \langle \mathbf{k}_2 \mathbf{k}_1 | V | \mathbf{k}_4 \mathbf{k}_3 \rangle = \langle -\mathbf{k}_3 -\mathbf{k}_4 | V | -\mathbf{k}_1 -\mathbf{k}_2 \rangle = \langle -\mathbf{k}_4 -\mathbf{k}_3 | V | -\mathbf{k}_2 -\mathbf{k}_1 \rangle
+\end{equation}
+ここで,~最後の等号を導くにあたり~$V(\mathbf{x}, \mathbf{y}) = V(-\mathbf{x}, -\mathbf{y})$ という関係を仮定している.~\\
+次に,~ポテンシャル演算子$V$を2つの和に書き直すことができる.~
+\begin{equation}
+    \hat{V} = \hat{V}_a + \hat{V}_b
+\end{equation}
+ここで,~
+\begin{equation}
+    \hat{V}_a = -\frac{1}{2} \sum_{\mathbf{k}\mathbf{k}'\mathbf{q}} \langle \mathbf{k}\mathbf{k}' | V | \mathbf{k}+\mathbf{q}, \mathbf{k}'-\mathbf{q} \rangle [ a_{\mathbf{k}\uparrow}^\dagger a_{\mathbf{k}'\uparrow}^\dagger a_{\mathbf{k}'-\mathbf{q}\uparrow} a_{\mathbf{k}+\mathbf{q}\uparrow} + a_{\mathbf{k}\downarrow}^\dagger a_{\mathbf{k}'\downarrow}^\dagger a_{\mathbf{k}'-\mathbf{q}\downarrow} a_{\mathbf{k}+\mathbf{q}\downarrow} ] \quad (37.15a)$$$$\hat{V}_b = -\sum_{\mathbf{k}\mathbf{k}'\mathbf{q}} \langle \mathbf{k} -\mathbf{k}' | V | \mathbf{k}+\mathbf{q}, -\mathbf{k}'-\mathbf{q} \rangle [ a_{\mathbf{k}\uparrow}^\dagger a_{-\mathbf{k}'\downarrow}^\dagger a_{-\mathbf{k}'-\mathbf{q}\downarrow} a_{\mathbf{k}+\mathbf{q}\uparrow} ]
+\end{equation}
+\begin{equation}
+    \hat{V}_b = -\sum_{\mathbf{k}\mathbf{k}'\mathbf{q}} \langle \mathbf{k} -\mathbf{k}' | V | \mathbf{k}+\mathbf{q}, -\mathbf{k}'-\mathbf{q} \rangle [ a_{\mathbf{k}\uparrow}^\dagger a_{-\mathbf{k}'\downarrow}^\dagger a_{-\mathbf{k}'-\mathbf{q}\downarrow} a_{\mathbf{k}+\mathbf{q}\uparrow} ]
+\end{equation}
+である.~$\hat{V}_a$~の2つの項は,~演算子のスピンのみが異なっている.~式(37.5)を見ると,~第2項は第1項から $(\alpha_{\mathbf{k}} \leftrightarrow \beta_{-\mathbf{k}}$ および $v \leftrightarrow -v)$ という置き換えによって得られることが分かる.~なので,~計算は第1項だけやればよく,~生成消滅演算子の積はWickの定理を用いると以下のように書き換えられる.
+\begin{equation}
+    \begin{split}
+        a_{\mathbf{k}\uparrow}^\dagger a_{\mathbf{k}'\uparrow}^\dagger a_{\mathbf{k}'-\mathbf{q}\uparrow} a_{\mathbf{k}+\mathbf{q}\uparrow} &= N(a_{\mathbf{k}\uparrow}^\dagger a_{\mathbf{k}'\uparrow}^\dagger a_{\mathbf{k}'-\mathbf{q}\uparrow} a_{\mathbf{k}+\mathbf{q}\uparrow}) + \delta_{\mathbf{q},0} v_{\mathbf{k}'}^2 N(a_{\mathbf{k}\uparrow}^\dagger a_{\mathbf{k}\uparrow}) + \delta_{\mathbf{q},0} v_{\mathbf{k}}^2 N(a_{\mathbf{k}'\uparrow}^\dagger a_{\mathbf{k}'\uparrow}) \\
+        &- \delta_{\mathbf{k}', \mathbf{k}+\mathbf{q}} v_{\mathbf{k}}^2 N(a_{\mathbf{k}'\uparrow}^\dagger a_{\mathbf{k}\uparrow}) - \delta_{\mathbf{k}', \mathbf{k}+\mathbf{q}} v_{\mathbf{k}'}^2 N(a_{\mathbf{k}\uparrow}^\dagger a_{\mathbf{k}'\uparrow}) + \delta_{\mathbf{q},0} v_{\mathbf{k}}^2 v_{\mathbf{k}'}^2 - \delta_{\mathbf{k}', \mathbf{k}+\mathbf{q}} v_{\mathbf{k}}^2 v_{\mathbf{k}'}^2 
+    \end{split}
+\end{equation}
+このとき,~$\sum_{\mathbf{k}\mathbf{k}'\mathbf{q}}$~を考える.~$\delta_{\mathbf{q},0}$ を含む項のポテンシャルの行列要素は $\langle \mathbf{k}\mathbf{k}' | V | \mathbf{k}\mathbf{k}' \rangle$ になり,~$\delta_{\mathbf{k}', \mathbf{k}+\mathbf{q}}$ を含む項のポテンシャルの行列要素は $\langle \mathbf{k}\mathbf{k}' | V | \mathbf{k}'\mathbf{k} \rangle$ になる.~したがって,
+\begin{equation}
+\begin{aligned}
+\hat{V}_a = N(\hat{V}_a) - \sum_{\mathbf{k}\mathbf{k}'} &( \langle \mathbf{k}\mathbf{k}' | V | \mathbf{k}\mathbf{k}' \rangle - \langle \mathbf{k}\mathbf{k}' | V | \mathbf{k}'\mathbf{k} \rangle ) \\
+&\times [ v_{\mathbf{k}}^2 v_{\mathbf{k}'}^2 + v_{\mathbf{k}'}^2 (u_{\mathbf{k}}^2 - v_{\mathbf{k}}^2) (\alpha_{\mathbf{k}}^\dagger \alpha_{\mathbf{k}} + \beta_{-\mathbf{k}}^\dagger \beta_{-\mathbf{k}}) + v_{\mathbf{k}'}^2 (2u_{\mathbf{k}}v_{\mathbf{k}}) (\alpha_{\mathbf{k}}^\dagger \beta_{-\mathbf{k}}^\dagger + \beta_{-\mathbf{k}} \alpha_{\mathbf{k}}) ]
+\end{aligned}
+\end{equation}
+となる.~式(37.11)の第2行目から第3項目の式変形を用いると,~正規順序を展開して以下を得ることができる.~
+\begin{equation}
+    \hat{V}_a = N(\hat{V}_a) - \sum_{\mathbf{k}\mathbf{k}'} ( \langle \mathbf{k}\mathbf{k}' | V | \mathbf{k}\mathbf{k}' \rangle - \langle \mathbf{k}\mathbf{k}' | V | \mathbf{k}'\mathbf{k} \rangle ) [ v_{\mathbf{k}}^2 v_{\mathbf{k}'}^2 + v_{\mathbf{k}'}^2 (u_{\mathbf{k}}^2 - v_{\mathbf{k}}^2) \times (\alpha_{\mathbf{k}}^\dagger \alpha_{\mathbf{k}} + \beta_{-\mathbf{k}}^\dagger \beta_{-\mathbf{k}}) + v_{\mathbf{k}'}^2 (2u_{\mathbf{k}}v_{\mathbf{k}}) (\alpha_{\mathbf{k}}^\dagger \beta_{-\mathbf{k}}^\dagger + \beta_{-\mathbf{k}} \alpha_{\mathbf{k}}) ]
+\end{equation}
+残りの寄与である $\hat{V}_b$ も同様の方法で処理できる.~計算式は省略するが,~縮約を定めてWickの定理を使い,~正規順序に並び替えると,~$\hat{V}_b$ は式(37.19)のように書き換えられる.
+\begin{equation}
+    \begin{split}
+        \hat{V}_b &= N(\hat{V}_b) - \sum_{\mathbf{k}\mathbf{k}'} \{ u_{\mathbf{k}} v_{\mathbf{k}} u_{\mathbf{k}'} v_{\mathbf{k}'} \langle \mathbf{k} -\mathbf{k} | V | \mathbf{k}' -\mathbf{k}' \rangle + v_{\mathbf{k}}^2 v_{\mathbf{k}'}^2 \langle \mathbf{k} -\mathbf{k}' | V | \mathbf{k} -\mathbf{k}' \rangle \}\\
+        &- \sum_{\mathbf{k}\mathbf{k}'} \{ ( \alpha_{\mathbf{k}}^\dagger \alpha_{\mathbf{k}} + \beta_{-\mathbf{k}}^\dagger \beta_{-\mathbf{k}} ) [ (u_{\mathbf{k}}^2 - v_{\mathbf{k}}^2) v_{\mathbf{k}'}^2 \langle \mathbf{k} -\mathbf{k}' | V | \mathbf{k} -\mathbf{k}' \rangle - 2u_{\mathbf{k}} v_{\mathbf{k}} u_{\mathbf{k}'} v_{\mathbf{k}'} \langle \mathbf{k} -\mathbf{k} | V | \mathbf{k}' -\mathbf{k}' \rangle ] \}\\
+        &- \sum_{\mathbf{k}\mathbf{k}'} \{ ( \alpha_{\mathbf{k}}^\dagger \beta_{-\mathbf{k}}^\dagger + \beta_{-\mathbf{k}} \alpha_{\mathbf{k}} ) \times [ (u_{\mathbf{k}}^2 - v_{\mathbf{k}}^2) u_{\mathbf{k}'} v_{\mathbf{k}'} \langle \mathbf{k} -\mathbf{k} | V | \mathbf{k}' -\mathbf{k}' \rangle + 2u_{\mathbf{k}} v_{\mathbf{k}} v_{\mathbf{k}'}^2 \langle \mathbf{k} -\mathbf{k}' | V | \mathbf{k} -\mathbf{k}' \rangle ] \} \quad (37.19)
+    \end{split}
+\end{equation}
+これで,~式(37.11)、(37.17)、および(37.19)を組み合わせて,~熱力学ポテンシャル$\Omega(T=0,V,\mu)$を得ることが可能になった.
+\begin{equation}
+    \hat{K} = U + \hat{H}_1 + \hat{H}_2 + N(\hat{V})
+\end{equation}
+ここで,~$\langle \mathbf{k}\mathbf{k}' | \overline{V} | \mathbf{k}\mathbf{k}' \rangle \equiv \langle \mathbf{k}\mathbf{k}' | V | \mathbf{k}\mathbf{k}' \rangle - \langle \mathbf{k}\mathbf{k}' | V | \mathbf{k}'\mathbf{k} \rangle + \langle \mathbf{k} -\mathbf{k}' | V | \mathbf{k} -\mathbf{k}' \rangle$~という記法を用いて,~それぞれ
+\begin{equation}
+    U = 2 \sum_{\mathbf{k}} (\epsilon_{\mathbf{k}}^0 - \mu) v_{\mathbf{k}}^2 - \sum_{\mathbf{k}\mathbf{k}'} \langle \mathbf{k}\mathbf{k}' | \overline{V} | \mathbf{k}\mathbf{k}' \rangle v_{\mathbf{k}}^2 v_{\mathbf{k}'}^2 - \sum_{\mathbf{k}\mathbf{k}'} \langle \mathbf{k} -\mathbf{k} | V | \mathbf{k}' -\mathbf{k}' \rangle u_{\mathbf{k}} v_{\mathbf{k}} u_{\mathbf{k}'} v_{\mathbf{k}'} 
+\end{equation}
+\begin{equation}
+    \hat{H}_1 = \sum_{\mathbf{k}} (\alpha_{\mathbf{k}}^\dagger \alpha_{\mathbf{k}} + \beta_{-\mathbf{k}}^\dagger \beta_{-\mathbf{k}}) \{ [ \epsilon_{\mathbf{k}}^0 - \mu - \sum_{\mathbf{k}'} \langle \mathbf{k}\mathbf{k}' | \overline{V} | \mathbf{k}\mathbf{k}' \rangle v_{\mathbf{k}'}^2 ] (u_{\mathbf{k}}^2 - v_{\mathbf{k}}^2) + 2u_{\mathbf{k}} v_{\mathbf{k}} \sum_{\mathbf{k}'} \langle \mathbf{k} -\mathbf{k} | V | \mathbf{k}' -\mathbf{k}' \rangle u_{\mathbf{k}'} v_{\mathbf{k}'} \}
+\end{equation}
+\begin{equation}
+    \hat{H}_2 = \sum_{\mathbf{k}} (\alpha_{\mathbf{k}}^\dagger \beta_{-\mathbf{k}}^\dagger + \beta_{-\mathbf{k}} \alpha_{\mathbf{k}}) \{ 2[ \epsilon_{\mathbf{k}}^0 - \mu - \sum_{\mathbf{k}'} \langle \mathbf{k}\mathbf{k}' | \overline{V} | \mathbf{k}\mathbf{k}' \rangle v_{\mathbf{k}'}^2 ] u_{\mathbf{k}} v_{\mathbf{k}} - (u_{\mathbf{k}}^2 - v_{\mathbf{k}}^2) \sum_{\mathbf{k}'} \langle \mathbf{k} -\mathbf{k} | V | \mathbf{k}' -\mathbf{k}' \rangle u_{\mathbf{k}'} v_{\mathbf{k}'} \}
+\end{equation}
+という風に表せられる.~ここで,~新しい1粒子エネルギーを以下のように定義する.
+\begin{equation}
+    \epsilon_{\mathbf{k}} = \epsilon_{\mathbf{k}}^0 - \sum_{\mathbf{k}'} \langle \mathbf{k}\mathbf{k}' | \overline{V} | \mathbf{k}\mathbf{k}' \rangle v_{\mathbf{k}'}^2,\quad \xi_{\mathbf{k}} = \epsilon_{\mathbf{k}} - \mu
+\end{equation}
+また,~エネルギーギャップを以下のように定義する.
+\begin{equation}
+    \Delta_{\mathbf{k}} = \sum_{\mathbf{k}'} \langle \mathbf{k} -\mathbf{k} | V | \mathbf{k}' -\mathbf{k}' \rangle u_{\mathbf{k}'} v_{\mathbf{k}'}
+\end{equation}
+すると,~$\hat{K}$ の各項は次のように変化する.
+\begin{equation}
+    U = 2 \sum_{\mathbf{k}} \xi_{\mathbf{k}} v_{\mathbf{k}}^2 + \sum_{\mathbf{k}\mathbf{k}'} v_{\mathbf{k}}^2 v_{\mathbf{k}'}^2 \langle \mathbf{k}\mathbf{k}' | \overline{V} | \mathbf{k}\mathbf{k}' \rangle - \sum_{\mathbf{k}} u_{\mathbf{k}} v_{\mathbf{k}} \Delta_{\mathbf{k}}
+\end{equation}
+\begin{equation}
+    \hat{H}_1 = \sum_{\mathbf{k}} (\alpha_{\mathbf{k}}^\dagger \alpha_{\mathbf{k}} + \beta_{-\mathbf{k}}^\dagger \beta_{-\mathbf{k}}) [ (u_{\mathbf{k}}^2 - v_{\mathbf{k}}^2) \xi_{\mathbf{k}} + 2u_{\mathbf{k}} v_{\mathbf{k}} \Delta_{\mathbf{k}} ]
+\end{equation}
+\begin{equation}
+    \hat{H}_2 = \sum_{\mathbf{k}} (\alpha_{\mathbf{k}}^\dagger \beta_{-\mathbf{k}}^\dagger + \beta_{-\mathbf{k}} \alpha_{\mathbf{k}}) [ 2u_{\mathbf{k}} v_{\mathbf{k}} \xi_{\mathbf{k}} - (u_{\mathbf{k}}^2 - v_{\mathbf{k}}^2) \Delta_{\mathbf{k}} ]
+\end{equation}
+ここまでの時点では$u_{\mathbf{k}}$ と $v_{\mathbf{k}}$ に対する制限は式(37.4)のみであったが,~追加の制約として
+\begin{equation}
+    2\xi_{\mathbf{k}} u_{\mathbf{k}} v_{\mathbf{k}} = \Delta_{\mathbf{k}} (u_{\mathbf{k}}^2 - v_{\mathbf{k}}^2)
+\end{equation}
+を課す.~これは$\hat{H}_2$を消滅させるためのものである.~条件 $u_{\mathbf{k}}^2 + v_{\mathbf{k}}^2 = 1$ は次のように書くことで最も簡単に組み込むことができる.
+\begin{equation}
+    u_{\mathbf{k}} = \cos \chi_{\mathbf{k}}, \quad v_{\mathbf{k}} = \sin \chi_{\mathbf{k}}
+\end{equation}
+すると,~$2\xi_{\mathbf{k}} u_{\mathbf{k}} v_{\mathbf{k}} = \Delta_{\mathbf{k}} (u_{\mathbf{k}}^2 - v_{\mathbf{k}}^2)$~は次のように書き換えられる.
+\begin{equation}
+    \xi_{\mathbf{k}} \sin 2\chi_{\mathbf{k}} = \Delta_{\mathbf{k}} \cos 2\chi_{\mathbf{k}}
+\end{equation}
+また,~この式は次のように書き換えることもできる.
+\begin{equation}
+    \tan 2\chi_{\mathbf{k}} = \frac{\Delta_{\mathbf{k}}}{\xi_{\mathbf{k}}},\quad \sin 2\chi_{\mathbf{k}} =\pm \frac{\Delta_{\mathbf{k}}}{\sqrt{\xi_{\mathbf{k}}^2 + \Delta_{\mathbf{k}}^2}} = 2u_{\mathbf{k}} v_{\mathbf{k}}, \quad \cos 2\chi_{\mathbf{k}} =\pm \frac{\xi_{\mathbf{k}}}{\sqrt{\xi_{\mathbf{k}}^2 + \Delta_{\mathbf{k}}^2}} = u_{\mathbf{k}}^2 - v_{\mathbf{k}}^2
+\end{equation}
+ここで,~$E_{\mathbf{k}} \equiv (\Delta_{\mathbf{k}}^2 + \xi_{\mathbf{k}}^2)^{1/2} $~と定義して,~$\pm$は$+$の符号を選ぶことにする.~すると,~$\hat{H}_1$は次のように書き換えられる.
+\begin{equation}
+    \hat{H}_1 = \sum_{\mathbf{k}} E_{\mathbf{k}} (\alpha_{\mathbf{k}}^\dagger \alpha_{\mathbf{k}} + \beta_{-\mathbf{k}}^\dagger \beta_{-\mathbf{k}})
+\end{equation}
+実際に,~エネルギーが下に有界であることを要求すると,~符号はたしかに$+$を選ぶ必要がある.~この選択により,~
+\begin{equation}
+    u_{\mathbf{k}} v_{\mathbf{k}} = \frac{\Delta_{\mathbf{k}}}{2E_{\mathbf{k}}},~\quad u_{\mathbf{k}}^2 = \frac{1}{2} \left( 1 + \frac{\xi_{\mathbf{k}}}{E_{\mathbf{k}}} \right),\quad v_{\mathbf{k}}^2 = \frac{1}{2} \left( 1 - \frac{\xi_{\mathbf{k}}}{E_{\mathbf{k}}} \right)
+\end{equation}
+\begin{equation}
+    \Delta_{\mathbf{k}} = \sum_{\mathbf{k}'} \langle \mathbf{k} -\mathbf{k} | V | \mathbf{k}' -\mathbf{k}' \rangle \frac{\Delta_{\mathbf{k}'}}{2E_{\mathbf{k}'}}
+\end{equation}
+となる.~最後の関係式がBCS gap 方程式であり,~ギャップ関数$\Delta_{\mathbf{k}}$ に対する非線形積分方程式となっている.\\
+以上の選択から,~ゼロ温度における熱力学ポテンシャル演算子$\hat{K}$ は3つの項 $U + \hat{H}_1 + N(\hat{V})$ で構成されるようになった.~ここで,~$U$はc数であり,~$\hat{H}_1$ は準粒子数演算子 $\alpha^\dagger \alpha$ および $\beta^\dagger \beta$ に関して対角的である.~そして $N(\hat{V})$ は基底状態において期待値を持たない.
+\begin{equation}
+    \langle O | N(\hat{V}) | O \rangle = 0
+\end{equation}
+多くの多体系において$N(\hat{V})$ を完全に無視することは良い近似であるらしく,~その場合には次が得られる.
+\begin{equation}
+    \hat{K}_0 \equiv U + \hat{H}_1 = U + \sum_{\mathbf{k}} E_{\mathbf{k}} (\alpha_{\mathbf{k}}^\dagger \alpha_{\mathbf{k}} + \beta_{-\mathbf{k}}^\dagger \beta_{-\mathbf{k}})
+\end{equation}
+$N(\hat{V})$ が無視できない場合であっても,~演算子 $\hat{K}_0$ は摂動展開の基礎を提供するため,~これから $\hat{K}_0$ の性質を詳細に検討することが重要である.~\\
+$U$ が基底状態の熱力学的ポテンシャルであり,~$E_{\mathbf{k}} = (Δ_{\mathbf{k}}^2 + ξ_{\mathbf{k}}^2)^{1/2}$ は各励起準粒子による追加の寄与を表している.~基底状態における平均粒子数は以下で与えられる.
+\begin{equation}
+    N = \sum_{\mathbf{k} \lambda} \langle O | a_{\mathbf{k}\lambda}^\dagger a_{\mathbf{k}\lambda} | O \rangle = 2 \sum_{\mathbf{k}} v_{\mathbf{k}}^2 = \sum_{\mathbf{k}} \left( 1 - \frac{\xi_{\mathbf{k}}}{E_{\mathbf{k}}} \right)
+\end{equation}
+同様にして,~全運動量演算子は次のようになる.
+\begin{equation}
+    \mathbf{P} = \sum_{\mathbf{k} \lambda} \hbar \mathbf{k} a_{\mathbf{k}\lambda}^\dagger a_{\mathbf{k}\lambda} = \sum_{\mathbf{k}} \hbar \mathbf{k} (\alpha_{\mathbf{k}}^\dagger \alpha_{\mathbf{k}} + \beta_{\mathbf{k}}^\dagger \beta_{\mathbf{k}})
+\end{equation}
+これらの式変形には式(37.9)および(37.10)が使用されている.~よって,~$[K_0, \mathbf{P}] = 0$ であり,~準粒子の生成演算子 $\alpha^\dagger$ および $\beta^\dagger$ を $|{\bf O}\rangle$ に作用させることによって得られる励起状態は$\hat{K}_0$ と $\hat{\bf P}$ の両方の固有状態であることが分かる.\\
+次に,~gap 方程式を考える.~まず,~この方程式は自明な解 $\Delta_{\mathbf{k}} = 0 ~ (\forall \mathbf{k})$ を持つことが分かる.~これは通常の基底状態~(満たされたFermi 海)を記述する.~式(37.32,~34)~から,
+\begin{equation}
+    E_{\mathbf{k}} = |\xi_{\mathbf{k}}|, \quad u_{\mathbf{k}} v_{\mathbf{k}} = 0
+\end{equation}
+\begin{equation}
+    u_k^2 = \frac{1}{2} \left( 1 + \frac{\xi_k}{|\xi_k|} \right) = \theta(\epsilon_k - \mu) , \quad v_k^2 = \frac{1}{2} \left( 1 - \frac{\xi_k}{|\xi_k|} \right) = \theta(\mu - \epsilon_k)
+\end{equation}
+これにより,~式 (37.26a) の最後の項は完全に消滅し,~Fermi 面の内側の状態だけを占有した Hartree-Fock 近似のエネルギーとなる.~よって,~BCS 状態で pairing gap をゼロにした極限では,~BCS の基底状態が普通の Fermi seaに戻ることが分かった.\\
+前述の自明な解に加えて,~Gap方程式は非自明な解 $\Delta_{\mathbf{k}} \neq 0$ を持ち,~これを超伝導解(superconducting solutions)と呼ぶ.~具体的なモデルとして,~ポテンシャルの行列要素がフェルミ面近傍の領域で一定であり,~それ以外では消滅すると仮定する.
+\begin{equation}
+    \langle \mathbf{k} - \mathbf{k} | V | \mathbf{l} - \mathbf{l} \rangle = -g V^{-1} \theta(\hbar\omega_D - |\xi_k|) \theta(\hbar\omega_D - |\xi_l|)
+\end{equation}
+ここで $\hbar\omega_D$ は積分を収束させるために導入されたcut off である.~このモデルは,~結晶格子との相互作用がフェルミ面近傍の電子間に引力相互作用をもたらすような金属に適用できる.~\\
+このようにして,~ポテンシャルは簡単な形に書き換えられr,~Gap 方程式を厳密に解くことができる.~実際,~以下の解
+\begin{equation}
+    \Delta_{\mathbf{k}} = \Delta \theta(\hbar\omega_D - |\xi_{\mathbf{k}}|) 
+\end{equation}
+は解の候補となり,~$\Delta$ は 
+\begin{equation}
+    1 = g(2V)^{-1} \sum_k \theta(\hbar\omega_D - |\xi_k|) (\Delta^2 + \xi_k^2)^{-\frac{1}{2}} = \frac{1}{2} g \int d^3k (2\pi)^{-3} \theta(\hbar\omega_D - |\xi_k|) (\Delta^2 + \xi_k^2)^{-\frac{1}{2}} 
+\end{equation}
+ほとんどすべてのケースにおいて,~$\hbar\omega_D \ll \mu$ であるため,~積分測度を次のように書き換えることができる.
+\begin{equation}
+    \int d^3k (2\pi)^{-3} \theta(\hbar\omega_D - |\xi_k|) (\Delta^2 + \xi_k^2)^{-\frac{1}{2}} = \int d\xi N(\xi) \theta(\hbar\omega_D - |\xi|) (\Delta^2 + \xi^2)^{-\frac{1}{2}} \approx N(0) \int_{-\hbar\omega_D}^{\hbar\omega_D} d\xi (\Delta^2 + \xi^2)^{-\frac{1}{2}}
+\end{equation}
+ここで,~
+\begin{equation}
+    N(0) = \frac{1}{2 \pi^2} \left[ k^2 \frac{d k}{d\epsilon}\right]_{\epsilon = \mu}
+\end{equation}
+はフェルミ面における状態密度である.~したがって,~式(37.45)は次のように書き換えられる.
+\begin{equation}
+    1 = \frac{g N(0)}{2} \int_{-\hbar\omega_D}^{\hbar\omega_D} \frac{d\xi}{(\Delta^2 + \xi^2)^\frac{1}{2}} = g N(0) \int_0^{\hbar\omega_D} \frac{d\xi}{(\Delta^2 + \xi^2)^\frac{1}{2}} \approx g N(0) \ln \frac{2\hbar\omega_D}{\Delta}
+\end{equation}
+ここで,~$\Delta \ll \hbar\omega_D$ における主要項のみを残した.~これを解くと,
+\begin{equation}
+    \Delta = 2\hbar\omega_D \exp \left( - \frac{1}{N(0)g} \right)
+\end{equation}
+となる.~これは式 (36.30) で見られたものと同じような結果を示している.~典型的な金属では$\hbar\omega_D \approx k_B \theta$ (デバイエネルギー)~としてとることができ,~$N(0)g \approx 0.2 \sim 0.3$ となる.\\
+$u_{\mathbf{k}}^2$ および $v_{\mathbf{k}}^2$ は以下の表のようになる.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{bcs_coherence_factors.png}
+    \caption{$f(\kappa^2)$のグラフ}
+    \label{fig:37-1}
+\end{figure}
+これは先ほどのステップ関数とは違い,~無限回微分可能な関数でありgaplessから摂動的には得られない形である.~\\
+化学ポテンシャル $\mu$ を固定したとき,~超伝導状態における $\hat{K}_0$ の励起スペクトルは図37.2のようになる.~これは確かにgappedであり,~励起準粒子の最小エネルギーは $\Delta$ であることが分かる.~\\
+super- conducting ground states と normal ground states の粒子数の差は以下のようになる.
+\begin{equation}
+    \begin{split}
+        N_s - N_n &= 2 \sum_k (v_k^2|_s - v_k^2|_n)\\
+        &\approx V(2\pi)^{-3} \int d^3k\ \xi_k [|\xi_k|^{-1} - (\xi_k^2 + \Delta^2)^{-\frac{1}{2}}]\\
+        &\approx VN(0) \int d\xi\ \xi [|\xi|^{-1} - (\xi^2 + \Delta^2)^{-\frac{1}{2}}]= 0
+    \end{split}
+\end{equation}
+結果として,~この近似ではnormal ground stateからsuperconducting ground stateへの遷移によって平均粒子数は変化しないことが分かる.~\\
+粒子数$N$が固定されていると考えると,~化学ポテンシャルの差$\delta = (\mu_s - \mu_n )/ \mu_n$ はごくわずかである.~粒子数$N$を固定したときの基底状態のエネルギー変化は,
+\begin{equation}
+    \begin{split}
+        E_s - E_n &= U_s(\mu_s) - U_n(\mu_n) + (\mu_s - \mu_n)N \\
+        &= U_s(\mu_n) - U_n(\mu_n) + \delta\mu_n \left[ \left(\frac{\partial U_s}{\partial \mu}\right)_{\mu_n} + N \right] + O(\delta^2) \\
+        &\approx U_s(\mu_n) - U_n(\mu_n)
+    \end{split}
+\end{equation}
+この式は式 (37.26a),~(37.34),~および (37.42) を用いて計算することができる.~行列要素 $\langle \mathbf{k} \mathbf{k}' | \hat{V} | \mathbf{k} \mathbf{k}' \rangle = g/V$ がフェルミ面近傍で定数であると仮定すると以下が得られる.
+\begin{equation}
+    \begin{split}
+        E_s - E_n &= 2\sum_k \xi_k (v_k^2|_s - v_k^2|_n) - \sum_k \Delta (u_k v_k)|_s + g V^{-1} \sum_{kk'} [(v_k^2 v_{k'}^2)|_s - (v_k^2 v_{k'}^2)|_n]\\
+        &= \sum_k \left[ \frac{\xi_k^2}{|\xi_k|} - \frac{\xi_k^2}{(\xi_k^2 + \Delta^2)^{\frac{1}{2}}} \right] - \frac{1}{2} \sum_k \frac{\Delta^2}{(\xi_k^2 + \Delta^2)^{\frac{1}{2}}} \\
+        &+ \frac{g}{4V} \sum_{kk'} \left\{ \left[ 1 - \frac{\xi_k}{(\xi_k^2 + \Delta^2)^{\frac{1}{2}}} \right] \left[ 1 - \frac{\xi_{k'}}{(\xi_{k'}^2 + \Delta^2)^{\frac{1}{2}}} \right] - \left( 1 - \frac{\xi_k}{|\xi_k|} \right) \left( 1 - \frac{\xi_{k'}}{|\xi_{k'}|} \right) \right\}\\
+        &\approx VN(0) \int d\xi \left[ \frac{\xi^2}{|\xi|} - \frac{\xi^2}{(\xi^2 + \Delta^2)^{\frac{1}{2}}} - \frac{1}{2}\frac{\Delta^2}{(\xi^2 + \Delta^2)^{\frac{1}{2}}} \right]\\
+        &+ \frac{gV[N(0)]^2}{4} \iint d\xi d\xi' \left\{ \left[ 1 - \frac{\xi}{(\xi^2 + \Delta^2)^{\frac{1}{2}}} \right] \left[ 1 - \frac{\xi'}{(\xi'^2 + \Delta^2)^{\frac{1}{2}}} \right] - \left( 1 - \frac{\xi}{|\xi|} \right) \left( 1 - \frac{\xi'}{|\xi'|} \right) \right\}\\
+        &= -\frac{1}{2} VN(0)\Delta^2 = \Omega_s - \Omega_n
+    \end{split}
+\end{equation}
+Cooper 対に関する議論を思い出すと,~この表現はフェルミ面周囲の厚さ $\Delta$ の殻内に存在する対の数 $\frac{1}{2} VN(0)\Delta$ に対 1 つあたりの結合エネルギー $\Delta$ を乗じたものとして解釈できる.~この殻内にある対がCooper 束縛状態を形成することでエネルギーを下げることができる.~式 (37.53) は超伝導状態が normal ground stateよりも低いエネルギーおよび熱力学ポテンシャルを有しており,~相互作用のある系の基底状態に対するより良好な近似となっている.~この結論は基底状態エネルギーを決定する同じ変分原理からも導かれる.~なぜなら,~ $\Omega_n$ および $\Omega_s$ が$\hat{K}_0$の規格化された基底状態における厳密な演算子 $\hat{K}$ の期待値であることを示しているからである.~
+
+\end{document}

@@ -5,6 +5,8 @@
   match_folder: true なら entries のうち folder の中にあるものだけを使います
   direct_only:  true なら folder の直下にある PDF だけを使います
   entries に書いた PDF を書いた順に出し、書いていない PDF はファイル名で最後に出します。
+  entries の pages があれば説明の1行目にページ数を出し、
+  PDF と同じ名前の .tex があれば説明の下に TeX ソースへのリンクを出します。
 {%- endcomment -%}
 {%- assign pl_prefix = include.folder | append: '/' -%}
 {%- assign pl_prefix_length = pl_prefix | size -%}
@@ -31,11 +33,18 @@
       {%- assign pl_title = pl_entry.title -%}
       {%- assign pl_note = pl_entry.note -%}
     {%- endif -%}
-    {%- assign pl_url = pl_path | url_encode | replace: '+', '%20' | replace: '%2F', '/' | relative_url %}
+    {%- assign pl_url = pl_path | url_encode | replace: '+', '%20' | replace: '%2F', '/' | relative_url -%}
+    {%- include pdf-tex-url.html path=pl_path paths=pl_static_paths %}
       <li>
         <a class="pdf-name" href="{{ pl_url | escape }}">{{ pl_title | escape }}</a>
+        {%- if pl_entry.pages %}
+        <p class="pdf-pages">{% if page.lang == 'en' %}{{ pl_entry.pages }} {% if pl_entry.pages == 1 %}page{% else %}pages{% endif %}{% else %}{{ pl_entry.pages }}ページ{% endif %}</p>
+        {%- endif %}
         {%- if pl_note %}
         <p class="pdf-note">{{ pl_note | escape }}</p>
+        {%- endif %}
+        {%- if pdf_tex_url %}
+        <p class="pdf-source"><a href="{{ pdf_tex_url | escape }}" download>{% if page.lang == 'en' %}TeX source{% else %}TeX ソース{% endif %}</a></p>
         {%- endif %}
       </li>
   {%- endfor -%}
@@ -51,9 +60,13 @@
     {%- assign pl_needle = pl_file.path | prepend: '|' | append: '|' -%}
     {%- if pl_listed contains pl_needle -%}{%- continue -%}{%- endif -%}
     {%- assign pl_count = pl_count | plus: 1 -%}
-    {%- assign pl_url = pl_file.path | url_encode | replace: '+', '%20' | replace: '%2F', '/' | relative_url %}
+    {%- assign pl_url = pl_file.path | url_encode | replace: '+', '%20' | replace: '%2F', '/' | relative_url -%}
+    {%- include pdf-tex-url.html path=pl_file.path paths=pl_static_paths %}
       <li>
         <a class="pdf-name" href="{{ pl_url | escape }}">{{ pl_file.name | escape }}</a>
+        {%- if pdf_tex_url %}
+        <p class="pdf-source"><a href="{{ pdf_tex_url | escape }}" download>{% if page.lang == 'en' %}TeX source{% else %}TeX ソース{% endif %}</a></p>
+        {%- endif %}
       </li>
   {%- endfor -%}
 {%- endcapture -%}

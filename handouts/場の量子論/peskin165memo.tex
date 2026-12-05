@@ -1,0 +1,238 @@
+\documentclass[uplatex,dvipdfmx]{jsarticle}
+\usepackage{amsmath,amssymb}
+\usepackage{bm}
+\usepackage{float}
+\usepackage{mathtools}
+\usepackage{ascmac}
+\usepackage{mathrsfs}
+\usepackage{physics}
+\usepackage{here}
+\usepackage{url}
+\usepackage{slashed}
+\usepackage{tikz-cd}
+\usepackage[top=25truemm,bottom=30truemm,left=20truemm,right=20truemm]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+% 文字サイズを大きくする設定
+\titleformat{\section}{\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\Large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\Large\bfseries}{\thesubsubsection}{1em}{}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable, skins, theorems}
+\usepackage[dvipdfmx]{hyperref}
+\usepackage{pxjahyper}
+\usepackage{bookmark}
+\begin{document}
+\title{one-loop divergences of non-abelian gauge theories}
+\author{grad}
+\date{\today}
+\maketitle
+\hypertarget{toc}{}\tableofcontents
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{peskin156.png}
+    \caption{Fig.16.5:~非可換ゲージ理論の1ループのダイアグラム.}
+\end{figure}
+\newpage
+\section{one-loop divergences of non-abelian gauge theories}
+非可換ゲージ理論のLagrangianは以下のように書ける.
+\begin{equation*}
+    \mathcal{L} = -\frac{1}{4} F_{\mu\nu}^a F^{a\mu\nu} + \bar{\psi} (i \gamma^\mu D_\mu - m) \psi
+\end{equation*}
+Lagrangianの各項の質量次元は4なので,~結合定数$g$は無次元となりこの理論はRenormalizableとなる.~よって,~有限個のcounter termによって紫外発散を吸収できることが分かる.~また,~QEDで見たようにゲージ対称性によって発散の形がより制限されることが分かる.\\
+実際にQEDで起きるような例として,~光子の質量項に相当する発散がゲージ対称性によってキャンセルされる,~つまり,~counter term $\delta^\gamma_m$が0となる.~また,~電子の場の強さの繰り込み係数$\delta_2$と.~光子電子頂点の繰り込み係数$\delta_1$がゲージ対称性から導かれるWard恒等式によって完全に一致して$\delta_1 = \delta_2$となる.\\
+非可換ゲージ理論ではゲージ場自身が電荷を持ち自己相互作用をするため,~これらの発散の構造がより複雑となり,~BRST対称性を用いて発散の構造を解析する必要がある.~本節では,~1ループの例を通してこれらの制限のいくつかについて説明する.\\
+\subsection{The Gauge Boson Self-Energy}
+QEDにおいて,~光子の自己エネルギーの評価において現れるWard恒等式から,~光子の自己エネルギーダイアグラムは以下のような構造を持つことが分かる.
+\begin{equation*}
+    \Pi^{\mu\nu}(p) = (p^2 g^{\mu\nu} - p^\mu p^\nu) \Pi(p^2)
+\end{equation*}
+この構造は非可換ゲージ理論においても同様であり,~自己エネルギーは再びLorentz構造を持つ.~しかし,~この構造を導くキャンセルのメカニズムは複雑である.\\
+ここでは,~1ループにおけるゲージボソンの自己エネルギーを詳細に計算することにより,~この構造を導くキャンセルのメカニズムを説明する.~ゲージ不変性を保つために,~次元正則化を用いる.\\
+ゲージボソンの自己エネルギーへの $g^2$ 次の寄与は4つのダイアグラムから来る.~(Fig.16.7)\\
+\subsubsection{Fermion loop diagram}
+このダイアグラムにおける頂点のFeynmannルールはLie代数の基底$t^a$が加わることを除けばQEDのFeynmannルールと同じである.~よって,
+
+\begin{equation*}
+    \text{Fermion loop} = \text{tr}[t^a t^b] \, i(q^2 g^{\mu\nu} - q^\mu q^\nu) \times \frac{-g^2}{(4\pi)^{d/2}} \int_0^1 dx \, 8x(1-x) \frac{\Gamma(2-\frac{d}{2})}{(m^2 - x(1-x)q^2)^{2-d/2}}
+\end{equation*}
+
+このトレースの値は$\text{tr}[t^a t^b] = C(r)\delta^{ab}$ で与えられる.~複数の種類のフェルミオンを持つ理論では,~フレーバーごとにこのタイプのダイアグラムが存在することになる.~主にこのダイアグラムの発散部分に興味があるので,~フェルミオンの質量には依存しないとしていい.\\
+もし同じ表現 $r$ に属する $n_f$ 種類のフェルミオンが存在する場合,~このダイアグラムの寄与は
+\begin{equation*}
+    \sum_{\text{fermions}} \left( \dots \right) = i(q^2 g^{\mu\nu} - q^\mu q^\nu)\delta^{ab} \left( \frac{-g^2}{(4\pi)^2} \cdot \frac{4}{3} n_f C(r) \Gamma\left(2-\frac{d}{2}\right) + \cdots \right)
+\end{equation*}
+となる.~次に,~純粋ゲージセクターからの3つのダイアグラムを計算する.~これらのダイアグラムの寄与はゲージの選択に依存するので,~ここではFeynmann t'Hooftゲージ$xi =1$を用いることにする.\\
+\subsubsection{Gauge boson loop diagram}
+\begin{equation*}
+    \text{Gauge boson loop} = \frac{1}{2} \int \frac{d^4p}{(2\pi)^4} \frac{-i}{p^2} \frac{-i}{(p+q)^2} g^2 f^{acd} f^{bcd} N^{\mu\nu}
+\end{equation*}
+ここで,~$N^{\mu\nu}$は以下のように定義される.
+\begin{equation*}
+    N^{\mu\nu} = \left[ g^{\mu\rho}(q-p)^\sigma + g^{\rho\sigma}(2p+q)^\mu + g^{\sigma\mu}(-p-2q)^\rho \right] \times \left[ \delta^\nu_\rho (p-q)_\sigma + g_{\rho\sigma}(-2p-q)^\nu + \delta^\nu_\sigma (p+2q)_\rho \right]
+\end{equation*}
+全体の係数である $1/2$ は対称性因子であり,~造定数の縮約は $f^{acd} f^{bcd} = C_2(G)\delta^{ab}$ を用いて評価できる.\\
+この式を簡潔にするために,~標準的な方法で分母を結合させると
+\begin{equation*}
+    \frac{1}{p^2} \frac{1}{(p+q)^2} = \int_0^1 dx \frac{1}{((1-x)p^2 + x(p+q)^2)^2} = \int_0^1 dx \frac{1}{(P^2 - \Delta)^2}
+\end{equation*}
+ここで,~$P = p + xq$ と $\Delta = -x(1-x)q^2$ と定義される.~よって,~このダイアグラムの寄与は
+\begin{equation*}
+    \text{Gauge boson loop} = -\frac{g^2}{2} C_2(G)\delta^{ab} \int_0^1 dx \int \frac{d^4P}{(2\pi)^4} \frac{1}{(P^2 - \Delta)^2} N^{\mu\nu}
+\end{equation*}
+分子の構造は,~$p$ を消去して $P$ を用いるようにし,~さらに対称積分によってゼロになる$P^\mu$ の1次の項を消去することによって簡略化することができる.\\
+対称性により $P^\mu P^\nu$ を $g^{\mu\nu} P^2 / d$ で置き換えると,
+\begin{equation*}
+    N^{\mu\nu} \to - g^{\mu\nu} P^2 \cdot 6 (1 - \frac{1}{d}) - g^{\mu\nu} q^2 \left[ 2(2-x)^2 + (1+x)^2 \right] + q^\mu q^\nu \left[ 2(2-d)(1-2x)^2 + 2(1+x)(2-x) \right]
+\end{equation*}
+積分評価の最終ステップとして,~Wick回転を行い7章の積分公式を適用すると.~
+\[
+\begin{aligned}
+\textbf{Gauge boson loop} = {} & \frac{i g^2}{(4\pi)^{d/2}} C_2(G) \delta^{ab} \int_0^1 dx \frac{1}{\Delta^{2-d/2}} \\
+& \times \left( \Gamma\left(1 - \frac{d}{2}\right) g^{\mu\nu} q^2 \left[ \frac{3}{2}(d-1)x(1-x) \right] \right. \\
+& \quad + \Gamma\left(2 - \frac{d}{2}\right) g^{\mu\nu} q^2 \left[ \frac{1}{2}(2-x)^2 + \frac{1}{2}(1+x)^2 \right] \\
+& \quad \left. - \Gamma\left(2 - \frac{d}{2}\right) q^\mu q^\nu \left[ \left( 1 - \frac{d}{2} \right)(1-2x)^2 + (1+x)(2-x) \right] \right)
+\end{aligned}
+\]
+となる.\\
+\subsubsection{4 point vertex loop diagram}
+Feynmannルールから,~このダイアグラムの寄与は
+\[
+\begin{aligned}
+\textbf{4 point vertex loop} = {} & \frac{1}{2} \int \frac{d^d p}{(2\pi)^4} \frac{-ig^{\rho\sigma} \delta^{cd}}{p^2} (-ig^2) \\
+& \times \Big[ f^{abe} f^{cde} (g^{\mu\rho} g^{\nu\sigma} - g^{\mu\sigma} g^{\nu\rho}) \\
+& \quad + f^{ace} f^{bde} (g^{\mu\nu} g^{\rho\sigma} - g^{\mu\sigma} g^{\nu\rho}) \\
+& \quad + f^{ade} f^{bce} (g^{\mu\nu} g^{\rho\sigma} - g^{\mu\rho} g^{\nu\sigma}) \Big]
+\end{aligned}
+\]
+となる.~ここで,~$1/2$ は対称性因子である.~構造定数の最初の組み合わせは反対称性から0になる.~残りの2つの組み合わせは同じ値を持ち,~$f^{ace} f^{bde} = C_2(G) \delta^{ab}$ を用いて評価でき,
+\begin{equation*}
+    \textbf{4 point vertex loop} = -g^2 C_2(G) \delta^{ab} \int \frac{d^d p}{(2\pi)^4} \frac{1}{p^2} g^{\mu\nu} (d-1)
+\end{equation*}
+次元規則化においてこの積分は一般に$\Gamma(1 - d/2)$のようなガンマ関数が現れるので,~$d = 2$のとき極を持ち,~$d = 4$のとき次元正則化のルールから0になる.~\\
+ゲージ対称性が保たれていればゲージボソンの質量は1ループの補正を受けても0のままでなければいけないので,~3つのダイアグラムを足し合わせたときに$d = 2$の極がキャンセルすることを示せば,~ゲージ対称性を破らずにただしく2次発散をキャンセルすることが示せる.\\
+$1 = (q+p)^2 / (q+p)^2$~の形で書いて,~前と同じように分母を結合し,~シフトした変数$P = p + xq$を用いて積分を評価すると,~このダイアグラムの寄与は
+\begin{equation*}
+    \textbf{4 point vertex loop} = -g^2 C_2(G) \delta^{ab} \int_0^1 dx \int \frac{d^d P}{(2\pi)^4} \frac{1}{(P^2 - \Delta)^2} g^{\mu\nu} (d-1) \left[ P^2 + (1-x)^2 q^2 \right]
+\end{equation*}
+となる.~Wick回転を行い,~$P$について積分すると
+\[
+\begin{aligned}
+\textbf{4 point vertex loop} = {} & \frac{i g^2}{(4\pi)^{d/2}} C_2(G) \delta^{ab} \int_0^1 dx \frac{1}{\Delta^{2-d/2}} \\
+& \times \left( -\Gamma\left(1 - \frac{d}{2}\right) g^{\mu\nu} q^2 \left[ \frac{1}{2}(d-1)(1-x) \right] \right. \\
+& \quad \left. - \Gamma\left(2 - \frac{d}{2}\right) g^{\mu\nu} q^2 \left[ (d-1)(1-x)^2 \right] \right)
+\end{aligned}
+\]
+となる.~式 (16.62) と (16.65) はそれら単体では合理的な値にはならず,~$d = 2$における極は相殺されず和は望ましいLorentz構造を持たない.~ゲージボソンの自己エネルギーを望ましい形にするには,~ゴーストループを持つダイアグラムも含める必要がある.~ゴーストのFeynmannルールを適用すると以下の寄与が得られる.
+\subsubsection{Ghost loop diagram}
+\begin{equation*}
+    \textbf{Ghost loop} = (-1) \int \frac{d^d p}{(2\pi)^4} \frac{i}{p^2} \frac{i}{(p+q)^2} g^2 f^{dac} (p+q)^\mu f^{cbd} p^\nu
+\end{equation*}
+となる.~ここで,~$-1$はゴースト場の反可換性から来る符号である.~これも同様に,~分母を結合し,~積分を$P$にシフトし,~Wick回転を行い,~次元正則化を用いて積分すると,~このダイアグラムの寄与は
+\[
+\begin{aligned}
+\textbf{Ghost loop} = {} & \frac{i g^2}{(4\pi)^{d/2}} C_2(G) \delta^{ab} \int_0^1 dx \frac{1}{\Delta^{2-d/2}} \\
+& \times \left( -\Gamma\left(1 - \frac{d}{2}\right) g^{\mu\nu} q^2 \left[ \frac{1}{2} x(1-x) \right] \right. \\
+& \quad \left. + \Gamma\left(2 - \frac{d}{2}\right) q^\mu q^\nu \left[ x(1-x) \right] \right)
+\end{aligned}
+\]
+となる.~3つのダイアグラムの和において$\Gamma(1 - d/2) g^{\mu\nu} q^2 x(1-x)$ の係数は
+\begin{equation*}
+    \frac{1}{2} (3d - 3 - d^2 + d - 1) = \left( 1 - \frac{d}{2} \right) (d - 2)
+\end{equation*}
+となるので,~$d =2$における極が完全にキャンセルされる.~したがって.~3つのダイアグラムの和は2次発散を持たず,~ゲージボソンの質量繰り込みもないことが分かる.~この意味で,~ゴーストダイアグラムが非可換ゲージ理論において本質的な役割を果たしていることが理解できた.\\
+自己エネルギーの総和が $(g^{\mu\nu} q^2 - q^\mu q^\nu)$ に比例するためには,~この結果を同じ形へと簡略化できるはずである.~$\Delta = -x(1-x)q^2$ が $x \to 1-x$ の置換に対して対称であるため,~分子の任意の $x$ の項においても $(1-x)$ で置き換えることができることが分かる.~特に,~$x$ について線形の項は以下のように変形できる.
+\begin{equation*}
+    x \to \frac{1}{2} (x + (1-x)) = \frac{1}{2}
+\end{equation*}
+最終的に,~3つの純粋ゲージセクターのダイアグラムの和は以下のように簡略化される.
+\begin{equation*}
+    \begin{split}
+        \textbf{3 diagram sum} &= \frac{ig^2}{(4\pi)^{d/2}} C_2(G) \delta^{ab} \int_0^1 dx \frac{\Gamma(2-d/2)}{\Delta^{2-d/2}} (g^{\mu\nu}q^2 - q^\mu q^\nu) \left[ (1 - \frac{d}{2})(1-2x)^2 + 2 \right]\\
+            &= i(q^2 g^{\mu\nu} - q^\mu q^\nu)\delta^{ab} \frac{-g^2}{(4\pi)^2} \left( -\frac{5}{3} \right) C_2(G) \Gamma(2-d/2) + \dots
+    \end{split}
+\end{equation*}
+この式は非可換ゲージ理論のWard identityが要求する通り,~明らかに横波的である.~\\
+前述したように,~結果は計算に用いられたゲージに依存する.~どのゲージにおいてもボソンの自己エネルギーは横波的であり2次発散を含まない.~しかし,~Lorentz構造の係数は$\xi$に依存する場合がある.~\\
+一般の$\xi$の値に対して,~式(16.71)の紫外発散は次のように修正される.
+\begin{equation*}
+    -\frac{5}{3} \to -\frac{13}{6} + \frac{1}{2} \xi
+\end{equation*}
+ボソン自己エネルギーがゲージに依存するという事実は,~$S$行列要素は $\xi$ に依存しないという一般的な定理と矛盾しない.~自己エネルギーの図だけを取り出してプロパゲータに代入すると,~散乱振幅 $\mathcal{M}$ は $\xi$ に依存してしまうように見えるが,~頂点補正や箱型ダイアグラムなど他のすべての1ループ図も同様に $\xi$ に依存する複雑な項を持っており,~ファインマンダイアグラムを1つ1つバラして計算したものではなく,~すべてのダイアグラムの和 $\sum \mathcal{M}_{1\text{-loop}}$ を計算すると,~非可換ゲージ理論に内在するBRST対称性から導かれるSlavnov-Taylor恒等式によって$\xi$ を含むすべての項が完全にキャンセルすることが知られている.
+\subsection{The beta function}
+最も単純なゲージ不変の輻射補正の組み合わせを含む計算は,~非可換ゲージ理論のCallan-Symanzik $\beta$ 関数の主要項の計算である.~\\
+$\beta$ 関数のリーディング項のゲージ不変性は直感的に説明でき,~ある計算スキームで結合定数が大きな値への進化しないのであれば,~別のスキームでも同様のことが起こるばずである.~Section~17.2~では,~この結果が物理的な断面積からより明確に抽出できるため$\beta$ 関数の係数は結合定数 $g$ のべき級数として書かれた最初の2つの係数についてゲージに依存しないことを示せる.\\
+Section~12.2~から,~$\beta$関数は紫外発散を差し引くcounter term$\delta$を通じて,~繰り込みスケール$M$に依存する結合定数の変化率を与えることを知っている.~Green関数は$M$に依存するため,~適切に選ばれたGreen関数から$\beta$関数を計算することができる.\\
+例えば,~式(12.58)では,~QEDの$\beta$関数が,~電子光子頂点,~電子自己エネルギー,~光子自己エネルギーに対するcounter termの組み合わせから計算できることが示されている.~これと全く同じ方法で,~非可換ゲージ理論の場合にも再提示において成り立つ.~すなわち以下のように書ける.
+\begin{equation*}
+    \beta(g) = g M \frac{\partial}{\partial M} \left( -\delta_1 + \delta_2 + \frac{1}{2}\delta_3 \right)
+\end{equation*}
+ここで,~図16.8に示されているcounter termの頂点に関する条件を用いる.~QEDでは$\delta_1 = \delta_2$なので,~$\beta$関数は光子の自己エネルギーのcounter term $\delta_3$ のみに依存する.~しかし,~非可換ゲージ理論では3つの項すべてが寄与することになる.\\
+計算が難しいのは$\delta_3$だが,~ゲージボソンの自己エネルギーの計算から$\delta_3$を抽出することができる.~この計算は前節で行ったものである.~ 
+ゲージボソンの自己エネルギーのカウンター項ダイアグラムは,~$\delta_3$ を用いて以下のように書ける.
+\begin{equation*}
+    \textbf{Gauge boson self-energy counter term} = -i \delta_3 (q^2 g^{\mu\nu} - q^\mu q^\nu) \delta^{ab}
+\end{equation*}
+よって,~$\delta_3$ が式(16.59)および(16.71)の発散を相殺するためには
+\begin{equation*}
+    \delta_3 = \frac{g^2}{(4\pi)^2 (M^2)^{2-d/2}} \left[ \frac{5}{3} C_2(G) - \frac{4}{3} n_f C(r) \right]
+\end{equation*}
+のような形でなければいけない.~用いられる具体的な繰り込み条件によっては$\delta_3$ に追加の有限部分の寄与があるかもしれないが,~これは1ループオーダーの$\beta$関数には影響しない.~\\
+同様に,~$\delta_2$ と $\delta_1$ の有限部分は繰り込みスキームの詳細に依存する.~しかし,~すべての運動量不変量が同じオーダー $M^2$ での繰り込み条件を採用したとすると,~$\beta$ 関数に寄与するのは$\Delta$ の中に含まれるスケール $M^2$ の対数依存性のみであり,~ファインマンパラメータの複雑な関数は$\partial / \partial M$ を取るときに定数として振る舞うため,~$\beta$関数の計算に影響しない.~対数発散は常に $\Gamma(2-d/2)/\Delta^{2-d/2}$ という形として現れるので,~$\beta$ 関数を計算するためには,~そのような式において単に $\Delta = M^2$ と置くことができる.\\
+$\beta$ 関数の計算を完了させるためには,~同じ近似レベルで $\delta_2$ と $\delta_1$ を計算しなければならない.~フェルミオン自己エネルギーのカウンター項 $\delta_2$ を計算するために以下のfermion loop diagramを計算すると
+\begin{equation*}
+    \textbf{Fermion loop} = \int \frac{d^d p}{(2\pi)^d} (ig)^2 \gamma^\mu t^a \frac{i(\not{p} + \not{k})}{(p+k)^2} \gamma_\mu t^a \frac{-i}{p^2}
+\end{equation*}
+場の繰り込みにおける発散はフェルミオンの質量に依存しないため,~質量をゼロと置くことで式(16.75)を簡略化した.~前節と同様に分母を結合し,~積分変数をシフトし,~Wick回転を行い,~次元正則化を用いて積分すると,~このダイアグラムの主要項は
+\begin{equation*}
+    \textbf{Fermion loop} = \frac{ig^2}{(4\pi)^2} \not{k} C_2(r) \Gamma\left(2 - \frac{d}{2}\right) + \cdots
+\end{equation*}
+となる.~この式の発散部分は図16.8の2番目のカウンター項ダイアグラムによって相殺されなければならない.~繰り込みスケールを$M$とすれば,~カウンター項は
+\begin{equation*}
+    \textbf{fermion self-energy counter term} = -i \delta_2 \not{k}
+\end{equation*}
+となるので,~$\delta_2$ は以下のように与えられる.
+\begin{equation*}
+    \delta_2 = -\frac{g^2}{(4\pi)^2} \frac{\Gamma(2 - \frac{d}{2})}{(M^2)^{2-d/2}} \cdot C_2(r)
+\end{equation*}
+$\delta_3$ と同様に$\delta_2$ もゲージに依存する.~例えばLandauゲージ $\xi = 0$ を用いると,~$\delta_2$ は紫外発散を持たない.~次に$\delta_1$を計算する.\\
+$\delta_1$ を決定するためには図16.9の2番目と3番目のダイアグラムを計算しなければならない.~Feynman-'t Hooft ゲージかつ質量ゼロのフェルミオンに対して計算した2番目のダイアグラムは
+\begin{equation*}
+    \textbf{Vertex loop 1} = \int \frac{d^d p}{(2\pi)^d} (ig)^3 t^b t^a t^b \frac{\gamma^\nu (\not{p} + \not{k'}) \gamma^\mu (\not{p} + \not{k}) \gamma_\nu}{(p+k')^2 (p+k)^2 p^2}
+\end{equation*}
+Lie代数の基底は以下のように簡略化できる.
+\begin{equation*}
+    t^b t^a t^b = \left( C_2(r) - \frac{1}{2} C_2(G) \right) t^a
+\end{equation*}
+この積分は表面対数発散の積分となるため,~積分変数 $p$ がいかなる外部運動量よりもはるかに大きい極限を考えることによって簡略化できる.~このdiagramの主要項は
+\begin{equation*}
+    \textbf{Vertex loop 1} = \sim \frac{ig^3}{(4\pi)^2} \left[ C_2(r) - \frac{1}{2} C_2(G) \right] t^a \gamma^\mu \Gamma(2 - \frac{d}{2}) + \dots
+\end{equation*}
+同様に2つめの頂点補正ダイアグラムは
+\begin{equation*}
+    \textbf{Vertex loop 2} = \sim \frac{ig^3}{(4\pi)^2} \frac{3}{2} C_2(G) t^a \gamma^\mu \Gamma(2 - \frac{d}{2}) + \dots
+\end{equation*}
+となる.~これらのダイアグラムの和の発散部分は図16.8の3番目のカウンター項ダイアグラムによって相殺されなければならない.~繰り込みスケールを$M$とすれば,~カウンター項は
+\begin{equation*}
+    \textbf{Vertex counter term} = ig \delta_1 t^a \gamma^\mu
+\end{equation*}
+となるので,~$\delta_1$ は以下のように与えられる.
+\begin{equation*}
+    \delta_1 = -\frac{g^2}{(4\pi)^2} \frac{\Gamma(2 - \frac{d}{2})}{(M^2)^{2-d/2}} \left[ C_2(r) + C_2(G) \right]
+\end{equation*}
+これを見ると,~QEDで成り立っていたような$\delta_1 = \delta_2$ という関係はここでは満たされていないことが分かる.~$\delta_1,~\delta_2,~\delta_3$ を式(16.74)に代入して $\beta$ 関数を計算すると,~最終的に1ループオーダー($g^3$)の$\beta$関数は以下のように与えられる.
+\begin{equation*}
+    \begin{split}
+        \beta(g) &= (-2) \frac{g^3}{(4\pi)^2} \left[ \left( C_2(r) + C_2(G) \right) - C_2(r) + \frac{1}{2} \left( \frac{5}{3} C_2(G) - \frac{4}{3} n_f C(r) \right) \right]\\
+        &= -\frac{g^3}{(4\pi)^2} \left[ \frac{11}{3} C_2(G) - \frac{4}{3} n_f C(r) \right]
+    \end{split}
+\end{equation*}
+フェルミオンのフレーバー数 $n_f$ が十分に小さい値であれば非可換ゲージ理論の $\beta$ 関数は負になり,~\textbf{漸近的自由}になることが分かる.~この結果は非可換ゲージ理論の重要な特徴であり,~量子色力学(QCD)のような理論が高エネルギーで弱い結合定数を持つことを説明することができる.
+実際に,~$SU(3)$ゲージ群を持ち,~$n_f = 6$ 種類のフェルミオンを持つQCDの $\beta$ 関数は
+\begin{equation*}
+    \beta(g) = -\frac{g^3}{(4\pi)^2} \left[ 11 - \frac{2}{3} n_f \right] = -\frac{7g^3}{(4\pi)^2} < 0
+\end{equation*}
+となる.
+
+
+\end{document}
