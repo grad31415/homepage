@@ -1,0 +1,13 @@
+{%- comment -%}
+  PDF と同じフォルダに同じ名前の .tex（例: foo.pdf と foo.tex）があれば、その URL を pdf_tex_url に入れます。
+  無ければ pdf_tex_url は空です。
+  path:  PDF のパス（先頭に / を付けたもの）
+  paths: サイトのファイルのパスを | でつないだ文字列（前後にも | を付けたもの）
+{%- endcomment -%}
+{%- assign pdf_tex_url = nil -%}
+{%- assign pdf_tex_stem_length = include.path | size | minus: 4 -%}
+{%- assign pdf_tex_path = include.path | slice: 0, pdf_tex_stem_length | append: '.tex' -%}
+{%- assign pdf_tex_needle = pdf_tex_path | prepend: '|' | append: '|' -%}
+{%- if include.paths contains pdf_tex_needle -%}
+  {%- assign pdf_tex_url = pdf_tex_path | url_encode | replace: '+', '%20' | replace: '%2F', '/' | relative_url -%}
+{%- endif -%}

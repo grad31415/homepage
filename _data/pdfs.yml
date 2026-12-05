@@ -6,27 +6,34 @@
 # - slides と notes は、それぞれ書いた順に並びます。
 #   slides には materials/ の外にある PDF も書けます。
 # - title_en / note_en を省くと、英語版にも日本語のタイトル・説明が出ます。
+# - pages はページ数です。説明の1行目に「12ページ」のように出ます（省くと出ません）。
+# - PDF と同じフォルダに同じ名前の .tex（例: foo.pdf と foo.tex）があると、
+#   説明の下に TeX ソースへのリンクが自動で付きます。
 
 slides:
   - file: materials/workshop/RN_onshell_amplitudes_JPS2026.pdf
+    pages: 21
     title: 日本物理学会 第81回年次大会（2026年9月）
     title_en: JPS 81st Annual Meeting (September 2026)
     note: 15分の一般講演「On-shell 散乱振幅による荷電ブラックホールの graviton-photon 混合」のスライドです。8月の基研研究会（PPP2026）での発表を18枚にまとめたもので、省いた2枚は最後に付けています。
     note_en: Slides for my 15-minute contributed talk on graviton–photon mixing in charged black holes from on-shell scattering amplitudes. An 18-slide version of my PPP2026 talk in August, with the two slides I left out added at the end. In Japanese.
 
   - file: 数物セミナー特別講演.pdf
+    pages: 73
     title: 数物セミナー 特別講演「理論物理学と数学の交差点」（2026年9月）
     title_en: "Suubutsu Seminar special lecture: where theoretical physics meets mathematics (September 2026)"
     note: 4次元 Yang–Mills 理論を主束と接続の言葉で書き直し、インスタントンのモジュライ空間から Donaldson–Witten 理論で位相不変量を作るまでの流れを追った講演です。最後にコメント付きの文献案内を付けています。
     note_en: Four-dimensional Yang–Mills theory in the language of principal bundles, instanton moduli spaces, and topological invariants from Donaldson–Witten theory. Ends with an annotated reading list. In Japanese.
 
   - file: materials/workshop/RN_onshell_amplitudes_PPP.pdf
+    pages: 21
     title: 基研研究会「素粒子物理学の進展2026」（2026年8月）
     title_en: YITP workshop Progress in Particle Physics 2026 (August 2026)
     note: 日本物理学会と同じテーマで、30分の口頭発表をしたときのスライドです。散乱振幅から古典重力を調べる流れや、3点振幅から Hawking 輻射を再現する先行研究の紹介も入っています。
     note_en: A 30-minute talk on the same topic as the JPS talk, with more background on classical gravity from amplitudes and on reproducing Hawking radiation from three-point amplitudes. In Japanese.
 
   - file: materials/workshop/RN_onshell_amplitudes_夏学スライド.pdf
+    pages: 17
     title: 第72回 原子核三者若手夏の学校（2026年8月）
     title_en: 72nd Summer School for Young Researchers in Nuclear and Particle Physics (August 2026)
     note: 素粒子パートでの15分の口頭発表です。tree レベルの散乱振幅だけで、荷電ブラックホールの電磁・重力摂動を分離する回転角が決まることを話しました。
@@ -47,54 +54,112 @@ categories:
 
 notes:
   - file: handouts/amplitude/CPPJornal_Amplituhedron.pdf
+    pages: 26
     title: Amplituhedron のノート（CPP Journal）
     title_en: Notes on the amplituhedron (CPP Journal)
     note: spinor-helicity 変数から始めて momentum twistor と超振幅を準備し、6点 NMHV 振幅を amplituhedron の標準形式（canonical form）から再現するところまでをまとめました。
     note_en: From spinor-helicity variables through momentum twistors and superamplitudes to the six-point NMHV amplitude as the canonical form of the amplituhedron. In Japanese.
 
   - file: handouts/場の量子論/Pesking-2memo.pdf
+    pages: 13
     title: Peskin & Schroeder 6.3節 行間埋めノート：電子の頂点関数
     title_en: "Peskin & Schroeder §6.3: evaluating the electron vertex function"
     note: 1ループの頂点補正を Feynman パラメータで計算し、紫外・赤外発散を処理して電子の異常磁気モーメント α/2π を出すまでを追いました。最後に QED の精密検証の現状も少し調べています。
     note_en: The one-loop vertex correction with Feynman parameters, the treatment of UV and IR divergences, and the anomalous magnetic moment α/2π, plus a short look at today's precision tests of QED. In Japanese.
 
+  - file: handouts/場の量子論/peskin65memo.pdf
+    pages: 2
+    title: Peskin & Schroeder 6.5節：soft photon の恒等式を軌道・安定化群定理で示す（手書き）
+    title_en: "Peskin & Schroeder §6.5: the soft-photon identity from the orbit–stabilizer theorem (handwritten)"
+    note: 電子が n 個の soft photon を出すとき、n! 通りの Feynman ダイアグラムの和は soft photon 因子の積になります。その裏にある恒等式を、Peskin のように数学的帰納法で示すのではなく、対称群の少し変わった共役類を数えて軌道・安定化群定理から示しました（簡単のため a_i = i の場合）。
+    note_en: When an electron emits n soft photons, the n! Feynman diagrams add up to a product of soft-photon factors. Peskin proves the identity behind this by induction; here I prove it (for a_i = i) by counting an unusual conjugacy class of a symmetric group with the orbit–stabilizer theorem. In Japanese.
+
   - file: handouts/場の量子論/Peskin12memo.pdf
+    pages: 11
     title: Peskin & Schroeder 12章メモ：Wilson の繰り込み群
     title_en: "Peskin & Schroeder, Chapter 12: Wilson's approach to renormalization"
     note: 12.1節を読みながら、φ⁴ 理論で運動量殻を少しずつ積分していく Wilson の考え方と、relevant・irrelevant・marginal な演算子の見方をまとめたメモです。ところどころに自分のコメントを挟んでいます。
     note_en: Section 12.1 with my own comments along the way. Integrating out momentum shells in φ⁴ theory, and relevant, irrelevant and marginal operators. In Japanese.
 
   - file: handouts/場の量子論/peskin15memo.pdf
+    pages: 5
     title: ホロノミー準同型と Wilson loop
     title_en: Holonomy and Wilson loops
     note: Peskin 15.3節の Wilson loop を、主束の接続とホロノミー準同型の言葉で見直した自分用のメモです。重力をスピン接続のゲージ理論とみて、曲率がホロノミーの生成子になることも書いています。
     note_en: Peskin §15.3 revisited with connections on principal bundles and the holonomy homomorphism, including gravity as a gauge theory of the spin connection. In Japanese.
 
+  - file: handouts/場の量子論/peskin165memo.pdf
+    pages: 7
+    title: Peskin & Schroeder 16.5節メモ：非可換ゲージ理論の1ループ発散
+    title_en: "Peskin & Schroeder §16.5: one-loop divergences of non-abelian gauge theories"
+    note: ゲージ場の自己エネルギーをフェルミオン、ゲージ場、4点頂点、ゴーストの4つのループに分けて計算し、ゴーストまで足すと横波の形にそろうことを確かめました。そのあと δ1, δ2, δ3 から1ループの β 関数を求めています。
+    note_en: The gauge-boson self-energy from the fermion, gauge-boson, four-point and ghost loops, checking that the sum is transverse only once the ghost is included, and then the one-loop beta function from δ1, δ2 and δ3. In Japanese.
+
+  - file: handouts/場の量子論/Peskin18memo.pdf
+    pages: 5
+    title: Peskin & Schroeder 18章メモ：演算子積と有効頂点
+    title_en: "Peskin & Schroeder, Chapter 18: operator products and effective vertices"
+    note: 質量演算子を挿入した Green 関数の Callan–Symanzik 方程式から、運動量とともに走るクォーク質量を求め、演算子の異常次元と係数の繰り込み群方程式を扱いました（18.1節）。18.2節は、W ボソン交換による弱い相互作用の有効ラグランジアンと Cabibbo 角のところまでです。
+    note_en: The running quark mass from the Callan–Symanzik equation with mass-operator insertions, and the renormalization group for operator coefficients and anomalous dimensions (§18.1). §18.2 goes as far as the effective Lagrangian for W exchange and the Cabibbo angle. In Japanese.
+
+  - file: handouts/場の量子論/Peskin20memo.pdf
+    pages: 16
+    title: Peskin & Schroeder 20章メモ：ゲージ理論と自発的対称性の破れ
+    title_en: "Peskin & Schroeder, Chapter 20: gauge theories with spontaneous symmetry breaking"
+    note: 可換群と非可換群の Higgs 機構、SU(5) の自発的破れの問題、Higgs 機構の形式的な記述から、Glashow–Weinberg–Salam 理論のゲージボソンの質量、フェルミオンとの結合、アノマリーの相殺、実験との比較までをまとめました。
+    note_en: The Higgs mechanism for abelian and non-abelian groups, a problem on breaking SU(5), and the formal description, then the Glashow–Weinberg–Salam theory with its gauge-boson masses, couplings to fermions, anomaly cancellation and experimental consequences. In Japanese.
+
   - file: handouts/場の量子論/fermionbosonmemo.pdf
-    title: フェルミオンの双線形量と因果律（1ページ）
-    title_en: Fermion bilinears and causality (one page)
+    pages: 1
+    title: フェルミオンの双線形量と因果律
+    title_en: Fermion bilinears and causality
     note: フェルミオン場の双線形量どうしの交換関係が、空間的に離れた2点では消えることを確かめた短いメモです。
     note_en: A short check that commutators of fermion bilinears vanish at spacelike separation. In Japanese.
 
+  - file: handouts/場の量子論/Witten_SUSY_Morse.pdf
+    pages: 4
+    title: Witten「Supersymmetry and Morse Theory」：超対称量子力学からモース不等式へ（手書き）
+    title_en: "Witten, Supersymmetry and Morse Theory: the Morse inequalities from supersymmetric quantum mechanics (handwritten)"
+    note: Witten (1982) の第2章を追ったノートです。リーマン多様体上の超対称量子力学で外微分を Morse 関数で変形し、臨界点のまわりの調和振動子から弱い Morse 不等式を、低エネルギーの状態がつくる複体から強い Morse 不等式を導きます。物理から自然に出てくる de Rham 複体の使い方がとてもきれいです。
+    note_en: Following Section 2 of Witten's 1982 paper. Deforming the exterior derivative on a Riemannian manifold with a Morse function gives the weak Morse inequalities from harmonic oscillators at the critical points, and the strong ones from the complex of low-energy states. The way the de Rham complex comes out of the physics is beautiful. In Japanese.
+
+  - file: handouts/場の量子論/Witten_twistor_string.pdf
+    pages: 1
+    title: Witten「Perturbative Gauge Theory As A String Theory In Twistor Space」を1ページで（手書き）
+    title_en: "Witten's Perturbative Gauge Theory As A String Theory In Twistor Space on one page (handwritten)"
+    note: spinor-helicity 形式の振幅をツイスター空間に移すと、N=4 超対称 Yang–Mills の tree レベル MHV 振幅は CP³ の直線に乗り、NᵏMHV 振幅は次数 k+1 の有理曲線に対応します。そこから、散乱振幅が正則写像のモジュライ空間上の積分になるという topological B-model の描像までを、かなり簡単にして1ページにまとめました。興味があれば元論文（arXiv:hep-th/0312171）もぜひ。
+    note_en: Moving spinor-helicity amplitudes to twistor space, tree-level MHV amplitudes of N=4 super Yang–Mills lie on lines in CP³ and NᵏMHV amplitudes on rational curves of degree k+1. From there to the topological B-model picture, where amplitudes are integrals over moduli spaces of holomorphic maps, squeezed into one page. The original paper is arXiv:hep-th/0312171. In Japanese.
+
+  - file: handouts/場の量子論/FetterWalecka_memo.pdf
+    pages: 18
+    title: Fetter & Walecka 10章メモ：正準変換で解く多体問題
+    title_en: "Fetter & Walecka, Chapter 10: canonical transformations for many-body problems"
+    note: 『Quantum Theory of Many-Particle Systems』の35〜37節です。弱く相互作用する Bose 気体を Bogoliubov 変換で対角化し、Cooper 対を経て、相互作用する Fermi 気体の正準変換から超伝導の基底状態、ギャップ、凝縮エネルギーまでを求めました。
+    note_en: Sections 35–37 of Quantum Theory of Many-Particle Systems. The weakly interacting Bose gas by a Bogoliubov transformation, Cooper pairs, and the canonical transformation for the interacting Fermi gas, up to the superconducting ground state, the gap and the condensation energy. In Japanese.
+
   - file: handouts/Lie Algebra/Hump.pdf
+    pages: 98
     title: Humphreys『Introduction to Lie Algebras and Representation Theory』行間埋めノート
     title_en: Reading notes on Humphreys, Introduction to Lie Algebras and Representation Theory
     note: 第I章の基本事項から、半単純リー代数のルート空間分解（第II章）、ルート系の分類と A〜G 型の構成（第III章）までを、行間を埋めながら読んだノートです。
     note_en: "Chapters I–III: basic concepts, the root space decomposition of semisimple Lie algebras, and the classification and construction of root systems. In Japanese."
 
   - file: handouts/Lie Algebra/Humphreys9.pdf
+    pages: 4
     title: Humphreys §9 ルート系の公理（手書き）
     title_en: "Humphreys §9: axioms of root systems (handwritten)"
     note: ルート系の定義と Weyl 群、A₂・B₂・G₂ などの低階数の例、2本のルートがなす角の分類と α-string までの手書きノートです。
     note_en: The definition of a root system and its Weyl group, low-rank examples such as A₂, B₂ and G₂, angles between pairs of roots, and root strings. In Japanese.
 
   - file: handouts/Lie Algebra/Humphreys 14.pdf
+    pages: 11
     title: Humphreys §14 同型定理（手書き）
     title_en: "Humphreys §14: the isomorphism theorem (handwritten)"
     note: 半単純リー代数を単純イデアルに分けて既約ルート系の場合に帰着させる 14.1節と、ルート系の同型からリー代数の同型を導く 14.2節の設定と sl(2) の例までです。
     note_en: Reduction to the simple case (§14.1) and the set-up of the isomorphism theorem (§14.2), with sl(2) as an example. In Japanese.
 
   - file: handouts/Lie Algebra/Humphreys 14.2.pdf
+    pages: 11
     title: Humphreys §14 同型定理（書き込みあり）
     title_en: "Humphreys §14: the isomorphism theorem (annotated)"
     note: 上の §14 のノートに、赤と青で書き込みを加えた版です。

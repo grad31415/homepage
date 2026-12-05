@@ -10,6 +10,9 @@
   `slides` が「発表スライド」、`notes` が「ノート」で、書いた順に並びます。
   ここに書いていない PDF は、ファイル名のまま一覧の最後に出ます。
   `title_en` と `note_en` を書くと[英語版](https://grad31415.github.io/homepage/resources-en.html)に使われます。
+- `pages` にページ数を書くと、説明の1行目に「12ページ」のように出ます。
+- PDF と同じフォルダに同じ名前の `.tex`（例：`foo.pdf` と `foo.tex`）を置くと、
+  説明の下に TeX ソースのダウンロードリンクが自動で付きます。
 - ノートは `handouts/` 直下のフォルダごとにタブになります。
   タブの名前と順番は `_data/pdfs.yml` の `categories` で決めます
   （例：`handouts/Lie Algebra/` は「Lie代数」、英語版では「Lie algebras」）。
