@@ -1,30 +1,65 @@
-{%- assign prefix = include.folder | prepend: '/' | append: '/' -%}
-{%- assign prefix_length = prefix | size -%}
-{%- assign files = site.static_files | sort: 'path' -%}
-{%- assign pdf_count = 0 -%}
-{%- capture pdf_items -%}
-  {%- for file in files -%}
-    {%- assign file_prefix = file.path | slice: 0, prefix_length -%}
-    {%- assign extension = file.extname | downcase -%}
-    {%- if file_prefix == prefix and extension == '.pdf' -%}
-      {%- assign relative_parts = file.path | remove_first: prefix | split: '/' -%}
-      {%- if include.direct_only and relative_parts.size != 1 -%}
-        {%- continue -%}
-      {%- endif -%}
-      {%- assign pdf_count = pdf_count | plus: 1 -%}
-      {%- assign encoded_path = file.path | url_encode | replace: '+', '%20' | replace: '%2F', '/' -%}
-      {%- assign pdf_url = encoded_path | absolute_url -%}
-      <li>
-        <a class="pdf-name" href="{{ pdf_url | escape }}">{{ file.name | escape }}</a>
-        <p class="pdf-path">{{ file.path | remove_first: prefix | escape }}</p>
-        <a class="pdf-url" href="{{ pdf_url | escape }}"><code>{{ pdf_url | escape }}</code></a>
-      </li>
+{%- comment -%}
+  PDF の一覧を出します。
+  folder:       この中の PDF を一覧にします（例: materials, handouts/Lie Algebra）
+  entries:      _data/pdfs.yml の slides または notes（タイトルと説明）
+  match_folder: true なら entries のうち folder の中にあるものだけを使います
+  direct_only:  true なら folder の直下にある PDF だけを使います
+  entries に書いた PDF を書いた順に出し、書いていない PDF はファイル名で最後に出します。
+{%- endcomment -%}
+{%- assign pl_prefix = include.folder | append: '/' -%}
+{%- assign pl_prefix_length = pl_prefix | size -%}
+{%- assign pl_static_paths = site.static_files | map: 'path' | join: '|' | prepend: '|' | append: '|' -%}
+{%- assign pl_listed = '|' -%}
+{%- assign pl_count = 0 -%}
+{%- capture pl_items -%}
+  {%- for pl_entry in include.entries -%}
+    {%- assign pl_path = pl_entry.file | prepend: '/' -%}
+    {%- assign pl_needle = pl_path | prepend: '|' | append: '|' -%}
+    {%- unless pl_static_paths contains pl_needle -%}{%- continue -%}{%- endunless -%}
+    {%- if include.match_folder -%}
+      {%- assign pl_entry_prefix = pl_entry.file | slice: 0, pl_prefix_length -%}
+      {%- if pl_entry_prefix != pl_prefix -%}{%- continue -%}{%- endif -%}
+      {%- assign pl_relative = pl_entry.file | remove_first: pl_prefix -%}
+      {%- if include.direct_only and pl_relative contains '/' -%}{%- continue -%}{%- endif -%}
     {%- endif -%}
+    {%- assign pl_listed = pl_listed | append: pl_path | append: '|' -%}
+    {%- assign pl_count = pl_count | plus: 1 -%}
+    {%- if page.lang == 'en' -%}
+      {%- assign pl_title = pl_entry.title_en | default: pl_entry.title -%}
+      {%- assign pl_note = pl_entry.note_en | default: pl_entry.note -%}
+    {%- else -%}
+      {%- assign pl_title = pl_entry.title -%}
+      {%- assign pl_note = pl_entry.note -%}
+    {%- endif -%}
+    {%- assign pl_url = pl_path | url_encode | replace: '+', '%20' | replace: '%2F', '/' | relative_url %}
+      <li>
+        <a class="pdf-name" href="{{ pl_url | escape }}">{{ pl_title | escape }}</a>
+        {%- if pl_note %}
+        <p class="pdf-note">{{ pl_note | escape }}</p>
+        {%- endif %}
+      </li>
+  {%- endfor -%}
+  {%- assign pl_files = site.static_files | sort: 'path' -%}
+  {%- assign pl_folder_prefix = pl_prefix | prepend: '/' -%}
+  {%- assign pl_folder_prefix_length = pl_folder_prefix | size -%}
+  {%- for pl_file in pl_files -%}
+    {%- assign pl_file_prefix = pl_file.path | slice: 0, pl_folder_prefix_length -%}
+    {%- assign pl_extension = pl_file.extname | downcase -%}
+    {%- unless pl_file_prefix == pl_folder_prefix and pl_extension == '.pdf' -%}{%- continue -%}{%- endunless -%}
+    {%- assign pl_relative = pl_file.path | remove_first: pl_folder_prefix -%}
+    {%- if include.direct_only and pl_relative contains '/' -%}{%- continue -%}{%- endif -%}
+    {%- assign pl_needle = pl_file.path | prepend: '|' | append: '|' -%}
+    {%- if pl_listed contains pl_needle -%}{%- continue -%}{%- endif -%}
+    {%- assign pl_count = pl_count | plus: 1 -%}
+    {%- assign pl_url = pl_file.path | url_encode | replace: '+', '%20' | replace: '%2F', '/' | relative_url %}
+      <li>
+        <a class="pdf-name" href="{{ pl_url | escape }}">{{ pl_file.name | escape }}</a>
+      </li>
   {%- endfor -%}
 {%- endcapture -%}
-{% if pdf_count > 0 %}
-<p class="pdf-count">{% if page.lang == 'en' %}{{ pdf_count }} PDF files{% else %}PDF {{ pdf_count }}件{% endif %}</p>
-<ul class="entry-list pdf-list">{{ pdf_items }}</ul>
+{% if pl_count > 0 %}
+<ul class="pdf-list">{{ pl_items }}
+</ul>
 {% else %}
-<p>{% if page.lang == 'en' %}No PDF files are available yet.{% else %}PDF はまだありません。{% endif %}</p>
+<p>{% if page.lang == 'en' %}No PDF files yet.{% else %}PDF はまだありません。{% endif %}</p>
 {% endif %}

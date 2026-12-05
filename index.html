@@ -3,7 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Kento Takahara's Website</title>
+    <meta name="description" content="千葉大学 素粒子論研究室の高原 賢都のページです。散乱振幅の研究をしています。">
+    <title>高原 賢都 / Kento Takahara</title>
     <link rel="alternate" hreflang="en" href="index-en.html">
     <link rel="stylesheet" href="style.css">
     <script defer src="assets/recent-news.js"></script>
@@ -33,7 +34,7 @@
         <div class="container profile-layout" id="about-title">
           <div class="profile-text">
             <h1 id="profile-title"><span class="name-ja" lang="ja">高原 賢都</span> <span class="name-en">/ Kento Takahara</span></h1>
-            <p class="role">千葉大学 理学部 先進科学プログラム 先進物理学コース 3年</p>
+            <p class="role">千葉大学 理学部 先進科学プログラム 物理学先進クラス 3年</p>
             <p class="lab">千葉大学素粒子論研究室（指導教員：北原鉄平）</p>
             <div class="biography">
               <p>現在は散乱振幅（scattering amplitudes）の研究に取り組んでいます。場の理論や、それに付随する幾何学にも興味があります。</p>
@@ -48,19 +49,14 @@
             <h2 id="news-title">お知らせ</h2>
             <a data-news-source href="news.html">一覧を見る</a>
           </div>
-          <div class="news-window" role="region" aria-labelledby="news-title" tabindex="0">
-            <ul class="news-list">
+          <ul class="news-list" data-news-recent>
             <li><time datetime="2026-09-14">2026/09/14</time><span>日本物理学会第81回年次大会で一般講演をしました</span></li>
-            <li><time datetime="2026-09-07">2026/09/07</time><span>数物セミナー31st 特別講演の<a href="数物セミナー特別講演.pdf" target="_blank" rel="noreferrer">スライド</a>を上げました</span></li>
-            <li><time datetime="2026-08-28">2026/08/28</time><span>基研研究会-素粒子物理学の進展(PPP)2026に参加しました。口頭発表のスライドは<a href="https://indico.yukawa.kyoto-u.ac.jp/event/95/contributions/2133/" target="_blank" rel="noreferrer">こちら</a>です。</span></li>
-            <li><time datetime="2026-08-17">2026/08/17</time><span>ホームページを作成しました</span></li>
-            <li><time datetime="2026-08-12">2026/08/12</time><span><a href="https://arxiv.org/abs/2608.11703" target="_blank" rel="noreferrer">プレプリント</a>をarXivに投稿しました</span></li>
-            <li><time datetime="2026-08-06">2026/08/06</time><span>第72回原子核三者若手夏の学校に参加してきました</span></li>
-            <li><time datetime="2026-07-30">2026/07/30</time><span><a href="https://www.cfs.chiba-u.ac.jp/early_admission/files/pdf/brochure2027.pdf" target="_blank" rel="noreferrer">千葉大学先進科学プログラムのパンフレット</a>が発行されました。私も少し載っています。興味がある方はご覧ください</span></li>
+            <li><time datetime="2026-09-07">2026/09/07</time><span>第31回数物セミナー特別講演の<a href="数物セミナー特別講演.pdf" target="_blank" rel="noreferrer">スライド</a>を上げました</span></li>
+            <li><time datetime="2026-08-28">2026/08/28</time><span>基研研究会「素粒子物理学の進展2026」（PPP2026）に参加しました。口頭発表のスライドは<a href="https://indico.yukawa.kyoto-u.ac.jp/event/95/contributions/2133/" target="_blank" rel="noreferrer">こちら</a>です。</span></li>
           </ul>
-          </div>
         </div>
       </section>
+
       <section class="section" id="publications" aria-labelledby="publications-title">
         <div class="container section-layout">
           <div class="section-heading">
@@ -69,14 +65,11 @@
           <div class="section-body">
             <ol class="history-list publication-list">
               <li>
-                <time>2026</time>
+                <time datetime="2026">2026</time>
                 <div>
-                  <h3>
-                    <a href="https://arxiv.org/abs/2608.11703" target="_blank" rel="noreferrer">
-                      On-Shell Amplitudes and Black-Hole Perturbations: Exact Reissner-Nordström Mixing
-                    </a>
-                  </h3>
-                  <p>Kento Takahara and Teppei Kitahara / arXiv:2608.11703 [hep-th]</p>
+                  <h3><a href="https://arxiv.org/abs/2608.11703" target="_blank" rel="noreferrer">On-Shell Amplitudes and Black-Hole Perturbations: Exact Reissner-Nordström Mixing</a></h3>
+                  <p>Kento Takahara, Teppei Kitahara. arXiv:2608.11703 [hep-th]</p>
+                  <p class="summary">重い荷電粒子に光子・重力子が当たる tree レベルの散乱振幅（平坦時空、固定源の極限）だけから、Reissner–Nordström ブラックホールの電磁・重力摂動を分離する基底（Moncrief の回転）が、すべての多重極 ℓ ≥ 2 で正しく決まることを示しました。</p>
                 </div>
               </li>
             </ol>
@@ -84,17 +77,35 @@
         </div>
       </section>
 
-      <section class="section" id="seminars" aria-labelledby="seminars-title">
+      <section class="section" id="talks" aria-labelledby="talks-title">
         <div class="container section-layout">
           <div class="section-heading">
-            <h2 id="seminars-title">研究会</h2>
+            <h2 id="talks-title">講演</h2>
           </div>
           <div class="section-body">
-            <ul class="entry-list">
-              <li><a href="https://www.jps.or.jp/activities/meetings/annual/annual-index.php" target="_blank" rel="noreferrer">日本物理学会 第81回年次大会（2026年）— 発表</a></li>
-              <li><a href="https://indico.yukawa.kyoto-u.ac.jp/event/95/" target="_blank" rel="noreferrer">基研研究会「素粒子物理学の進展2026」— 口頭発表</a></li>
-              <li><a href="https://www2.yukawa.kyoto-u.ac.jp/~sansha.wakate/school2026/" target="_blank" rel="noreferrer">原子核三者若手 夏の学校2026 — 口頭発表</a></li>
-            </ul>
+            <ol class="history-list talk-list">
+              <li>
+                <time datetime="2026-09">2026/09</time>
+                <div>
+                  <h3>On-shell 散乱振幅による荷電ブラックホールの graviton-photon 混合</h3>
+                  <p><a href="https://onsite.gakkai-web.net/jps/jps_search/2026au/index.html" target="_blank" rel="noreferrer">日本物理学会 第81回年次大会</a>（東京大学 駒場キャンパス）、一般講演 <a class="slides-link" href="materials/workshop/RN_onshell_amplitudes_JPS2026.pdf" target="_blank" rel="noreferrer">スライド</a></p>
+                </div>
+              </li>
+              <li>
+                <time datetime="2026-08">2026/08</time>
+                <div>
+                  <h3>On-shell 散乱振幅による荷電ブラックホールの graviton-photon 混合</h3>
+                  <p><a href="https://indico.yukawa.kyoto-u.ac.jp/event/95/" target="_blank" rel="noreferrer">基研研究会「素粒子物理学の進展2026」</a>（京都大学 基礎物理学研究所）、口頭発表 <a class="slides-link" href="materials/workshop/RN_onshell_amplitudes_PPP.pdf" target="_blank" rel="noreferrer">スライド</a></p>
+                </div>
+              </li>
+              <li>
+                <time datetime="2026-08">2026/08</time>
+                <div>
+                  <h3>On-Shell Amplitudes and Black-Hole: Exact Reissner–Nordström Mixing</h3>
+                  <p><a href="https://www2.yukawa.kyoto-u.ac.jp/~sansha.wakate/school2026/" target="_blank" rel="noreferrer">第72回 原子核三者若手夏の学校</a>（素粒子パート）、口頭発表 <a class="slides-link" href="materials/workshop/RN_onshell_amplitudes_%E5%A4%8F%E5%AD%A6%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%89.pdf" target="_blank" rel="noreferrer">スライド</a></p>
+                </div>
+              </li>
+            </ol>
           </div>
         </div>
       </section>

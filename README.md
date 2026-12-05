@@ -2,21 +2,28 @@
 
 ## PDF の追加方法
 
-- 発表スライドや資料は `materials/` に追加します。
-- 配布資料やノートは `handouts/` に追加します。
+- 発表スライドは `materials/` に、ノートや配布資料は `handouts/` に追加します。
 - サブフォルダも対象です。例：`materials/workshop/example.pdf`。
-- 配布資料は `handouts/` 直下のフォルダごとにカテゴリのタブを自動生成します。
-  例：`handouts/Lie Algebra/` は日本語版では「Lie代数」、英語版では「Lie Algebra」と表示します。
-  最初は一覧を閉じ、タブをクリックしたときだけ、そのカテゴリの PDF を表示します。
-  別のタブをクリックすると一覧を切り替え、同じタブを再クリックすると閉じます。
-  フォルダ内のサブフォルダも同じカテゴリに含み、`handouts/` 直下の PDF は「その他」にまとめます。
-- GitHub でアップロードし、`main` にコミットすると、GitHub Pages のビルド完了後に
-  [資料一覧](https://grad31415.github.io/homepage/resources.html) と
-  [英語の一覧](https://grad31415.github.io/homepage/resources-en.html) が自動更新されます。
-- ファイル名と URL を表示し、PDF だけを掲載します（`.PDF` も対象）。
+- PDF を置くだけで [資料ページ](https://grad31415.github.io/homepage/resources.html) に出ます（`.PDF` も対象）。
   日本語、空白、`#`、`&` を含むファイル名にも対応しています。
-- 削除・移動・名前変更も、次のビルドで一覧に反映されます。
-  HTML を手作業で更新する必要はありません。
+- タイトルと一言説明は `_data/pdfs.yml` に書きます。
+  `slides` が「発表スライド」、`notes` が「ノート」で、書いた順に並びます。
+  ここに書いていない PDF は、ファイル名のまま一覧の最後に出ます。
+  `title_en` と `note_en` を書くと[英語版](https://grad31415.github.io/homepage/resources-en.html)に使われます。
+- ノートは `handouts/` 直下のフォルダごとにタブになります。
+  タブの名前と順番は `_data/pdfs.yml` の `categories` で決めます
+  （例：`handouts/Lie Algebra/` は「Lie代数」、英語版では「Lie algebras」）。
+  最初は一覧を閉じ、タブをクリックしたときだけ、そのフォルダの PDF を表示します。
+  別のタブをクリックすると一覧を切り替え、同じタブを再クリックすると閉じます。
+  フォルダ内のサブフォルダも同じタブに含み、`handouts/` 直下の PDF は「その他」にまとめます。
+- GitHub でアップロードし、`main` にコミットすると、GitHub Pages のビルド完了後に一覧が更新されます。
+  削除・移動・名前変更も、次のビルドで反映されます。
+
+## トップページのお知らせ
+
+トップページには、`news.html`（英語版は `news-en.html`）の新しい順に 3 件が出ます。
+お知らせを足すときは `news.html` と `news-en.html` の一覧の先頭に追加してください。
+JavaScript が使えない環境のために、`index.html` と `index-en.html` にも同じ 3 件を書いておくと確実です。
 
 ## GitHub Pages
 
