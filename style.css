@@ -4,6 +4,8 @@
   --line: #d8d9d9;
   --paper: #ffffff;
   --soft: #f6f8fa;
+  --rule: #222222;
+  color-scheme: light;
   --column: min(clamp(40rem, 60vw, 62rem), calc(100% - 2.5rem));
 }
 
@@ -12,6 +14,7 @@
 }
 
 html {
+  background: #ffffff;
   scroll-behavior: smooth;
 }
 
@@ -199,7 +202,7 @@ nav a[aria-current="page"] {
 
 .section-layout {
   padding: 1.25rem 0 1.45rem;
-  border-top: 1px solid var(--line);
+  border-top: 2px solid var(--rule);
 }
 
 .section-heading h2 {
