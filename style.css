@@ -309,14 +309,17 @@ body:not(.home-page) main {
 
 .link-list {
   margin: 0;
-  padding-left: 1.2rem;
+  padding: 0;
+  list-style: none;
   font-size: 0.9rem;
 }
 
-.social-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
+.link-icon {
+  width: 1em;
+  height: 1em;
+  margin-right: 0.45em;
+  vertical-align: -0.125em;
+  fill: currentColor;
 }
 
 /* News */
