@@ -9,6 +9,7 @@
 # - pages はページ数です。説明の1行目に「12ページ」のように出ます（省くと出ません）。
 # - PDF と同じフォルダに同じ名前の .tex（例: foo.pdf と foo.tex）があると、
 #   説明の下に TeX ソースへのリンクが自動で付きます。
+# - video に URL を書くと、説明の下に解説動画へのリンクが付きます。
 
 slides:
   - file: materials/workshop/RN_onshell_amplitudes_JPS2026.pdf
@@ -48,6 +49,9 @@ categories:
   - folder: 場の量子論
     name: 場の量子論
     name_en: Quantum field theory
+  - folder: Peskin問題解説
+    name: Peskin Schroeder 問題解説
+    name_en: Peskin & Schroeder problems
   - folder: Lie Algebra
     name: Lie代数
     name_en: Lie algebras
@@ -136,6 +140,14 @@ notes:
     title_en: "Fetter & Walecka, Chapter 10: canonical transformations for many-body problems"
     note: 『Quantum Theory of Many-Particle Systems』の35〜37節です。弱く相互作用する Bose 気体を Bogoliubov 変換で対角化し、Cooper 対を経て、相互作用する Fermi 気体の正準変換から超伝導の基底状態、ギャップ、凝縮エネルギーまでを求めました。
     note_en: Sections 35–37 of Quantum Theory of Many-Particle Systems. The weakly interacting Bose gas by a Bogoliubov transformation, Cooper pairs, and the canonical transformation for the interacting Fermi gas, up to the superconducting ground state, the gap and the condensation energy. In Japanese.
+
+  - file: handouts/Peskin問題解説/PeskinP3.5.pdf
+    pages: 10
+    video: https://youtu.be/CZB-ERJvgCI
+    title: Problem 3.5：超対称性（手書き）
+    title_en: "Problem 3.5: supersymmetry (handwritten)"
+    note: 複素スカラー場と Weyl フェルミオンの超対称変換から、質量項、超ポテンシャルによる相互作用まで。
+    note_en: Supersymmetry of a complex scalar and a Weyl fermion, then mass terms and interactions from a superpotential. In Japanese.
 
   - file: handouts/Lie Algebra/Hump.pdf
     pages: 98

@@ -13,6 +13,7 @@
 - `pages` にページ数を書くと、説明の1行目に「12ページ」のように出ます。
 - PDF と同じフォルダに同じ名前の `.tex`（例：`foo.pdf` と `foo.tex`）を置くと、
   説明の下に TeX ソースのダウンロードリンクが自動で付きます。
+- `video` に動画の URL を書くと、説明の下に「解説動画（YouTube）」のリンクが付きます。
 - ノートは `handouts/` 直下のフォルダごとにタブになります。
   タブの名前と順番は `_data/pdfs.yml` の `categories` で決めます
   （例：`handouts/Lie Algebra/` は「Lie代数」、英語版では「Lie algebras」）。

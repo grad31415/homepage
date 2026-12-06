@@ -6,7 +6,8 @@
   direct_only:  true なら folder の直下にある PDF だけを使います
   entries に書いた PDF を書いた順に出し、書いていない PDF はファイル名で最後に出します。
   entries の pages があれば説明の1行目にページ数を出し、
-  PDF と同じ名前の .tex があれば説明の下に TeX ソースへのリンクを出します。
+  PDF と同じ名前の .tex があれば説明の下に TeX ソースへのリンクを、
+  entries の video があれば解説動画へのリンクを出します。
 {%- endcomment -%}
 {%- assign pl_prefix = include.folder | append: '/' -%}
 {%- assign pl_prefix_length = pl_prefix | size -%}
@@ -45,6 +46,9 @@
         {%- endif %}
         {%- if pdf_tex_url %}
         <p class="pdf-source"><a href="{{ pdf_tex_url | escape }}" download>{% if page.lang == 'en' %}TeX source{% else %}TeX ソース{% endif %}</a></p>
+        {%- endif %}
+        {%- if pl_entry.video %}
+        <p class="pdf-source"><a href="{{ pl_entry.video | escape }}" target="_blank" rel="noreferrer">{% if page.lang == 'en' %}Video explanation (YouTube){% else %}解説動画（YouTube）{% endif %}</a></p>
         {%- endif %}
       </li>
   {%- endfor -%}
