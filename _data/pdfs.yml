@@ -146,8 +146,6 @@ notes:
     video: https://youtu.be/CZB-ERJvgCI
     title: Problem 3.5：超対称性（手書き）
     title_en: "Problem 3.5: supersymmetry (handwritten)"
-    note: 複素スカラー場と Weyl フェルミオンの超対称変換から、質量項、超ポテンシャルによる相互作用まで。
-    note_en: Supersymmetry of a complex scalar and a Weyl fermion, then mass terms and interactions from a superpotential. In Japanese.
 
   - file: handouts/Lie Algebra/Hump.pdf
     pages: 98
