@@ -322,6 +322,13 @@ body:not(.home-page) main {
   fill: currentColor;
 }
 
+.link-logo {
+  width: auto;
+  height: 1.3em;
+  margin-right: 0.45em;
+  vertical-align: -0.3em;
+}
+
 /* News */
 
 .news-heading {
