@@ -86,7 +86,7 @@ h3 {
 }
 
 .site-header {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 2px solid var(--rule);
   background: var(--paper);
 }
 
