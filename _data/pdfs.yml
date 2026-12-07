@@ -147,6 +147,12 @@ notes:
     title: Problem 3.5：超対称性（手書き）
     title_en: "Problem 3.5: supersymmetry (handwritten)"
 
+  - file: handouts/Peskin問題解説/PeskinP9.1.pdf
+    pages: 13
+    video: https://youtu.be/vUTG7x_sSUQ
+    title: Problem 9.1：スカラー QED（手書き）
+    title_en: "Problem 9.1: scalar QED (handwritten)"
+
   - file: handouts/Lie Algebra/Hump.pdf
     pages: 98
     title: Humphreys『Introduction to Lie Algebras and Representation Theory』行間埋めノート
