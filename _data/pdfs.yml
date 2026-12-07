@@ -144,14 +144,14 @@ notes:
   - file: handouts/Peskin問題解説/PeskinP3.5.pdf
     pages: 10
     video: https://youtu.be/CZB-ERJvgCI
-    title: Problem 3.5：超対称性（手書き）
-    title_en: "Problem 3.5: supersymmetry (handwritten)"
+    title: Problem 3.5：超対称性
+    title_en: "Problem 3.5: supersymmetry"
 
   - file: handouts/Peskin問題解説/PeskinP9.1.pdf
     pages: 13
     video: https://youtu.be/vUTG7x_sSUQ
-    title: Problem 9.1：スカラー QED（手書き）
-    title_en: "Problem 9.1: scalar QED (handwritten)"
+    title: Problem 9.1：スカラー QED
+    title_en: "Problem 9.1: scalar QED"
 
   - file: handouts/Lie Algebra/Hump.pdf
     pages: 98
