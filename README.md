@@ -25,9 +25,9 @@
 
 ## トップページのお知らせ
 
-トップページには、`news.html`（英語版は `news-en.html`）の新しい順に 3 件が出ます。
+トップページのお知らせ枠は高さが決まったスクロール枠で、`news.html`（英語版は `news-en.html`）の全件が新しい順に出ます。
 お知らせを足すときは `news.html` と `news-en.html` の一覧の先頭に追加してください。
-JavaScript が使えない環境のために、`index.html` と `index-en.html` にも同じ 3 件を書いておくと確実です。
+JavaScript が使えない環境のために、`index.html` と `index-en.html` の枠にも同じ内容を書いておくと確実です。
 
 ## GitHub Pages
 
