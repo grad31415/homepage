@@ -147,6 +147,12 @@ notes:
     title: Problem 3.5：超対称性
     title_en: "Problem 3.5: supersymmetry"
 
+  - file: handouts/Peskin問題解説/PeskinP7.2.pdf
+    pages: 6
+    video: https://youtu.be/rXkb-xyCU2A
+    title: Problem 7.2：QED のほかの正則化法
+    title_en: "Problem 7.2: alternative regulators in QED"
+
   - file: handouts/Peskin問題解説/PeskinP9.1.pdf
     pages: 13
     video: https://youtu.be/vUTG7x_sSUQ
