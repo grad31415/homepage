@@ -159,6 +159,18 @@ notes:
     title: Problem 9.1：スカラー QED
     title_en: "Problem 9.1: scalar QED"
 
+  - file: handouts/Peskin問題解説/PeskinP15.1.pdf
+    pages: 3
+    video: https://youtu.be/orrE6W6zOM8
+    title: Problem 15.1：SU(3) の直接計算
+    title_en: "Problem 15.1: brute-force computations in SU(3)"
+
+  - file: handouts/Peskin問題解説/PeskinP15.2.pdf
+    pages: 2
+    video: https://youtu.be/XQHZ8-P42c8
+    title: Problem 15.2：SU(2) の随伴表現
+    title_en: "Problem 15.2: adjoint representation of SU(2)"
+
   - file: handouts/Lie Algebra/Hump.pdf
     pages: 98
     title: Humphreys『Introduction to Lie Algebras and Representation Theory』行間埋めノート
