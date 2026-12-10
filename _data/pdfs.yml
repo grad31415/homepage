@@ -78,6 +78,11 @@ notes:
     note: 電子が n 個の soft photon を出すとき、n! 通りの Feynman ダイアグラムの和は soft photon 因子の積になります。その裏にある恒等式を、Peskin のように数学的帰納法で示すのではなく、対称群の少し変わった共役類を数えて軌道・安定化群定理から示しました（簡単のため a_i = i の場合）。
     note_en: When an electron emits n soft photons, the n! Feynman diagrams add up to a product of soft-photon factors. Peskin proves the identity behind this by induction; here I prove it (for a_i = i) by counting an unusual conjugacy class of a symmetric group with the orbit–stabilizer theorem. In Japanese.
 
+  - file: handouts/場の量子論/Peskin7-4.pdf
+    pages: 17
+    title: Peskin 7.4~7.5
+    title_en: Peskin 7.4–7.5
+
   - file: handouts/場の量子論/Peskin12memo.pdf
     pages: 11
     title: Peskin & Schroeder 12章メモ：Wilson の繰り込み群
