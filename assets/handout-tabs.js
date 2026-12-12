@@ -71,7 +71,7 @@ document.querySelectorAll('.problem-search').forEach((search) => {
   function sortProblems() {
     problems.sort((a, b) => {
       if (order.value === 'newest') {
-        const byDate = (b.item.dataset.added || '').localeCompare(a.item.dataset.added || '');
+        const byDate = (b.item.dataset.youtubeDate || '').localeCompare(a.item.dataset.youtubeDate || '');
         if (byDate) return byDate;
       }
       if (!a.number || !b.number) return Number(!!b.number) - Number(!!a.number);

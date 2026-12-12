@@ -293,6 +293,10 @@ body:not(.home-page) main {
   font-weight: 600;
 }
 
+.talk-list a {
+  text-decoration-line: underline;
+}
+
 .slides-link {
   margin-left: 0.25em;
   white-space: nowrap;
@@ -467,6 +471,11 @@ body:not(.home-page) main {
   margin: 0.15rem 0 0;
   color: var(--muted);
   font-size: 0.82rem;
+}
+
+.pdf-pages time {
+  display: inline-block;
+  margin-left: 0.6em;
 }
 
 .pdf-size {

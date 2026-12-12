@@ -36,9 +36,9 @@
     {%- endif -%}
     {%- assign pl_url = pl_path | url_encode | replace: '+', '%20' | replace: '%2F', '/' | relative_url -%}
     {%- include pdf-tex-url.html path=pl_path paths=pl_static_paths %}
-      <li{% if pl_entry.added %} data-added="{{ pl_entry.added | escape }}"{% endif %}{% if pl_entry.difficulty %} data-difficulty="{{ pl_entry.difficulty }}"{% endif %}>
+      <li{% if pl_entry.youtube_date %} data-youtube-date="{{ pl_entry.youtube_date | escape }}"{% endif %}{% if pl_entry.difficulty %} data-difficulty="{{ pl_entry.difficulty }}"{% endif %}>
         <a class="pdf-name" href="{{ pl_url | escape }}">{{ pl_title | escape }}</a>
-        {%- if pl_entry.pages or pl_entry.difficulty or pl_entry.bytes %}
+        {%- if pl_entry.pages or pl_entry.difficulty or pl_entry.bytes or pl_entry.youtube_date %}
         <p class="pdf-pages">
           {%- if pl_entry.pages %}
           {% if page.lang == 'en' %}{{ pl_entry.pages }} {% if pl_entry.pages == 1 %}page{% else %}pages{% endif %}{% else %}{{ pl_entry.pages }}ページ{% endif %}
@@ -54,6 +54,9 @@
               {{ pl_entry.bytes | divided_by: 1000.0 | ceil }} KB
             {%- endif -%}
           </span>
+          {%- endif %}
+          {%- if pl_entry.youtube_date %}
+          <time datetime="{{ pl_entry.youtube_date | escape }}">{% if page.lang == 'en' %}Created (YouTube) {% else %}作成日（YouTube）{% endif %}{{ pl_entry.youtube_date | replace: '-', '/' }}</time>
           {%- endif %}
         </p>
         {%- endif %}
