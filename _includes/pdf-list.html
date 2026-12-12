@@ -39,7 +39,12 @@
       <li>
         <a class="pdf-name" href="{{ pl_url | escape }}">{{ pl_title | escape }}</a>
         {%- if pl_entry.pages %}
-        <p class="pdf-pages">{% if page.lang == 'en' %}{{ pl_entry.pages }} {% if pl_entry.pages == 1 %}page{% else %}pages{% endif %}{% else %}{{ pl_entry.pages }}ページ{% endif %}</p>
+        <p class="pdf-pages">
+          {% if page.lang == 'en' %}{{ pl_entry.pages }} {% if pl_entry.pages == 1 %}page{% else %}pages{% endif %}{% else %}{{ pl_entry.pages }}ページ{% endif %}
+          {%- if pl_entry.difficulty %}
+          <span class="problem-difficulty" role="img" aria-label="{% if page.lang == 'en' %}Difficulty {{ pl_entry.difficulty }} out of 3{% else %}難易度 3段階中{{ pl_entry.difficulty }}{% endif %}">{{ '★★★' | slice: 0, pl_entry.difficulty }}</span>
+          {%- endif %}
+        </p>
         {%- endif %}
         {%- if pl_note %}
         <p class="pdf-note">{{ pl_note | escape }}</p>
