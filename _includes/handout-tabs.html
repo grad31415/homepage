@@ -58,6 +58,18 @@
   <details class="handout-category" name="handout-category">
     <summary id="handout-category-{{ forloop.index }}">{{ handout_category_title | escape }}</summary>
     <div class="handout-panel" id="handout-panel-{{ forloop.index }}" role="region" aria-labelledby="handout-category-{{ forloop.index }}">
+      {% if handout_category == 'Peskin問題解説' %}
+        <div class="problem-search" hidden>
+          {% if page.lang == 'en' %}
+          <label for="peskin-search">Chapter or problem number</label>
+          <input id="peskin-search" type="search" placeholder="e.g. 15 or 15.2">
+          {% else %}
+          <label for="peskin-search">章・問題番号で検索</label>
+          <input id="peskin-search" type="search" placeholder="例：15、15.2">
+          {% endif %}
+          <span role="status"></span>
+        </div>
+      {% endif %}
       {% if handout_category_key == '/' %}
         {% include pdf-list.html folder="handouts" entries=site.data.pdfs.notes match_folder=true direct_only=true %}
       {% else %}

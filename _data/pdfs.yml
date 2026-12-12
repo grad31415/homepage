@@ -148,33 +148,52 @@ notes:
 
   - file: handouts/Peskin問題解説/PeskinP3.5.pdf
     pages: 10
+    difficulty: 3
     video: https://youtu.be/CZB-ERJvgCI
     title: Problem 3.5：超対称性
     title_en: "Problem 3.5: supersymmetry"
 
   - file: handouts/Peskin問題解説/PeskinP7.2.pdf
     pages: 6
+    difficulty: 2
     video: https://youtu.be/rXkb-xyCU2A
     title: Problem 7.2：QED のほかの正則化法
     title_en: "Problem 7.2: alternative regulators in QED"
 
   - file: handouts/Peskin問題解説/PeskinP9.1.pdf
     pages: 13
+    difficulty: 3
     video: https://youtu.be/vUTG7x_sSUQ
     title: Problem 9.1：スカラー QED
     title_en: "Problem 9.1: scalar QED"
 
   - file: handouts/Peskin問題解説/PeskinP15.1.pdf
     pages: 3
+    difficulty: 1
     video: https://youtu.be/orrE6W6zOM8
     title: Problem 15.1：SU(3) の直接計算
     title_en: "Problem 15.1: brute-force computations in SU(3)"
 
   - file: handouts/Peskin問題解説/PeskinP15.2.pdf
     pages: 2
+    difficulty: 1
     video: https://youtu.be/XQHZ8-P42c8
     title: Problem 15.2：SU(2) の随伴表現
     title_en: "Problem 15.2: adjoint representation of SU(2)"
+
+  - file: handouts/Peskin問題解説/PeskinP15.3.pdf
+    pages: 6
+    difficulty: 3
+    video: https://youtu.be/S8JXDEsTWiI
+    title: Problem 15.3：Wilson ループから求めるクーロンポテンシャル
+    title_en: "Problem 15.3: Coulomb potential from a Wilson loop"
+
+  - file: handouts/Peskin問題解説/PeskinP20.1.pdf
+    pages: 3
+    difficulty: 2
+    video: https://youtu.be/q6cztfrarOM
+    title: Problem 20.1：SU(5) の自発的対称性の破れ
+    title_en: "Problem 20.1: spontaneous symmetry breaking of SU(5)"
 
   - file: handouts/Lie Algebra/Hump.pdf
     pages: 98

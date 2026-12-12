@@ -48,3 +48,37 @@ document.querySelectorAll('[data-handout-tabs]').forEach((root) => {
   root.insertBefore(tabs, categories[0]);
   root.classList.add('is-enhanced');
 });
+
+// Count distinct problems, even if several PDFs cover the same number.
+document.querySelectorAll('.problem-search').forEach((search) => {
+  const input = search.querySelector('input');
+  const status = search.querySelector('[role="status"]');
+  const panel = search.closest('.handout-panel');
+  const problems = Array.from(panel.querySelectorAll('.pdf-name'), (link) => {
+    const number = link.textContent.normalize('NFKC').match(/\d+\.\d+/)?.[0]
+      || link.pathname.match(/PeskinP(\d+\.\d+)/i)?.[1];
+    return { item: link.closest('li'), number };
+  });
+  const total = new Set(problems.map((p) => p.number).filter(Boolean)).size;
+
+  function update() {
+    const query = input.value.normalize('NFKC').trim()
+      .replace(/^(?:第|chapter|problem)\s*/i, '').replace(/\s*章$|\.$/, '');
+    const matches = new Set();
+    for (const { item, number } of problems) {
+      item.hidden = !!query && number !== query && !number?.startsWith(query + '.');
+      if (!item.hidden && number) matches.add(number);
+    }
+
+    if (document.documentElement.lang === 'en') {
+      const solved = `${total} problem${total === 1 ? '' : 's'} solved`;
+      status.textContent = query ? `${matches.size} shown (${solved})` : solved;
+    } else {
+      status.textContent = query ? `解説済み ${total} 問中 ${matches.size} 問を表示` : `解説済み ${total} 問`;
+    }
+  }
+
+  input.addEventListener('input', update);
+  update();
+  search.hidden = false;
+});

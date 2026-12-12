@@ -480,6 +480,37 @@ body:not(.home-page) main {
   display: none;
 }
 
+.problem-search:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.problem-search input {
+  flex: 1 1 10rem;
+  min-width: 0;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--muted);
+  border-radius: 3px;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.problem-search [role="status"] {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.problem-difficulty {
+  margin-left: 0.6rem;
+  color: #906007;
+  letter-spacing: 0.08em;
+}
+
 /* Footer */
 
 .site-footer {
