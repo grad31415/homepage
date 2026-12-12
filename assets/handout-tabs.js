@@ -52,8 +52,12 @@ document.querySelectorAll('[data-handout-tabs]').forEach((root) => {
 // Count distinct problems, even if several PDFs cover the same number.
 document.querySelectorAll('.problem-search').forEach((search) => {
   const input = search.querySelector('input');
+  const difficulty = search.querySelector('#peskin-difficulty');
+  const order = search.querySelector('#peskin-order');
   const status = search.querySelector('[role="status"]');
   const panel = search.closest('.handout-panel');
+  const list = panel.querySelector('.pdf-list');
+  if (!list) return;
   const problems = Array.from(panel.querySelectorAll('.pdf-name'), (link) => {
     const number = link.textContent.normalize('NFKC').match(/\d+\.\d+/)?.[0]
       || link.pathname.match(/PeskinP(\d+\.\d+)/i)?.[1];
@@ -61,24 +65,45 @@ document.querySelectorAll('.problem-search').forEach((search) => {
   });
   const total = new Set(problems.map((p) => p.number).filter(Boolean)).size;
 
+  // Compare chapter and exercise numerically, so 15.10 follows 15.9.
+  const numbers = new Intl.Collator('en', { numeric: true });
+
+  function sortProblems() {
+    problems.sort((a, b) => {
+      if (order.value === 'newest') {
+        const byDate = (b.item.dataset.added || '').localeCompare(a.item.dataset.added || '');
+        if (byDate) return byDate;
+      }
+      if (!a.number || !b.number) return Number(!!b.number) - Number(!!a.number);
+      return numbers.compare(a.number, b.number);
+    });
+    list.append(...problems.map((problem) => problem.item));
+  }
+
   function update() {
     const query = input.value.normalize('NFKC').trim()
       .replace(/^(?:第|chapter|problem)\s*/i, '').replace(/\s*章$|\.$/, '');
     const matches = new Set();
     for (const { item, number } of problems) {
-      item.hidden = !!query && number !== query && !number?.startsWith(query + '.');
+      const matchesNumber = !query || number === query || number?.startsWith(query + '.');
+      const matchesLevel = !difficulty.value || item.dataset.difficulty === difficulty.value;
+      item.hidden = !matchesNumber || !matchesLevel;
       if (!item.hidden && number) matches.add(number);
     }
 
+    const filtered = query || difficulty.value;
     if (document.documentElement.lang === 'en') {
       const solved = `${total} problem${total === 1 ? '' : 's'} solved`;
-      status.textContent = query ? `${matches.size} shown (${solved})` : solved;
+      status.textContent = filtered ? `${matches.size} shown (${solved})` : solved;
     } else {
-      status.textContent = query ? `解説済み ${total} 問中 ${matches.size} 問を表示` : `解説済み ${total} 問`;
+      status.textContent = filtered ? `解説済み ${total} 問中 ${matches.size} 問を表示` : `解説済み ${total} 問`;
     }
   }
 
   input.addEventListener('input', update);
+  difficulty.addEventListener('change', update);
+  order.addEventListener('change', sortProblems);
+  sortProblems();
   update();
   search.hidden = false;
 });

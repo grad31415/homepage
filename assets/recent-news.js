@@ -11,7 +11,13 @@ async function refreshRecentNews() {
     if (!response.ok) return;
     const archive = new DOMParser().parseFromString(await response.text(), 'text/html');
     const entries = archive.querySelector('.news-list');
-    if (entries) current.replaceChildren(...entries.children);
+    if (entries) {
+      const box = current.closest('.news-window');
+      const offset = box.scrollTop;
+      current.replaceChildren(...entries.children);
+      box.scrollTop = offset;
+      current.dispatchEvent(new Event('news-updated', { bubbles: true }));
+    }
   } catch {
     // 読み込めなかったときは HTML の内容のまま
   }

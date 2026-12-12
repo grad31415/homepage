@@ -36,13 +36,24 @@
     {%- endif -%}
     {%- assign pl_url = pl_path | url_encode | replace: '+', '%20' | replace: '%2F', '/' | relative_url -%}
     {%- include pdf-tex-url.html path=pl_path paths=pl_static_paths %}
-      <li>
+      <li{% if pl_entry.added %} data-added="{{ pl_entry.added | escape }}"{% endif %}{% if pl_entry.difficulty %} data-difficulty="{{ pl_entry.difficulty }}"{% endif %}>
         <a class="pdf-name" href="{{ pl_url | escape }}">{{ pl_title | escape }}</a>
-        {%- if pl_entry.pages %}
+        {%- if pl_entry.pages or pl_entry.difficulty or pl_entry.bytes %}
         <p class="pdf-pages">
+          {%- if pl_entry.pages %}
           {% if page.lang == 'en' %}{{ pl_entry.pages }} {% if pl_entry.pages == 1 %}page{% else %}pages{% endif %}{% else %}{{ pl_entry.pages }}ページ{% endif %}
+          {%- endif %}
           {%- if pl_entry.difficulty %}
           <span class="problem-difficulty" role="img" aria-label="{% if page.lang == 'en' %}Difficulty {{ pl_entry.difficulty }} out of 3{% else %}難易度 3段階中{{ pl_entry.difficulty }}{% endif %}">{{ '★★★' | slice: 0, pl_entry.difficulty }}</span>
+          {%- endif %}
+          {%- if pl_entry.bytes %}
+          <span class="pdf-size">
+            {%- if pl_entry.bytes >= 1000000 -%}
+              {{ pl_entry.bytes | divided_by: 1000000.0 | round: 2 }} MB
+            {%- else -%}
+              {{ pl_entry.bytes | divided_by: 1000.0 | ceil }} KB
+            {%- endif -%}
+          </span>
           {%- endif %}
         </p>
         {%- endif %}
