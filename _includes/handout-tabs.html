@@ -21,7 +21,8 @@
     {%- endif -%}
   {%- endfor -%}
 {%- endcapture -%}
-{%- assign handout_found_keys = handout_category_keys | split: '|' | uniq | sort -%}
+{%- assign handout_keys = handout_category_keys | split: '|' -%}
+{%- assign handout_found_keys = handout_keys | uniq | sort -%}
 {%- capture handout_ordered_keys -%}
   {%- for handout_known in site.data.pdfs.categories -%}
     {%- assign handout_known_key = handout_known.folder | url_encode -%}
@@ -55,8 +56,14 @@
         {%- endif -%}
       {%- endfor -%}
     {%- endif %}
+    {%- assign handout_count = 0 -%}
+    {%- for key in handout_keys -%}
+      {%- if key == handout_category_key -%}
+        {%- assign handout_count = handout_count | plus: 1 -%}
+      {%- endif -%}
+    {%- endfor %}
   <details class="handout-category" name="handout-category">
-    <summary id="handout-category-{{ forloop.index }}">{{ handout_category_title | escape }}</summary>
+    <summary id="handout-category-{{ forloop.index }}">{{ handout_category_title | escape }}{% if page.lang == 'en' %} ({{ handout_count }}){% else %}（{{ handout_count }}）{% endif %}</summary>
     <div class="handout-panel" id="handout-panel-{{ forloop.index }}" role="region" aria-labelledby="handout-category-{{ forloop.index }}">
       {% if handout_category == 'Peskin問題解説' %}
         <div class="problem-search" hidden>
@@ -67,6 +74,22 @@
           <label for="peskin-search">章・問題番号で検索</label>
           <input id="peskin-search" type="search" placeholder="例：15、15.2">
           {% endif %}
+          <label>
+            {% if page.lang == 'en' %}Difficulty{% else %}難易度{% endif %}
+            <select id="peskin-difficulty">
+              <option value="">{% if page.lang == 'en' %}All{% else %}すべて{% endif %}</option>
+              <option value="1">★</option>
+              <option value="2">★★</option>
+              <option value="3">★★★</option>
+            </select>
+          </label>
+          <label>
+            {% if page.lang == 'en' %}Sort by{% else %}並び順{% endif %}
+            <select id="peskin-order">
+              <option value="number">{% if page.lang == 'en' %}Problem number{% else %}問題番号順{% endif %}</option>
+              <option value="newest">{% if page.lang == 'en' %}Newest first{% else %}新着順{% endif %}</option>
+            </select>
+          </label>
           <span role="status"></span>
         </div>
       {% endif %}

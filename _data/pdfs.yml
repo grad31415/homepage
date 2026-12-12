@@ -6,6 +6,8 @@
 # - slides と notes は、それぞれ書いた順に並びます。
 #   slides には materials/ の外にある PDF も書けます。
 # - title_en / note_en を省くと、英語版にも日本語のタイトル・説明が出ます。
+# - bytes は PDF のファイルサイズ（バイト単位）。未指定なら表示時に取得します。
+# - Peskin の added は掲載日（例 "2026-12-12"）、difficulty は 1 ～ 3 です。
 # - pages はページ数です。説明の1行目に「12ページ」のように出ます（省くと出ません）。
 # - PDF と同じフォルダに同じ名前の .tex（例: foo.pdf と foo.tex）があると、
 #   説明の下に TeX ソースへのリンクが自動で付きます。
@@ -13,6 +15,7 @@
 
 slides:
   - file: materials/workshop/RN_onshell_amplitudes_JPS2026.pdf
+    bytes: 2218284
     pages: 21
     title: 日本物理学会 第81回年次大会（2026年9月）
     title_en: JPS 81st Annual Meeting (September 2026)
@@ -20,6 +23,7 @@ slides:
     note_en: Slides for my 15-minute contributed talk on graviton–photon mixing in charged black holes from on-shell scattering amplitudes. An 18-slide version of my PPP2026 talk in August, with the two slides I left out added at the end. In Japanese.
 
   - file: 数物セミナー特別講演.pdf
+    bytes: 4416515
     pages: 73
     title: 数物セミナー 特別講演「理論物理学と数学の交差点」（2026年9月）
     title_en: "Suubutsu Seminar special lecture: where theoretical physics meets mathematics (September 2026)"
@@ -27,6 +31,7 @@ slides:
     note_en: Four-dimensional Yang–Mills theory in the language of principal bundles, instanton moduli spaces, and topological invariants from Donaldson–Witten theory. Ends with an annotated reading list. In Japanese.
 
   - file: materials/workshop/RN_onshell_amplitudes_PPP.pdf
+    bytes: 2211993
     pages: 21
     title: 基研研究会「素粒子物理学の進展2026」（2026年8月）
     title_en: YITP workshop Progress in Particle Physics 2026 (August 2026)
@@ -34,6 +39,7 @@ slides:
     note_en: A 30-minute talk on the same topic as the JPS talk, with more background on classical gravity from amplitudes and on reproducing Hawking radiation from three-point amplitudes. In Japanese.
 
   - file: materials/workshop/RN_onshell_amplitudes_夏学スライド.pdf
+    bytes: 1741800
     pages: 17
     title: 第72回 原子核三者若手夏の学校（2026年8月）
     title_en: 72nd Summer School for Young Researchers in Nuclear and Particle Physics (August 2026)
@@ -58,6 +64,7 @@ categories:
 
 notes:
   - file: handouts/amplitude/CPPJornal_Amplituhedron.pdf
+    bytes: 1326569
     pages: 26
     title: Amplituhedron のノート（CPP Journal）
     title_en: Notes on the amplituhedron (CPP Journal)
@@ -65,6 +72,7 @@ notes:
     note_en: From spinor-helicity variables through momentum twistors and superamplitudes to the six-point NMHV amplitude as the canonical form of the amplituhedron. In Japanese.
 
   - file: handouts/場の量子論/Pesking-2memo.pdf
+    bytes: 210990
     pages: 13
     title: Peskin & Schroeder 6.3節 行間埋めノート：電子の頂点関数
     title_en: "Peskin & Schroeder §6.3: evaluating the electron vertex function"
@@ -72,6 +80,7 @@ notes:
     note_en: The one-loop vertex correction with Feynman parameters, the treatment of UV and IR divergences, and the anomalous magnetic moment α/2π, plus a short look at today's precision tests of QED. In Japanese.
 
   - file: handouts/場の量子論/peskin65memo.pdf
+    bytes: 249964
     pages: 2
     title: Peskin & Schroeder 6.5節：soft photon の恒等式を軌道・安定化群定理で示す（手書き）
     title_en: "Peskin & Schroeder §6.5: the soft-photon identity from the orbit–stabilizer theorem (handwritten)"
@@ -79,11 +88,13 @@ notes:
     note_en: When an electron emits n soft photons, the n! Feynman diagrams add up to a product of soft-photon factors. Peskin proves the identity behind this by induction; here I prove it (for a_i = i) by counting an unusual conjugacy class of a symmetric group with the orbit–stabilizer theorem. In Japanese.
 
   - file: handouts/場の量子論/Peskin7-4.pdf
+    bytes: 4249227
     pages: 17
     title: Peskin 7.4~7.5
     title_en: Peskin 7.4–7.5
 
   - file: handouts/場の量子論/Peskin12memo.pdf
+    bytes: 226893
     pages: 11
     title: Peskin & Schroeder 12章メモ：Wilson の繰り込み群
     title_en: "Peskin & Schroeder, Chapter 12: Wilson's approach to renormalization"
@@ -91,6 +102,7 @@ notes:
     note_en: Section 12.1 with my own comments along the way. Integrating out momentum shells in φ⁴ theory, and relevant, irrelevant and marginal operators. In Japanese.
 
   - file: handouts/場の量子論/peskin15memo.pdf
+    bytes: 728530
     pages: 5
     title: ホロノミー準同型と Wilson loop
     title_en: Holonomy and Wilson loops
@@ -98,6 +110,7 @@ notes:
     note_en: Peskin §15.3 revisited with connections on principal bundles and the holonomy homomorphism, including gravity as a gauge theory of the spin connection. In Japanese.
 
   - file: handouts/場の量子論/peskin165memo.pdf
+    bytes: 233628
     pages: 7
     title: Peskin & Schroeder 16.5節メモ：非可換ゲージ理論の1ループ発散
     title_en: "Peskin & Schroeder §16.5: one-loop divergences of non-abelian gauge theories"
@@ -105,6 +118,7 @@ notes:
     note_en: The gauge-boson self-energy from the fermion, gauge-boson, four-point and ghost loops, checking that the sum is transverse only once the ghost is included, and then the one-loop beta function from δ1, δ2 and δ3. In Japanese.
 
   - file: handouts/場の量子論/Peskin18memo.pdf
+    bytes: 137653
     pages: 5
     title: Peskin & Schroeder 18章メモ：演算子積と有効頂点
     title_en: "Peskin & Schroeder, Chapter 18: operator products and effective vertices"
@@ -112,6 +126,7 @@ notes:
     note_en: The running quark mass from the Callan–Symanzik equation with mass-operator insertions, and the renormalization group for operator coefficients and anomalous dimensions (§18.1). §18.2 goes as far as the effective Lagrangian for W exchange and the Cabibbo angle. In Japanese.
 
   - file: handouts/場の量子論/Peskin20memo.pdf
+    bytes: 233315
     pages: 16
     title: Peskin & Schroeder 20章メモ：ゲージ理論と自発的対称性の破れ
     title_en: "Peskin & Schroeder, Chapter 20: gauge theories with spontaneous symmetry breaking"
@@ -119,6 +134,7 @@ notes:
     note_en: The Higgs mechanism for abelian and non-abelian groups, a problem on breaking SU(5), and the formal description, then the Glashow–Weinberg–Salam theory with its gauge-boson masses, couplings to fermions, anomaly cancellation and experimental consequences. In Japanese.
 
   - file: handouts/場の量子論/fermionbosonmemo.pdf
+    bytes: 26738
     pages: 1
     title: フェルミオンの双線形量と因果律
     title_en: Fermion bilinears and causality
@@ -126,6 +142,7 @@ notes:
     note_en: A short check that commutators of fermion bilinears vanish at spacelike separation. In Japanese.
 
   - file: handouts/場の量子論/Witten_SUSY_Morse.pdf
+    bytes: 498540
     pages: 4
     title: Witten「Supersymmetry and Morse Theory」：超対称量子力学からモース不等式へ（手書き）
     title_en: "Witten, Supersymmetry and Morse Theory: the Morse inequalities from supersymmetric quantum mechanics (handwritten)"
@@ -133,6 +150,7 @@ notes:
     note_en: Following Section 2 of Witten's 1982 paper. Deforming the exterior derivative on a Riemannian manifold with a Morse function gives the weak Morse inequalities from harmonic oscillators at the critical points, and the strong ones from the complex of low-energy states. The way the de Rham complex comes out of the physics is beautiful. In Japanese.
 
   - file: handouts/場の量子論/Witten_twistor_string.pdf
+    bytes: 151729
     pages: 1
     title: Witten「Perturbative Gauge Theory As A String Theory In Twistor Space」を1ページで（手書き）
     title_en: "Witten's Perturbative Gauge Theory As A String Theory In Twistor Space on one page (handwritten)"
@@ -140,6 +158,7 @@ notes:
     note_en: Moving spinor-helicity amplitudes to twistor space, tree-level MHV amplitudes of N=4 super Yang–Mills lie on lines in CP³ and NᵏMHV amplitudes on rational curves of degree k+1. From there to the topological B-model picture, where amplitudes are integrals over moduli spaces of holomorphic maps, squeezed into one page. The original paper is arXiv:hep-th/0312171. In Japanese.
 
   - file: handouts/場の量子論/FetterWalecka_memo.pdf
+    bytes: 344278
     pages: 18
     title: Fetter & Walecka 10章メモ：正準変換で解く多体問題
     title_en: "Fetter & Walecka, Chapter 10: canonical transformations for many-body problems"
@@ -147,6 +166,8 @@ notes:
     note_en: Sections 35–37 of Quantum Theory of Many-Particle Systems. The weakly interacting Bose gas by a Bogoliubov transformation, Cooper pairs, and the canonical transformation for the interacting Fermi gas, up to the superconducting ground state, the gap and the condensation energy. In Japanese.
 
   - file: handouts/Peskin問題解説/PeskinP3.5.pdf
+    bytes: 2139987
+    added: "2026-12-06"
     pages: 10
     difficulty: 3
     video: https://youtu.be/CZB-ERJvgCI
@@ -154,6 +175,8 @@ notes:
     title_en: "Problem 3.5: supersymmetry"
 
   - file: handouts/Peskin問題解説/PeskinP7.2.pdf
+    bytes: 1450409
+    added: "2026-12-09"
     pages: 6
     difficulty: 2
     video: https://youtu.be/rXkb-xyCU2A
@@ -161,6 +184,8 @@ notes:
     title_en: "Problem 7.2: alternative regulators in QED"
 
   - file: handouts/Peskin問題解説/PeskinP9.1.pdf
+    bytes: 3069735
+    added: "2026-12-07"
     pages: 13
     difficulty: 3
     video: https://youtu.be/vUTG7x_sSUQ
@@ -168,6 +193,8 @@ notes:
     title_en: "Problem 9.1: scalar QED"
 
   - file: handouts/Peskin問題解説/PeskinP15.1.pdf
+    bytes: 716970
+    added: "2026-12-10"
     pages: 3
     difficulty: 1
     video: https://youtu.be/orrE6W6zOM8
@@ -175,6 +202,8 @@ notes:
     title_en: "Problem 15.1: brute-force computations in SU(3)"
 
   - file: handouts/Peskin問題解説/PeskinP15.2.pdf
+    bytes: 508103
+    added: "2026-12-10"
     pages: 2
     difficulty: 1
     video: https://youtu.be/XQHZ8-P42c8
@@ -182,6 +211,8 @@ notes:
     title_en: "Problem 15.2: adjoint representation of SU(2)"
 
   - file: handouts/Peskin問題解説/PeskinP15.3.pdf
+    bytes: 1314234
+    added: "2026-12-12"
     pages: 6
     difficulty: 3
     video: https://youtu.be/S8JXDEsTWiI
@@ -189,6 +220,8 @@ notes:
     title_en: "Problem 15.3: Coulomb potential from a Wilson loop"
 
   - file: handouts/Peskin問題解説/PeskinP20.1.pdf
+    bytes: 664634
+    added: "2026-12-12"
     pages: 3
     difficulty: 2
     video: https://youtu.be/q6cztfrarOM
@@ -196,6 +229,7 @@ notes:
     title_en: "Problem 20.1: spontaneous symmetry breaking of SU(5)"
 
   - file: handouts/Lie Algebra/Hump.pdf
+    bytes: 588790
     pages: 98
     title: Humphreys『Introduction to Lie Algebras and Representation Theory』行間埋めノート
     title_en: Reading notes on Humphreys, Introduction to Lie Algebras and Representation Theory
@@ -203,6 +237,7 @@ notes:
     note_en: "Chapters I–III: basic concepts, the root space decomposition of semisimple Lie algebras, and the classification and construction of root systems. In Japanese."
 
   - file: handouts/Lie Algebra/Humphreys9.pdf
+    bytes: 1528507
     pages: 4
     title: Humphreys §9 ルート系の公理（手書き）
     title_en: "Humphreys §9: axioms of root systems (handwritten)"
@@ -210,6 +245,7 @@ notes:
     note_en: The definition of a root system and its Weyl group, low-rank examples such as A₂, B₂ and G₂, angles between pairs of roots, and root strings. In Japanese.
 
   - file: handouts/Lie Algebra/Humphreys 14.pdf
+    bytes: 2037440
     pages: 11
     title: Humphreys §14 同型定理（手書き）
     title_en: "Humphreys §14: the isomorphism theorem (handwritten)"
@@ -217,6 +253,7 @@ notes:
     note_en: Reduction to the simple case (§14.1) and the set-up of the isomorphism theorem (§14.2), with sl(2) as an example. In Japanese.
 
   - file: handouts/Lie Algebra/Humphreys 14.2.pdf
+    bytes: 2235052
     pages: 11
     title: Humphreys §14 同型定理（書き込みあり）
     title_en: "Humphreys §14: the isomorphism theorem (annotated)"

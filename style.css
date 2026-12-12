@@ -16,6 +16,7 @@
 html {
   background: #ffffff;
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height, 6.5rem) + 0.6rem);
 }
 
 body {
@@ -37,7 +38,22 @@ a:hover {
   text-decoration-style: dashed;
 }
 
-a:focus-visible {
+/* Only off-site links use absolute HTTP(S) URLs on these pages. */
+a:is([href^="https://"], [href^="http://"]):not([href^="https://grad31415.github.io/"])::after {
+  content: "";
+  display: inline-block;
+  width: 0.78em;
+  height: 0.78em;
+  margin-left: 0.2em;
+  background: currentColor;
+  -webkit-mask: url("assets/external-link.svg") center / contain no-repeat;
+  mask: url("assets/external-link.svg") center / contain no-repeat;
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 4px;
 }
@@ -86,6 +102,9 @@ h3 {
 }
 
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
   border-bottom: 2px solid var(--rule);
   background: var(--paper);
 }
@@ -329,6 +348,41 @@ body:not(.home-page) main {
   vertical-align: -0.3em;
 }
 
+.copy-email,
+.back-top {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.copy-email {
+  margin-left: 0.55rem;
+  padding: 0.2rem 0.55rem;
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+.back-top:not([hidden]) {
+  position: fixed;
+  z-index: 3;
+  right: 0.8rem;
+  bottom: calc(0.8rem + env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  text-decoration: none;
+  font: 1.4rem/1 Arial, sans-serif;
+}
+
+.copy-email:hover,
+.back-top:hover {
+  border-color: var(--text);
+  background: var(--soft);
+}
+
 /* News */
 
 .news-heading {
@@ -415,6 +469,14 @@ body:not(.home-page) main {
   font-size: 0.82rem;
 }
 
+.pdf-size {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 400;
+  white-space: nowrap;
+  margin-left: 0.6em;
+}
+
 .pdf-note {
   max-width: 72ch;
   margin: 0.2rem 0 0;
@@ -489,8 +551,20 @@ body:not(.home-page) main {
   font-size: 0.9rem;
 }
 
+.problem-search label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
 .problem-search input {
   flex: 1 1 10rem;
+}
+
+.problem-search input,
+.problem-search select {
+  background: var(--paper);
+  max-width: 100%;
   min-width: 0;
   padding: 0.35rem 0.6rem;
   border: 1px solid var(--muted);
@@ -501,6 +575,7 @@ body:not(.home-page) main {
 }
 
 .problem-search [role="status"] {
+  flex-basis: 100%;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -547,6 +622,14 @@ body:not(.home-page) main {
 }
 
 @media (max-width: 540px) {
+  .header-inner {
+    padding: 0.65rem 0;
+  }
+
+  .problem-search input {
+    flex-basis: 100%;
+  }
+
   .news-list li,
   .career-page .history-list li {
     grid-template-columns: 1fr;
@@ -579,6 +662,17 @@ body:not(.home-page) main {
   .history-list li {
     grid-template-columns: 1fr;
     gap: 0.1rem;
+  }
+}
+
+@media print {
+  .site-header {
+    position: static;
+  }
+
+  .back-top:not([hidden]),
+  .copy-email {
+    display: none;
   }
 }
 
