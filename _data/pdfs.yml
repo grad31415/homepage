@@ -165,6 +165,15 @@ notes:
     note: 『Quantum Theory of Many-Particle Systems』の35〜37節です。弱く相互作用する Bose 気体を Bogoliubov 変換で対角化し、Cooper 対を経て、相互作用する Fermi 気体の正準変換から超伝導の基底状態、ギャップ、凝縮エネルギーまでを求めました。
     note_en: Sections 35–37 of Quantum Theory of Many-Particle Systems. The weakly interacting Bose gas by a Bogoliubov transformation, Cooper pairs, and the canonical transformation for the interacting Fermi gas, up to the superconducting ground state, the gap and the condensation energy. In Japanese.
 
+  - file: handouts/Peskin問題解説/PeskinP2.1.pdf
+    bytes: 778461
+    youtube_date: "2026-12-13"
+    pages: 4
+    difficulty: 1
+    video: https://youtu.be/wgFajazyNTc
+    title: Problem 2.1：古典的な U(1) ゲージ理論
+    title_en: "Problem 2.1: classical U(1) gauge theory"
+
   - file: handouts/Peskin問題解説/PeskinP3.5.pdf
     bytes: 2139987
     youtube_date: "2026-12-06"
