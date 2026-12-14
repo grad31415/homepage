@@ -56,7 +56,7 @@
           </span>
           {%- endif %}
           {%- if pl_entry.youtube_date %}
-          <time datetime="{{ pl_entry.youtube_date | escape }}">{% if page.lang == 'en' %}Created (YouTube) {% else %}作成日（YouTube）{% endif %}{{ pl_entry.youtube_date | replace: '-', '/' }}</time>
+          <time datetime="{{ pl_entry.youtube_date | escape }}">{% if page.lang == 'en' %}Created {% else %}作成日 {% endif %}{{ pl_entry.youtube_date | replace: '-', '/' }}</time>
           {%- endif %}
         </p>
         {%- endif %}
