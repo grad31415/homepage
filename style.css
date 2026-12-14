@@ -497,6 +497,26 @@ body:not(.home-page) main {
   font-size: 0.82rem;
 }
 
+.pdf-links,
+.pdf-versions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 1.2em;
+}
+
+.pdf-links a,
+.pdf-versions > span {
+  white-space: nowrap;
+}
+
+.pdf-versions .problem-difficulty {
+  margin-left: 0;
+}
+
+.pdf-version .pdf-size {
+  margin-left: 0.25em;
+}
+
 .handout-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -651,6 +671,15 @@ body:not(.home-page) main {
 }
 
 @media (max-width: 460px) {
+  .pdf-links .video-extra {
+    display: none;
+  }
+
+  .pdf-links,
+  .pdf-versions {
+    column-gap: 0.9em;
+  }
+
   .header-inner {
     gap: 0.5rem;
   }

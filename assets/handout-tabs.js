@@ -58,10 +58,11 @@ document.querySelectorAll('.problem-search').forEach((search) => {
   const panel = search.closest('.handout-panel');
   const list = panel.querySelector('.pdf-list');
   if (!list) return;
-  const problems = Array.from(panel.querySelectorAll('.pdf-name'), (link) => {
-    const number = link.textContent.normalize('NFKC').match(/\d+\.\d+/)?.[0]
-      || link.pathname.match(/PeskinP(\d+\.\d+)/i)?.[1];
-    return { item: link.closest('li'), number };
+  const problems = Array.from(panel.querySelectorAll('.pdf-name'), (title) => {
+    const item = title.closest('li');
+    const number = title.textContent.normalize('NFKC').match(/\d+\.\d+/)?.[0]
+      || item.querySelector('a[href$=".pdf" i]')?.pathname.match(/PeskinP(\d+\.\d+)/i)?.[1];
+    return { item, number };
   });
   const total = new Set(problems.map((p) => p.number).filter(Boolean)).size;
 

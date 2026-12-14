@@ -8,10 +8,22 @@
   entries の pages があれば説明の1行目にページ数を出し、
   PDF と同じ名前の .tex があれば説明の下に TeX ソースへのリンクを、
   entries の video があれば解説動画へのリンクを出します。
+  tex_note の PDF があればタイトルを通常の文字にして、両方のノートを動画の横に並べます。
 {%- endcomment -%}
 {%- assign pl_prefix = include.folder | append: '/' -%}
 {%- assign pl_prefix_length = pl_prefix | size -%}
 {%- assign pl_static_paths = site.static_files | map: 'path' | join: '|' | prepend: '|' | append: '|' -%}
+{%- if page.lang == 'en' -%}
+  {%- assign pl_video = 'Video' -%}
+  {%- assign pl_video_extra = ' explanation (YouTube)' -%}
+  {%- assign pl_hand_label = 'Handwritten notes' -%}
+  {%- assign pl_tex_label = 'TeX notes' -%}
+{%- else -%}
+  {%- assign pl_video = '解説動画' -%}
+  {%- assign pl_video_extra = '（YouTube）' -%}
+  {%- assign pl_hand_label = '手書きノート' -%}
+  {%- assign pl_tex_label = 'TeXノート' -%}
+{%- endif -%}
 {%- assign pl_listed = '|' -%}
 {%- assign pl_count = 0 -%}
 {%- capture pl_items -%}
@@ -35,28 +47,38 @@
       {%- assign pl_note = pl_entry.note -%}
     {%- endif -%}
     {%- assign pl_url = pl_path | url_encode | replace: '+', '%20' | replace: '%2F', '/' | relative_url -%}
+    {%- assign pl_tex_note_url = nil -%}
+    {%- if pl_entry.tex_note.file -%}
+      {%- assign pl_tex_path = pl_entry.tex_note.file | prepend: '/' -%}
+      {%- assign pl_tex_needle = pl_tex_path | prepend: '|' | append: '|' -%}
+      {%- if pl_static_paths contains pl_tex_needle -%}
+        {%- assign pl_tex_note_url = pl_tex_path | url_encode | replace: '+', '%20' | replace: '%2F', '/' | relative_url -%}
+      {%- endif -%}
+    {%- endif -%}
     {%- include pdf-tex-url.html path=pl_path paths=pl_static_paths %}
       <li{% if pl_entry.youtube_date %} data-youtube-date="{{ pl_entry.youtube_date | escape }}"{% endif %}{% if pl_entry.difficulty %} data-difficulty="{{ pl_entry.difficulty }}"{% endif %}>
+        {%- if pl_tex_note_url %}
+        <span class="pdf-name">{{ pl_title | escape }}</span>
+        {%- else %}
         <a class="pdf-name" href="{{ pl_url | escape }}">{{ pl_title | escape }}</a>
-        {%- if pl_entry.pages or pl_entry.difficulty or pl_entry.bytes or pl_entry.youtube_date %}
-        <p class="pdf-pages">
-          {%- if pl_entry.pages %}
-          {% if page.lang == 'en' %}{{ pl_entry.pages }} {% if pl_entry.pages == 1 %}page{% else %}pages{% endif %}{% else %}{{ pl_entry.pages }}ページ{% endif %}
+        {%- endif %}
+        {%- if pl_entry.pages or pl_entry.difficulty or pl_entry.bytes or pl_entry.youtube_date or pl_tex_note_url %}
+        <p class="pdf-pages{% if pl_tex_note_url %} pdf-versions{% endif %}">
+          {%- if pl_tex_note_url %}
+          <span class="pdf-version">{% if page.lang == 'en' %}Handwritten{% else %}手書き{% endif %} {% include pdf-stats.html pdf=pl_entry %}</span>
+          <span class="pdf-version">TeX {% include pdf-stats.html pdf=pl_entry.tex_note %}</span>
+          {%- else %}
+          {% include pdf-stats.html pdf=pl_entry %}
           {%- endif %}
-          {%- if pl_entry.difficulty %}
-          <span class="problem-difficulty" role="img" aria-label="{% if page.lang == 'en' %}Difficulty {{ pl_entry.difficulty }} out of 3{% else %}難易度 3段階中{{ pl_entry.difficulty }}{% endif %}">{{ '★★★' | slice: 0, pl_entry.difficulty }}</span>
-          {%- endif %}
-          {%- if pl_entry.bytes %}
-          <span class="pdf-size">
-            {%- if pl_entry.bytes >= 1000000 -%}
-              {{ pl_entry.bytes | divided_by: 1000000.0 | round: 2 }} MB
-            {%- else -%}
-              {{ pl_entry.bytes | divided_by: 1000.0 | ceil }} KB
-            {%- endif -%}
+          {%- if pl_entry.difficulty or pl_entry.youtube_date %}
+          <span>
+            {%- if pl_entry.difficulty %}
+            <span class="problem-difficulty" role="img" aria-label="{% if page.lang == 'en' %}Difficulty {{ pl_entry.difficulty }} out of 3{% else %}難易度 3段階中{{ pl_entry.difficulty }}{% endif %}">{{ '★★★' | slice: 0, pl_entry.difficulty }}</span>
+            {%- endif %}
+            {%- if pl_entry.youtube_date %}
+            <time datetime="{{ pl_entry.youtube_date | escape }}">{% if page.lang == 'en' %}Created {% else %}作成日 {% endif %}{{ pl_entry.youtube_date | replace: '-', '/' }}</time>
+            {%- endif %}
           </span>
-          {%- endif %}
-          {%- if pl_entry.youtube_date %}
-          <time datetime="{{ pl_entry.youtube_date | escape }}">{% if page.lang == 'en' %}Created {% else %}作成日 {% endif %}{{ pl_entry.youtube_date | replace: '-', '/' }}</time>
           {%- endif %}
         </p>
         {%- endif %}
@@ -66,8 +88,17 @@
         {%- if pdf_tex_url %}
         <p class="pdf-source"><a href="{{ pdf_tex_url | escape }}" download>{% if page.lang == 'en' %}TeX source{% else %}TeX ソース{% endif %}</a></p>
         {%- endif %}
-        {%- if pl_entry.video %}
-        <p class="pdf-source"><a href="{{ pl_entry.video | escape }}" target="_blank" rel="noreferrer">{% if page.lang == 'en' %}Video explanation (YouTube){% else %}解説動画（YouTube）{% endif %}</a></p>
+        {%- if pl_entry.video or pl_tex_note_url %}
+        <p class="pdf-source{% if pl_tex_note_url %} pdf-links{% endif %}">
+          {%- if pl_entry.video %}
+          <a href="{{ pl_entry.video | escape }}" target="_blank" rel="noreferrer"
+             aria-label="{{ pl_video }}{{ pl_video_extra }} ({{ pl_title | escape }})">{{ pl_video }}<span class="video-extra">{{ pl_video_extra }}</span></a>
+          {%- endif %}
+          {%- if pl_tex_note_url %}
+          <a href="{{ pl_url | escape }}" aria-label="{{ pl_hand_label }} ({{ pl_title | escape }})">{{ pl_hand_label }}</a>
+          <a href="{{ pl_tex_note_url | escape }}" aria-label="{{ pl_tex_label }} ({{ pl_title | escape }})">{{ pl_tex_label }}</a>
+          {%- endif %}
+        </p>
         {%- endif %}
       </li>
   {%- endfor -%}
