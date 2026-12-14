@@ -30,6 +30,11 @@
 
 ## Peskin Schroeder 問題解説
 
+手書きノートの PDF は `handouts/Peskin問題解説/` に置きます。
+TeX で組んだ PDF は `assets/peskin-tex/` に置き、`_data/pdfs.yml` の同じ問題の `tex_note` に
+`file`、`pages`、`bytes` を書きます。解説動画の横に「手書きノート」「TeXノート」のリンクが並び、
+タブの件数は1問につき1件のままです。TeX 版がない問題では、タイトルから手書きノートを開けます。
+
 「問題解説」タブでは、`15` で第15章、`15.2` でその問題だけを表示します。
 `handouts/Peskin問題解説/` にある PDF のタイトル（例：`Problem 15.2`）か
 ファイル名（例：`PeskinP15.2.pdf`）から問題番号を読み取り、同じ番号は1問として数えます。

@@ -1,0 +1,12 @@
+{%- if include.pdf.pages -%}
+  {% if page.lang == 'en' %}{{ include.pdf.pages }} {% if include.pdf.pages == 1 %}page{% else %}pages{% endif %}{% else %}{{ include.pdf.pages }}ページ{% endif %}
+{%- endif -%}
+{%- if include.pdf.bytes %}
+  <span class="pdf-size">
+    {%- if include.pdf.bytes >= 1000000 -%}
+      {{ include.pdf.bytes | divided_by: 1000000.0 | round: 2 }} MB
+    {%- else -%}
+      {{ include.pdf.bytes | divided_by: 1000.0 | ceil }} KB
+    {%- endif -%}
+  </span>
+{%- endif -%}

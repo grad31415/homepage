@@ -12,6 +12,7 @@
 # - PDF と同じフォルダに同じ名前の .tex（例: foo.pdf と foo.tex）があると、
 #   説明の下に TeX ソースへのリンクが自動で付きます。
 # - video に URL を書くと、説明の下に解説動画へのリンクが付きます。
+# - tex_note に組版済みの PDF の file、pages、bytes を指定すると、手書き版と同じ項目に並びます。
 
 slides:
   - file: materials/workshop/RN_onshell_amplitudes_JPS2026.pdf
@@ -166,6 +167,10 @@ notes:
     note_en: Sections 35–37 of Quantum Theory of Many-Particle Systems. The weakly interacting Bose gas by a Bogoliubov transformation, Cooper pairs, and the canonical transformation for the interacting Fermi gas, up to the superconducting ground state, the gap and the condensation energy. In Japanese.
 
   - file: handouts/Peskin問題解説/PeskinP2.1.pdf
+    tex_note:
+      file: assets/peskin-tex/PeskinP2.1.pdf
+      pages: 2
+      bytes: 57463
     bytes: 778461
     youtube_date: "2026-12-13"
     pages: 4
@@ -175,6 +180,10 @@ notes:
     title_en: "Problem 2.1: classical U(1) gauge theory"
 
   - file: handouts/Peskin問題解説/PeskinP3.2.pdf
+    tex_note:
+      file: assets/peskin-tex/PeskinP3.2.pdf
+      pages: 1
+      bytes: 30226
     bytes: 221157
     youtube_date: "2026-12-14"
     pages: 1
@@ -184,6 +193,10 @@ notes:
     title_en: "Problem 3.2: Gordon identity"
 
   - file: handouts/Peskin問題解説/PeskinP3.5.pdf
+    tex_note:
+      file: assets/peskin-tex/PeskinP3.5.pdf
+      pages: 6
+      bytes: 98294
     bytes: 2139987
     youtube_date: "2026-12-06"
     pages: 10
@@ -193,6 +206,10 @@ notes:
     title_en: "Problem 3.5: supersymmetry"
 
   - file: handouts/Peskin問題解説/PeskinP7.2.pdf
+    tex_note:
+      file: assets/peskin-tex/PeskinP7.2.pdf
+      pages: 4
+      bytes: 84664
     bytes: 1450409
     youtube_date: "2026-12-08"
     pages: 6
@@ -202,6 +219,10 @@ notes:
     title_en: "Problem 7.2: alternative regulators in QED"
 
   - file: handouts/Peskin問題解説/PeskinP9.1.pdf
+    tex_note:
+      file: assets/peskin-tex/PeskinP9.1.pdf
+      pages: 8
+      bytes: 143091
     bytes: 3069735
     youtube_date: "2026-12-07"
     pages: 13
@@ -211,6 +232,10 @@ notes:
     title_en: "Problem 9.1: scalar QED"
 
   - file: handouts/Peskin問題解説/PeskinP15.1.pdf
+    tex_note:
+      file: assets/peskin-tex/PeskinP15.1.pdf
+      pages: 3
+      bytes: 74743
     bytes: 716970
     youtube_date: "2026-12-09"
     pages: 3
@@ -220,6 +245,10 @@ notes:
     title_en: "Problem 15.1: brute-force computations in SU(3)"
 
   - file: handouts/Peskin問題解説/PeskinP15.2.pdf
+    tex_note:
+      file: assets/peskin-tex/PeskinP15.2.pdf
+      pages: 2
+      bytes: 64573
     bytes: 508103
     youtube_date: "2026-12-10"
     pages: 2
@@ -229,6 +258,10 @@ notes:
     title_en: "Problem 15.2: adjoint representation of SU(2)"
 
   - file: handouts/Peskin問題解説/PeskinP15.3.pdf
+    tex_note:
+      file: assets/peskin-tex/PeskinP15.3.pdf
+      pages: 4
+      bytes: 103015
     bytes: 1314234
     youtube_date: "2026-12-11"
     pages: 6
@@ -238,6 +271,10 @@ notes:
     title_en: "Problem 15.3: Coulomb potential from a Wilson loop"
 
   - file: handouts/Peskin問題解説/PeskinP20.1.pdf
+    tex_note:
+      file: assets/peskin-tex/PeskinP20.1.pdf
+      pages: 2
+      bytes: 69302
     bytes: 664634
     youtube_date: "2026-12-12"
     pages: 3
