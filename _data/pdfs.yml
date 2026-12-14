@@ -174,6 +174,15 @@ notes:
     title: Problem 2.1：古典的な U(1) ゲージ理論
     title_en: "Problem 2.1: classical U(1) gauge theory"
 
+  - file: handouts/Peskin問題解説/PeskinP3.2.pdf
+    bytes: 221157
+    youtube_date: "2026-12-14"
+    pages: 1
+    difficulty: 1
+    video: https://youtu.be/U8DFlhWUFcI
+    title: Problem 3.2：Gordonの恒等式
+    title_en: "Problem 3.2: Gordon identity"
+
   - file: handouts/Peskin問題解説/PeskinP3.5.pdf
     bytes: 2139987
     youtube_date: "2026-12-06"
