@@ -179,6 +179,19 @@ notes:
     title: Problem 2.1：古典的な U(1) ゲージ理論
     title_en: "Problem 2.1: classical U(1) gauge theory"
 
+  - file: handouts/Peskin問題解説/PeskinP2.3.pdf
+    tex_note:
+      file: assets/peskin-tex/PeskinP2.3.pdf
+      pages: 1
+      bytes: 54030
+    bytes: 319838
+    youtube_date: "2026-12-15"
+    pages: 2
+    difficulty: 1
+    video: https://youtu.be/D_o2qc8Q3Ns
+    title: Problem 2.3：2点関数とBessel関数
+    title_en: "Problem 2.3: 2-point function and Bessel function"
+
   - file: handouts/Peskin問題解説/PeskinP3.2.pdf
     tex_note:
       file: assets/peskin-tex/PeskinP3.2.pdf
