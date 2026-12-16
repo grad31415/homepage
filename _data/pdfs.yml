@@ -181,6 +181,19 @@ notes:
     title: Problem 2.1：Maxwell 方程式とエネルギー運動量テンソル
     title_en: "Problem 2.1: Maxwell’s equations and the electromagnetic stress–energy tensor"
 
+  - file: handouts/Peskin問題解説/PeskinP2.2.pdf
+    tex_note:
+      file: assets/peskin-tex/PeskinP2.2.pdf
+      pages: 7
+      bytes: 135258
+    bytes: 2934946
+    youtube_date: "2026-12-16"
+    pages: 13
+    difficulty: 1
+    video: https://www.youtube.com/watch?v=sfF-k3FXPwU
+    title: Problem 2.2：複素スカラー場
+    title_en: "Problem 2.2: The complex scalar field"
+
   - file: handouts/Peskin問題解説/PeskinP2.3.pdf
     tex_note:
       file: assets/peskin-tex/PeskinP2.3.pdf
@@ -219,6 +232,18 @@ notes:
     video: https://youtu.be/CZB-ERJvgCI
     title: Problem 3.5：超対称変換とスーパーポテンシャル
     title_en: "Problem 3.5: Supersymmetry transformations and the superpotential"
+
+  - file: handouts/Peskin問題解説/PeskinP4.4.pdf
+    tex_note:
+      file: assets/peskin-tex/PeskinP4.4.pdf
+      pages: 4
+      bytes: 122837
+    bytes: 1853762
+    youtube_date: "2026-12-16"
+    pages: 8
+    difficulty: 1
+    title: Problem 4.4：Rutherford 散乱
+    title_en: "Problem 4.4: Rutherford scattering"
 
   - file: handouts/Peskin問題解説/PeskinP7.2.pdf
     tex_note:
