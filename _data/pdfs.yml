@@ -17,7 +17,7 @@
 
 recommended:
   - file: recommended/theoretical-physics-and-geometry.pdf
-    bytes: 2481989
+    bytes: 2481472
     pages: 407
     title: Theoretical Physics and Geometry
     note: 小林昭七『接続の微分幾何とゲージ理論』の自主ゼミをきっかけに、接続と曲率、4次元多様体上のインスタントンなどについて勉強したことをまとめたノートです。
