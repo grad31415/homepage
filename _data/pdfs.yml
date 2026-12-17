@@ -256,6 +256,19 @@ notes:
     title: Problem 4.4：Rutherford 散乱
     title_en: "Problem 4.4: Rutherford scattering"
 
+  - file: handouts/Peskin問題解説/PeskinP5.1.pdf
+    tex_note:
+      file: assets/peskin-tex/PeskinP5.1.pdf
+      pages: 4
+      bytes: 111722
+    bytes: 1174024
+    youtube_date: "2026-12-18"
+    pages: 6
+    difficulty: 2
+    video: https://youtu.be/OAD725YK-iQ
+    title: Problem 5.1：Coulomb 散乱と Mott の公式
+    title_en: "Problem 5.1: Coulomb scattering and the Mott formula"
+
   - file: handouts/Peskin問題解説/PeskinP7.2.pdf
     tex_note:
       file: assets/peskin-tex/PeskinP7.2.pdf
