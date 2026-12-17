@@ -2,12 +2,12 @@
 
 ## PDF の追加方法
 
-- 発表スライドは `materials/` に、ノートや配布資料は `handouts/` に追加します。
+- 「おすすめ」は `recommended/` に、発表スライドは `materials/` に、ノートや配布資料は `handouts/` に追加します。
 - サブフォルダも対象です。例：`materials/workshop/example.pdf`。
 - PDF を置くだけで [資料ページ](https://grad31415.github.io/homepage/resources.html) に出ます（`.PDF` も対象）。
   日本語、空白、`#`、`&` を含むファイル名にも対応しています。
 - タイトルと一言説明は `_data/pdfs.yml` に書きます。
-  `slides` が「発表スライド」、`notes` が「ノート」で、書いた順に並びます。
+  `recommended` が「おすすめ」、`slides` が「発表スライド」、`notes` が「ノート」で、書いた順に並びます。
   ここに書いていない PDF は、ファイル名のまま一覧の最後に出ます。
   `title_en` と `note_en` を書くと[英語版](https://grad31415.github.io/homepage/resources-en.html)に使われます。
 - `pages` にページ数を書くと、説明の1行目に「12ページ」のように出ます。
@@ -17,6 +17,7 @@
   サイズが取得できない場合は表示を省きます。
 - PDF と同じフォルダに同じ名前の `.tex`（例：`foo.pdf` と `foo.tex`）を置くと、
   説明の下に TeX ソースのダウンロードリンクが自動で付きます。
+- 複数の TeX ファイルや画像をまとめて配布する場合は、ZIP を置き、`tex_zip` にリポジトリのトップからのパスを指定します。
 - `video` に動画の URL を書くと、説明の下に「解説動画（YouTube）」のリンクが付きます。
 - ノートは `handouts/` 直下のフォルダごとにタブになります。
   タブの名前と順番は `_data/pdfs.yml` の `categories` で決めます

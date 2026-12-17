@@ -61,11 +61,21 @@
           <h1 id="page-title">{{ page.title | escape }}</h1>
           {% if page.lang == 'en' %}
           <p class="lead">These are my slides, reading notes and worked solutions to textbook problems. Most are in Japanese.</p>
-          <p><a href="#materials">Slides</a> / <a href="#handouts">Notes</a></p>
+          <p><a href="#recommended">Recommended</a> / <a href="#materials">Slides</a> / <a href="#handouts">Notes</a></p>
           {% else %}
           <p class="lead">発表スライドと、教科書や論文を読んだときのノート、演習問題の解説を載せています。</p>
-          <p><a href="#materials">発表スライド</a> / <a href="#handouts">ノート</a></p>
+          <p><a href="#recommended">おすすめ</a> / <a href="#materials">発表スライド</a> / <a href="#handouts">ノート</a></p>
           {% endif %}
+        </div>
+      </section>
+      <section class="section" id="recommended" aria-labelledby="recommended-title">
+        <div class="container section-layout">
+          <div class="section-heading">
+            <h2 id="recommended-title">{% if page.lang == 'en' %}Recommended{% else %}おすすめ{% endif %}</h2>
+          </div>
+          <div class="section-body">
+            {% include pdf-list.html folder="recommended" entries=site.data.pdfs.recommended %}
+          </div>
         </div>
       </section>
       <section class="section" id="materials" aria-labelledby="materials-title">

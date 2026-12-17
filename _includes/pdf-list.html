@@ -1,12 +1,12 @@
 {%- comment -%}
   PDF の一覧を出します。
   folder:       この中の PDF を一覧にします（例: materials, handouts/Lie Algebra）
-  entries:      _data/pdfs.yml の slides または notes（タイトルと説明）
+  entries:      _data/pdfs.yml の recommended、slides または notes（タイトルと説明）
   match_folder: true なら entries のうち folder の中にあるものだけを使います
   direct_only:  true なら folder の直下にある PDF だけを使います
   entries に書いた PDF を書いた順に出し、書いていない PDF はファイル名で最後に出します。
   entries の pages があれば説明の1行目にページ数を出し、
-  PDF と同じ名前の .tex があれば説明の下に TeX ソースへのリンクを、
+  entries の tex_zip または PDF と同じ名前の .tex があれば説明の下に TeX ソースへのリンクを、
   entries の video があれば解説動画へのリンクを出します。
   tex_note の PDF があればタイトルを通常の文字にして、両方のノートを動画の横に並べます。
 {%- endcomment -%}
@@ -55,12 +55,12 @@
         {%- assign pl_tex_note_url = pl_tex_path | url_encode | replace: '+', '%20' | replace: '%2F', '/' | relative_url -%}
       {%- endif -%}
     {%- endif -%}
-    {%- include pdf-tex-url.html path=pl_path paths=pl_static_paths %}
+    {%- include pdf-tex-url.html path=pl_path paths=pl_static_paths zip=pl_entry.tex_zip %}
       <li{% if pl_entry.youtube_date %} data-youtube-date="{{ pl_entry.youtube_date | escape }}"{% endif %}{% if pl_entry.difficulty %} data-difficulty="{{ pl_entry.difficulty }}"{% endif %}>
         {%- if pl_tex_note_url %}
         <span class="pdf-name">{{ pl_title | escape }}</span>
         {%- else %}
-        <a class="pdf-name" href="{{ pl_url | escape }}">{{ pl_title | escape }}</a>
+        <a class="pdf-name" href="{{ pl_url | escape }}">{{ pl_title | escape }}{% if pl_entry.tex_zip %}&nbsp;<small>(PDF)</small>{% endif %}</a>
         {%- endif %}
         {%- if pl_entry.pages or pl_entry.difficulty or pl_entry.bytes or pl_entry.youtube_date or pl_tex_note_url %}
         <p class="pdf-pages{% if pl_tex_note_url %} pdf-versions{% endif %}">
@@ -86,7 +86,13 @@
         <p class="pdf-note">{{ pl_note | escape }}</p>
         {%- endif %}
         {%- if pdf_tex_url %}
-        <p class="pdf-source"><a href="{{ pdf_tex_url | escape }}" download>{% if page.lang == 'en' %}TeX source{% else %}TeX ソース{% endif %}</a></p>
+        <p class="pdf-source"><a href="{{ pdf_tex_url | escape }}" download>
+          {%- if pl_entry.tex_zip -%}
+            {% if page.lang == 'en' %}TeX source (ZIP){% else %}TeX ソース一式（ZIP）{% endif %}
+          {%- else -%}
+            {% if page.lang == 'en' %}TeX source{% else %}TeX ソース{% endif %}
+          {%- endif -%}
+        </a></p>
         {%- endif %}
         {%- if pl_entry.video or pl_tex_note_url %}
         <p class="pdf-source{% if pl_tex_note_url %} pdf-links{% endif %}">

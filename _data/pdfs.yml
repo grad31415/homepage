@@ -1,9 +1,9 @@
 # 資料ページ（resources.html / resources-en.html）に出すタイトルと説明です。
 #
-# - PDF は materials/ や handouts/ に置くだけで一覧に出ます。
+# - PDF は recommended/、materials/、handouts/ に置くだけで一覧に出ます。
 #   ここに書いていない PDF は、ファイル名のまま一覧の最後に並びます。
 # - file はリポジトリのトップからのパスです（先頭に / は付けません）。
-# - slides と notes は、それぞれ書いた順に並びます。
+# - recommended、slides、notes は、それぞれ書いた順に並びます。
 #   slides には materials/ の外にある PDF も書けます。
 # - title_en / note_en を省くと、英語版にも日本語のタイトル・説明が出ます。
 # - bytes は PDF のファイルサイズ（バイト単位）。未指定なら表示時に取得します。
@@ -11,8 +11,18 @@
 # - pages はページ数です。説明の1行目に「12ページ」のように出ます（省くと出ません）。
 # - PDF と同じフォルダに同じ名前の .tex（例: foo.pdf と foo.tex）があると、
 #   説明の下に TeX ソースへのリンクが自動で付きます。
+# - tex_zip には複数ファイルからなる TeX ソースの ZIP のパスを指定します。
 # - video に URL を書くと、説明の下に解説動画へのリンクが付きます。
 # - tex_note に組版済みの PDF の file、pages、bytes を指定すると、手書き版と同じ項目に並びます。
+
+recommended:
+  - file: recommended/theoretical-physics-and-geometry.pdf
+    bytes: 2474470
+    pages: 405
+    title: Theoretical Physics and Geometry
+    note: 小林昭七『接続の微分幾何とゲージ理論』の自主ゼミをきっかけに、接続と曲率、4次元多様体上のインスタントンなどについて勉強したことをまとめたノートです。
+    note_en: These notes in Japanese grew out of a reading seminar on Shoshichi Kobayashi’s book on differential geometry and gauge theory. They cover connections, curvature and instantons on four-manifolds.
+    tex_zip: recommended/theoretical-physics-and-geometry.zip
 
 slides:
   - file: materials/workshop/RN_onshell_amplitudes_JPS2026.pdf
