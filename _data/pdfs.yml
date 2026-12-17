@@ -189,7 +189,7 @@ notes:
     bytes: 2934946
     youtube_date: "2026-12-16"
     pages: 13
-    difficulty: 1
+    difficulty: 2
     video: https://www.youtube.com/watch?v=sfF-k3FXPwU
     title: Problem 2.2：複素スカラー場
     title_en: "Problem 2.2: The complex scalar field"
@@ -241,7 +241,8 @@ notes:
     bytes: 1853762
     youtube_date: "2026-12-16"
     pages: 8
-    difficulty: 1
+    difficulty: 2
+    video: https://youtu.be/PleALxREkD4
     title: Problem 4.4：Rutherford 散乱
     title_en: "Problem 4.4: Rutherford scattering"
 
