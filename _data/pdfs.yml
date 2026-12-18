@@ -17,9 +17,9 @@
 
 recommended:
   - file: recommended/theoretical-physics-and-geometry.pdf
-    bytes: 2481472
+    bytes: 2482148
     pages: 407
-    title: Theoretical Physics and Geometry
+    title: 理論物理学と幾何学の交差点
     note: 小林昭七『接続の微分幾何とゲージ理論』の自主ゼミをきっかけに、接続と曲率、4次元多様体上のインスタントンなどについて勉強したことをまとめたノートです。
     note_en: These notes in Japanese grew out of a reading seminar on Shoshichi Kobayashi’s book on differential geometry and gauge theory. They cover connections, curvature and instantons on four-manifolds.
     tex_zip: recommended/theoretical-physics-and-geometry.zip
