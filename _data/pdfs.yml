@@ -17,7 +17,7 @@
 
 recommended:
   - file: recommended/theoretical-physics-and-geometry.pdf
-    bytes: 2482148
+    bytes: 2515895
     pages: 407
     title: 理論物理学と幾何学の交差点
     note: 小林昭七『接続の微分幾何とゲージ理論』の自主ゼミをきっかけに、接続と曲率、4次元多様体上のインスタントンなどについて勉強したことをまとめたノートです。
@@ -25,7 +25,7 @@ recommended:
     tex_zip: recommended/theoretical-physics-and-geometry.zip
 
   - file: recommended/theoretical-physics-and-geometry-en.pdf
-    bytes: 2037056
+    bytes: 2058130
     pages: 426
     title: At the Intersection of Theoretical Physics and Geometry
     note: 『理論物理学と幾何学の交差点』の英語版です。途中計算や図も含め、序章から補編まで全編を英訳しました。
