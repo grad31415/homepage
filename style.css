@@ -8,6 +8,13 @@
 
 @font-face {
   font-family: "IBM Plex Sans";
+  src: url("assets/fonts/IBMPlexSans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
   src: url("assets/fonts/IBMPlexSans-SemiBold.woff2") format("woff2");
   font-weight: 600;
   font-display: swap;
@@ -132,7 +139,7 @@ h3 {
   align-items: flex-end;
   align-items: last baseline;
   gap: 0.75rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.96;
   padding-block: 0.16rem;
 }
@@ -163,7 +170,7 @@ nav a[aria-current="page"] {
 }
 
 .language-switch [aria-current="true"] {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* Page intro and profile */
