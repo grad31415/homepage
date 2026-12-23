@@ -8,6 +8,7 @@
 
 :root {
   --text: #44494d;
+  --strong: #111111;
   --muted: #62676a;
   --line: #d8d9d9;
   --paper: #ffffff;
@@ -37,7 +38,7 @@ body {
 }
 
 a {
-  color: var(--text);
+  color: var(--strong);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
 }
@@ -77,7 +78,7 @@ p {
 h1,
 h2,
 h3 {
-  color: var(--text);
+  color: var(--strong);
   font-weight: 600;
 }
 
@@ -120,10 +121,10 @@ h3 {
 
 .header-inner {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 1rem;
-  padding: 0.85rem 0;
+  align-items: flex-end;
+  align-items: last baseline;
+  gap: 0.75rem;
+  padding-bottom: 0.25rem;
 }
 
 nav {
@@ -146,6 +147,7 @@ nav a[aria-current="page"] {
 
 .language-switch {
   margin-inline-start: auto;
+  color: var(--strong);
   font-size: 0.82rem;
   white-space: nowrap;
 }
@@ -485,6 +487,7 @@ body:not(.home-page) main {
 }
 
 .pdf-name {
+  color: var(--strong);
   font-weight: 600;
   overflow-wrap: anywhere;
 }
@@ -673,10 +676,6 @@ body:not(.home-page) main {
 }
 
 @media (max-width: 540px) {
-  .header-inner {
-    padding: 0.65rem 0;
-  }
-
   .problem-search input {
     flex-basis: 100%;
   }
