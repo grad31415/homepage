@@ -91,6 +91,7 @@
   const language = document.querySelector('.language-switch a');
   const news = document.querySelector('.news-window');
   const controls = document.querySelectorAll('.problem-search input, .problem-search select');
+  const descriptions = document.querySelectorAll('details[data-description]');
   const key = 'homepage:language-switch';
   function markers() {
     const all = document.querySelectorAll('main > section, .activity-group, .handout-tabs, .problem-search, main li');
@@ -104,6 +105,7 @@
     const state = {
       path: language.pathname,
       tab: document.querySelector('.handout-tab[aria-expanded="true"]')?.id,
+      expanded: [...descriptions].filter((el) => el.open).map((el) => el.dataset.description),
       filters: Array.from(controls, (control) => control.value),
       news: news ? news.scrollTop / Math.max(1, news.scrollHeight - news.clientHeight) : 0,
       index: nearest,
@@ -134,6 +136,9 @@
     controls.forEach((control, i) => {
       control.value = state.filters[i];
       control.dispatchEvent(new Event(control.matches('input') ? 'input' : 'change'));
+    });
+    descriptions.forEach((el) => {
+      el.open = state.expanded?.includes(el.dataset.description) ?? false;
     });
     if (news) news.scrollTop = state.news * (news.scrollHeight - news.clientHeight);
     if (!state.y) return;

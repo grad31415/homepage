@@ -1,3 +1,11 @@
+/* arXiv abstract pages use a system font stack for the main text. */
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("assets/fonts/IBMPlexSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   --text: #44494d;
   --muted: #62676a;
@@ -16,14 +24,14 @@
 html {
   background: #ffffff;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-height, 6.5rem) + 0.6rem);
+  scroll-padding-top: calc(var(--header-height, 4rem) + 0.6rem);
 }
 
 body {
   margin: 0;
   background: var(--paper);
   color: var(--text);
-  font-family: Meiryo, Arial, sans-serif;
+  font-family: "Lucida Grande", Helvetica, Arial, Verdana, sans-serif;
   font-size: 16px;
   line-height: 1.75;
 }
@@ -52,6 +60,7 @@ a:is([href^="https://"], [href^="http://"]):not([href^="https://grad31415.github
 
 a:focus-visible,
 button:focus-visible,
+summary:focus-visible,
 select:focus-visible,
 input:focus-visible {
   outline: 2px solid var(--text);
@@ -79,9 +88,9 @@ h3 {
   margin-left: auto;
 }
 
-.name-ja {
-  font-family: "BIZ UDPMincho Medium", "Yu Mincho", YuMincho, "Hiragino Mincho ProN", "MS PMincho", serif;
-  font-weight: 400;
+.site-header,
+.site-footer {
+  font-family: "IBM Plex Sans", "Lucida Grande", Helvetica, Arial, Verdana, sans-serif;
 }
 
 /* Header */
@@ -110,31 +119,16 @@ h3 {
 }
 
 .header-inner {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: baseline;
-  gap: 0.65rem 1rem;
-  padding: 1.1rem 0 0.85rem;
-}
-
-.site-name {
   display: flex;
-  flex-direction: column;
-  color: var(--text);
-  line-height: 1.25;
-  text-decoration: none;
-}
-
-.site-name strong {
-  font-size: 0.96rem;
-  font-weight: 400;
-  white-space: nowrap;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  padding: 0.85rem 0;
 }
 
 nav {
   display: flex;
   flex-wrap: wrap;
-  grid-column: 1 / -1;
   gap: 0.25rem 1.4rem;
 }
 
@@ -151,7 +145,7 @@ nav a[aria-current="page"] {
 }
 
 .language-switch {
-  grid-area: 1 / 2;
+  margin-inline-start: auto;
   font-size: 0.82rem;
   white-space: nowrap;
 }
@@ -173,10 +167,9 @@ nav a[aria-current="page"] {
   line-height: 1.25;
 }
 
+.intro h1 .name-ja,
 .intro h1 .name-en {
   display: inline-block;
-  font-size: 0.76em;
-  font-weight: 400;
 }
 
 .lead {
@@ -201,6 +194,7 @@ nav a[aria-current="page"] {
 }
 
 .home-page .intro h1 {
+  font-size: clamp(1.18rem, 2.28vw, 1.52rem);
   font-weight: 400;
 }
 
@@ -270,6 +264,33 @@ body:not(.home-page) main {
   margin-bottom: 0;
   color: var(--muted);
   font-size: 0.9rem;
+}
+
+.description {
+  margin-top: 0.25rem;
+}
+
+.description > summary {
+  width: fit-content;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.8;
+  cursor: pointer;
+}
+
+.description > summary::marker {
+  font-size: 0.8em;
+}
+
+.description > summary:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.description[open] .when-closed,
+.description:not([open]) .when-open {
+  display: none;
 }
 
 .history-list .summary {
@@ -378,7 +399,8 @@ body:not(.home-page) main {
   width: 2.65rem;
   height: 2.65rem;
   text-decoration: none;
-  font: 1.4rem/1 Arial, sans-serif;
+  font-size: 1.4rem;
+  line-height: 1;
 }
 
 .copy-email:hover,
@@ -680,17 +702,8 @@ body:not(.home-page) main {
     column-gap: 0.9em;
   }
 
-  .header-inner {
-    gap: 0.5rem;
-  }
-
-  .site-name strong {
-    font-size: 0.84rem;
-    white-space: normal;
-  }
-
   nav {
-    gap: 0.25rem 1rem;
+    gap: 0.25rem 0.65rem;
   }
 
   .intro {
