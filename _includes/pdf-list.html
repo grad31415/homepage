@@ -9,6 +9,8 @@
   entries の tex_zip または PDF と同じ名前の .tex があれば説明の下に TeX ソースへのリンクを、
   entries の video があれば解説動画へのリンクを出します。
   tex_note の PDF があればタイトルを通常の文字にして、両方のノートを動画の横に並べます。
+  translation があれば日英の PDF をまとめ、ページと同じ言語の版を先に出します。
+  url を指定した項目は Web アプリとしてリンクします。
 {%- endcomment -%}
 {%- assign pl_prefix = include.folder | append: '/' -%}
 {%- assign pl_prefix_length = pl_prefix | size -%}
@@ -28,6 +30,23 @@
 {%- assign pl_count = 0 -%}
 {%- capture pl_items -%}
   {%- for pl_entry in include.entries -%}
+    {%- if page.lang == 'en' -%}
+      {%- assign pl_title = pl_entry.title_en | default: pl_entry.title -%}
+      {%- assign pl_note = pl_entry.note_en | default: pl_entry.note -%}
+      {%- assign pl_app = pl_entry.url_en | default: pl_entry.url -%}
+    {%- else -%}
+      {%- assign pl_title = pl_entry.title -%}
+      {%- assign pl_note = pl_entry.note -%}
+      {%- assign pl_app = pl_entry.url -%}
+    {%- endif -%}
+    {%- if pl_app -%}
+      {%- assign pl_count = pl_count | plus: 1 -%}
+      <li>
+        <a class="pdf-name" href="{{ pl_app | escape }}" target="_blank" rel="noreferrer">{{ pl_title | escape }}</a>
+        {% if pl_note %}<p class="pdf-note">{{ pl_note | escape }}</p>{% endif %}
+      </li>
+      {%- continue -%}
+    {%- endif -%}
     {%- assign pl_path = pl_entry.file | prepend: '/' -%}
     {%- assign pl_needle = pl_path | prepend: '|' | append: '|' -%}
     {%- unless pl_static_paths contains pl_needle -%}{%- continue -%}{%- endunless -%}
@@ -39,12 +58,22 @@
     {%- endif -%}
     {%- assign pl_listed = pl_listed | append: pl_path | append: '|' -%}
     {%- assign pl_count = pl_count | plus: 1 -%}
-    {%- if page.lang == 'en' -%}
-      {%- assign pl_title = pl_entry.title_en | default: pl_entry.title -%}
-      {%- assign pl_note = pl_entry.note_en | default: pl_entry.note -%}
-    {%- else -%}
-      {%- assign pl_title = pl_entry.title -%}
-      {%- assign pl_note = pl_entry.note -%}
+    {%- assign pl_primary = pl_entry -%}
+    {%- assign pl_other = nil -%}
+    {%- if pl_entry.translation.file -%}
+      {%- assign pl_translation_path = pl_entry.translation.file | prepend: '/' -%}
+      {%- assign pl_translation_key = pl_translation_path | prepend: '|' | append: '|' -%}
+      {%- if pl_static_paths contains pl_translation_key -%}
+        {%- comment -%}英訳がフォルダの自動一覧にもう一度出ないようにする。{%- endcomment -%}
+        {%- assign pl_listed = pl_listed | append: pl_translation_path | append: '|' -%}
+        {%- if page.lang == 'en' -%}
+          {%- assign pl_primary = pl_entry.translation -%}
+          {%- assign pl_other = pl_entry -%}
+          {%- assign pl_path = pl_translation_path -%}
+        {%- else -%}
+          {%- assign pl_other = pl_entry.translation -%}
+        {%- endif -%}
+      {%- endif -%}
     {%- endif -%}
     {%- assign pl_url = pl_path | url_encode | replace: '+', '%20' | replace: '%2F', '/' | relative_url -%}
     {%- assign pl_tex_note_url = nil -%}
@@ -55,14 +84,41 @@
         {%- assign pl_tex_note_url = pl_tex_path | url_encode | replace: '+', '%20' | replace: '%2F', '/' | relative_url -%}
       {%- endif -%}
     {%- endif -%}
-    {%- include pdf-tex-url.html path=pl_path paths=pl_static_paths zip=pl_entry.tex_zip %}
+    {%- include pdf-tex-url.html path=pl_path paths=pl_static_paths zip=pl_primary.tex_zip %}
       <li{% if pl_entry.youtube_date %} data-youtube-date="{{ pl_entry.youtube_date | escape }}"{% endif %}{% if pl_entry.difficulty %} data-difficulty="{{ pl_entry.difficulty }}"{% endif %}>
         {%- if pl_tex_note_url %}
         <span class="pdf-name">{{ pl_title | escape }}</span>
         {%- else %}
-        <a class="pdf-name" href="{{ pl_url | escape }}">{{ pl_title | escape }}{% if pl_entry.tex_zip %}&nbsp;<small>(PDF)</small>{% endif %}</a>
+        <a class="pdf-name" href="{{ pl_url | escape }}">{{ pl_title | escape }}{% if pl_primary.tex_zip %}&nbsp;<small>(PDF)</small>{% endif %}</a>
         {%- endif %}
-        {%- if pl_entry.pages or pl_entry.difficulty or pl_entry.bytes or pl_entry.youtube_date or pl_tex_note_url %}
+        {%- if pl_other %}
+        <p class="pdf-pages pdf-links">
+          <span>{% include pdf-stats.html pdf=pl_primary %}</span>
+          {% if pdf_tex_url %}
+          <a href="{{ pdf_tex_url | escape }}" download>
+            {%- if page.lang == 'en' %}TeX source{% if pl_primary.tex_zip %} (ZIP){% endif %}
+            {%- else %}TeX ソース{% if pl_primary.tex_zip %}一式（ZIP）{% endif %}{% endif -%}
+          </a>
+          {% endif %}
+        </p>
+        {%- assign pl_other_path = pl_other.file | prepend: '/' -%}
+        {%- assign pl_other_url = pl_other_path | url_encode | replace: '+', '%20' | replace: '%2F', '/' | relative_url -%}
+        {%- include pdf-tex-url.html path=pl_other_path paths=pl_static_paths zip=pl_other.tex_zip %}
+        <p class="pdf-pages pdf-links">
+          {% if page.lang == 'en' %}
+          <a href="{{ pl_other_url | escape }}" hreflang="ja">Japanese original (PDF)</a>
+          {% else %}
+          <a href="{{ pl_other_url | escape }}" hreflang="en">英訳（PDF）</a>
+          {% endif %}
+          <span>{% include pdf-stats.html pdf=pl_other %}</span>
+          {% if pdf_tex_url %}
+          <a href="{{ pdf_tex_url | escape }}" download>
+            {%- if page.lang == 'en' %}Japanese TeX source{% if pl_other.tex_zip %} (ZIP){% endif %}
+            {%- else %}英訳の TeX ソース{% if pl_other.tex_zip %}（ZIP）{% endif %}{% endif -%}
+          </a>
+          {% endif %}
+        </p>
+        {%- elsif pl_entry.pages or pl_entry.difficulty or pl_entry.bytes or pl_entry.youtube_date or pl_tex_note_url %}
         <p class="pdf-pages{% if pl_tex_note_url %} pdf-versions{% endif %}">
           {%- if pl_tex_note_url %}
           <span class="pdf-version">{% if page.lang == 'en' %}Handwritten{% else %}手書き{% endif %} {% include pdf-stats.html pdf=pl_entry %}</span>
@@ -91,7 +147,7 @@
           <p class="pdf-note">{{ pl_note | escape }}</p>
         </details>
         {%- endif %}
-        {%- if pdf_tex_url %}
+        {%- if pdf_tex_url and pl_other == nil %}
         <p class="pdf-source"><a href="{{ pdf_tex_url | escape }}" download>
           {%- if pl_entry.tex_zip -%}
             {% if page.lang == 'en' %}TeX source (ZIP){% else %}TeX ソース一式（ZIP）{% endif %}

@@ -21,16 +21,20 @@ recommended:
     pages: 407
     title: 理論物理学と幾何学の交差点
     note: 小林昭七『接続の微分幾何とゲージ理論』の自主ゼミをきっかけに、接続と曲率、4次元多様体上のインスタントンなどについて勉強したことをまとめたノートです。
-    note_en: These notes in Japanese grew out of a reading seminar on Shoshichi Kobayashi’s book on differential geometry and gauge theory. They cover connections, curvature and instantons on four-manifolds.
+    title_en: At the Intersection of Theoretical Physics and Geometry
+    note_en: These notes grew out of a reading seminar on Shoshichi Kobayashi’s book on differential geometry and gauge theory. They cover connections, curvature and instantons on four-manifolds. The English translation includes all three appendices.
     tex_zip: recommended/theoretical-physics-and-geometry.zip
+    translation:
+      file: recommended/theoretical-physics-and-geometry-en.pdf
+      bytes: 2058130
+      pages: 426
+      tex_zip: recommended/theoretical-physics-and-geometry-en.zip
 
-  - file: recommended/theoretical-physics-and-geometry-en.pdf
-    bytes: 2058130
-    pages: 426
-    title: At the Intersection of Theoretical Physics and Geometry
-    note: 『理論物理学と幾何学の交差点』の英語版です。途中計算や図も含め、序章から補編まで全編を英訳しました。
-    note_en: This is the English translation of my notes on theoretical physics and geometry. I have kept the intermediate steps in the calculations and included all three appendices.
-    tex_zip: recommended/theoretical-physics-and-geometry-en.zip
+  - title: Feynman Studio
+    url: https://grad31415.github.io/feynman-studio/?lang=ja
+    url_en: https://grad31415.github.io/feynman-studio/?lang=en
+    note: ブラウザ上でファインマン図を描き、各線や頂点が散乱振幅のどの因子に対応するかを確認できます。
+    note_en: Draw Feynman diagrams in your browser and see which factor in the scattering amplitude corresponds to each line and vertex.
 
 slides:
   - file: materials/workshop/RN_onshell_amplitudes_JPS2026.pdf

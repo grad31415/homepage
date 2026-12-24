@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     {% if page.lang == 'en' %}
-    <meta name="description" content="Slides and study notes (PDF) by Kento Takahara.">
+    <meta name="description" content="Projects, slides and study notes by Kento Takahara.">
     <title>{{ page.title | escape }} | Kento Takahara</title>
     {% else %}
-    <meta name="description" content="高原 賢都の発表スライドと勉強ノート（PDF）です。">
+    <meta name="description" content="高原 賢都の制作物、発表スライド、勉強ノートです。">
     <title>{{ page.title | escape }} | 高原 賢都 / Kento Takahara</title>
     {% endif %}
     <link rel="alternate" hreflang="ja" href="resources.html">
@@ -58,18 +58,18 @@
         <div class="container">
           <h1 id="page-title">{{ page.title | escape }}</h1>
           {% if page.lang == 'en' %}
-          <p class="lead">These are my slides, reading notes and worked solutions to textbook problems. Most are in Japanese.</p>
-          <p><a href="#recommended">Recommended</a> / <a href="#materials">Slides</a> / <a href="#handouts">Notes</a></p>
+          <p class="lead">Here you’ll find my projects, slides, reading notes and worked solutions to textbook problems. Most of the notes are in Japanese.</p>
+          <p><a href="#recommended">Projects</a> / <a href="#materials">Slides</a> / <a href="#handouts">Notes</a></p>
           {% else %}
-          <p class="lead">発表スライドと、教科書や論文を読んだときのノート、演習問題の解説を載せています。</p>
-          <p><a href="#recommended">おすすめ</a> / <a href="#materials">発表スライド</a> / <a href="#handouts">ノート</a></p>
+          <p class="lead">自作のアプリやテキストのほか、発表スライド、教科書や論文を読んだときのノート、演習問題の解説を載せています。</p>
+          <p><a href="#recommended">制作物</a> / <a href="#materials">発表スライド</a> / <a href="#handouts">ノート</a></p>
           {% endif %}
         </div>
       </section>
       <section class="section" id="recommended" aria-labelledby="recommended-title">
         <div class="container section-layout">
           <div class="section-heading">
-            <h2 id="recommended-title">{% if page.lang == 'en' %}Recommended{% else %}おすすめ{% endif %}</h2>
+            <h2 id="recommended-title">{% if page.lang == 'en' %}Projects{% else %}制作物{% endif %}</h2>
           </div>
           <div class="section-body">
             {% include pdf-list.html folder="recommended" entries=site.data.pdfs.recommended %}

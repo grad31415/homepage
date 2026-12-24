@@ -2,14 +2,16 @@
 
 ## PDF の追加方法
 
-- 「おすすめ」は `recommended/` に、発表スライドは `materials/` に、ノートや配布資料は `handouts/` に追加します。
+- 「制作物」は `recommended/` に、発表スライドは `materials/` に、ノートや配布資料は `handouts/` に追加します。
 - サブフォルダも対象です。例：`materials/workshop/example.pdf`。
 - PDF を置くだけで [資料ページ](https://grad31415.github.io/homepage/resources.html) に出ます（`.PDF` も対象）。
   日本語、空白、`#`、`&` を含むファイル名にも対応しています。
 - タイトルと一言説明は `_data/pdfs.yml` に書きます。
-  `recommended` が「おすすめ」、`slides` が「発表スライド」、`notes` が「ノート」で、書いた順に並びます。
+  `recommended` が「制作物」、`slides` が「発表スライド」、`notes` が「ノート」で、書いた順に並びます。
   ここに書いていない PDF は、ファイル名のまま一覧の最後に出ます。
   `title_en` と `note_en` を書くと[英語版](https://grad31415.github.io/homepage/resources-en.html)に使われます。
+- 日英の PDF を一つにまとめるときは、日本語版の項目に `translation` を追加し、その下に英訳の `file`、`pages`、`bytes`、`tex_zip` を書きます。ページの表示言語に合わせてメインの PDF が切り替わります。
+- 「制作物」に Web アプリを載せるときは、`file` の代わりに `url` を書きます。英語版のリンクは `url_en` で指定できます。
 - `pages` にページ数を書くと、説明の1行目に「12ページ」のように出ます。
 - `bytes` に PDF のバイト数を書くと、資料一覧に KB または MB で表示します。
   PDF を差し替える際は `bytes` を更新するか、行を削除してください。
