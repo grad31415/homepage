@@ -22,13 +22,15 @@
 
 :root {
   --text: #000000;
-  --control: #44494d;
+  --control: #272328;
   --muted: #505558;
-  --input-border: #62676a;
-  --line: #d8d9d9;
-  --paper: #ffffff;
-  --soft: #f6f8fa;
-  --rule: #222222;
+  --paper: #f5f6f6;
+  --soft: #dee7ec;
+  --header: #c6d3db;
+  --line: #c8d3d2;
+  --rule: #b7c1c9;
+  --accent: #777966;
+  --accent-ink: #686a58;
   color-scheme: light;
   --column: min(clamp(40rem, 60vw, 62rem), calc(100% - 2.5rem));
 }
@@ -38,7 +40,7 @@
 }
 
 html {
-  background: #ffffff;
+  background: var(--paper);
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height, 4rem) + 0.6rem);
 }
@@ -54,12 +56,19 @@ body {
 
 a {
   color: var(--text);
+  text-decoration-color: var(--accent);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
 }
 
 a:hover {
-  text-decoration-style: dashed;
+  text-decoration-color: var(--control);
+  text-decoration-thickness: 2px;
+}
+
+::selection {
+  background: var(--control);
+  color: var(--paper);
 }
 
 /* Only off-site links use absolute HTTP(S) URLs on these pages. */
@@ -131,7 +140,7 @@ h3 {
   top: 0;
   z-index: 5;
   border-bottom: 2px solid var(--rule);
-  background: var(--paper);
+  background: var(--header);
 }
 
 .header-inner {
@@ -158,7 +167,7 @@ nav a {
 
 nav a:hover,
 nav a[aria-current="page"] {
-  text-decoration: underline;
+  text-decoration: underline 2px var(--control);
   text-underline-offset: 0.35em;
 }
 
@@ -173,10 +182,15 @@ nav a[aria-current="page"] {
   font-weight: 600;
 }
 
+.language-switch a {
+  text-decoration-color: var(--control);
+}
+
 /* Page intro and profile */
 
 .intro {
   padding: 2.5rem 0 1.8rem;
+  background: var(--soft);
 }
 
 .intro h1 {
@@ -238,6 +252,7 @@ nav a[aria-current="page"] {
 }
 
 .section-heading h2 {
+  color: var(--control);
   margin-bottom: 0.65rem;
   font-size: 1.25rem;
   line-height: 1.4;
@@ -298,6 +313,7 @@ body:not(.home-page) main {
 }
 
 .description > summary::marker {
+  color: var(--accent);
   font-size: 0.8em;
 }
 
@@ -348,7 +364,7 @@ body:not(.home-page) main {
 }
 
 .career-page .history-list time {
-  color: #000000;
+  color: var(--text);
 }
 
 .entry-list {
@@ -394,9 +410,9 @@ body:not(.home-page) main {
 
 .copy-email,
 .back-top {
-  border: 1px solid var(--line);
+  border: 1px solid var(--accent);
   border-radius: 3px;
-  background: var(--paper);
+  background: var(--soft);
   color: var(--text);
   cursor: pointer;
 }
@@ -425,7 +441,7 @@ body:not(.home-page) main {
 .copy-email:hover,
 .back-top:hover {
   border-color: var(--control);
-  background: var(--soft);
+  background: var(--header);
 }
 
 /* News */
@@ -451,12 +467,14 @@ body:not(.home-page) main {
   max-height: 9rem;
   overflow-y: auto;
   scrollbar-gutter: stable;
-  border: 1px solid var(--line);
+  border: 1px solid var(--rule);
+  background: #fff;
+  scrollbar-color: var(--accent) var(--soft);
   padding: 0.2rem 0.85rem;
 }
 
 .news-window:focus-visible {
-  outline: 2px solid var(--rule);
+  outline: 2px solid var(--control);
   outline-offset: 2px;
 }
 
@@ -568,7 +586,7 @@ body:not(.home-page) main {
 .handout-tab,
 .handout-category > summary {
   padding: 9px 18px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--accent);
   border-radius: 3px;
   background: var(--soft);
   color: var(--text);
@@ -586,9 +604,11 @@ body:not(.home-page) main {
 .handout-tab:hover,
 .handout-category > summary:hover {
   border-color: var(--control);
+  background: var(--header);
 }
 
-.handout-tab[aria-expanded="true"] {
+.handout-tab[aria-expanded="true"],
+.handout-category[open] > summary {
   border-color: var(--control);
   background: var(--control);
   color: var(--paper);
@@ -634,11 +654,11 @@ body:not(.home-page) main {
 
 .problem-search input,
 .problem-search select {
-  background: var(--paper);
+  background: #fff;
   max-width: 100%;
   min-width: 0;
   padding: 0.35rem 0.6rem;
-  border: 1px solid var(--input-border);
+  border: 1px solid var(--accent);
   border-radius: 3px;
   color: inherit;
   font: inherit;
@@ -653,13 +673,14 @@ body:not(.home-page) main {
 
 .problem-difficulty {
   margin-left: 0.6rem;
-  color: #906007;
+  color: var(--accent-ink);
   letter-spacing: 0.08em;
 }
 
 /* Footer */
 
 .site-footer {
+  background: var(--line);
   color: var(--muted);
   font-size: 0.75rem;
 }
@@ -737,6 +758,22 @@ body:not(.home-page) main {
 }
 
 @media print {
+  :root {
+    --paper: #fff;
+    --soft: #fff;
+    --header: #fff;
+    --line: #ddd;
+    --rule: #222;
+    --accent: #444;
+  }
+
+  .site-footer,
+  .handout-tab[aria-expanded="true"],
+  .handout-category[open] > summary {
+    background: var(--paper);
+    color: var(--text);
+  }
+
   .site-header {
     position: static;
   }
