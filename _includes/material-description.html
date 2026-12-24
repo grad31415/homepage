@@ -1,0 +1,9 @@
+{%- if include.note and include.note != blank %}
+<details class="description" data-description="{{ include.key | escape }}">
+  <summary>
+    <span class="when-closed">{% if page.lang == 'en' %}Show description{% else %}解説を表示{% endif %}</span>
+    <span class="when-open">{% if page.lang == 'en' %}Hide description{% else %}解説を閉じる{% endif %}</span>
+  </summary>
+  <p class="pdf-note">{{ include.note | escape }}</p>
+</details>
+{%- endif %}

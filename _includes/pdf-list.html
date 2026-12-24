@@ -43,7 +43,7 @@
       {%- assign pl_count = pl_count | plus: 1 -%}
       <li>
         <a class="pdf-name" href="{{ pl_app | escape }}" target="_blank" rel="noreferrer">{{ pl_title | escape }}</a>
-        {% if pl_note %}<p class="pdf-note">{{ pl_note | escape }}</p>{% endif %}
+        {% include material-description.html key=pl_entry.url note=pl_note %}
       </li>
       {%- continue -%}
     {%- endif -%}
@@ -138,15 +138,7 @@
           {%- endif %}
         </p>
         {%- endif %}
-        {%- if pl_note and pl_note != blank %}
-        <details class="description" data-description="{{ pl_entry.file | escape }}">
-          <summary>
-            <span class="when-closed">{% if page.lang == 'en' %}Show description{% else %}解説を表示{% endif %}</span>
-            <span class="when-open">{% if page.lang == 'en' %}Hide description{% else %}解説を閉じる{% endif %}</span>
-          </summary>
-          <p class="pdf-note">{{ pl_note | escape }}</p>
-        </details>
-        {%- endif %}
+        {% include material-description.html key=pl_entry.file note=pl_note %}
         {%- if pdf_tex_url and pl_other == nil %}
         <p class="pdf-source"><a href="{{ pdf_tex_url | escape }}" download>
           {%- if pl_entry.tex_zip -%}
